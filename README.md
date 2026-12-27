@@ -3,17 +3,17 @@
 A small sourcing tool that ranks private cybersecurity companies by how much sales hiring they're doing right now. It reads open roles from public job boards (Greenhouse, Lever and Ashby) and currently ranks 28 of the 56 companies in `companies.csv`.
 
 ## What it found on November 9
-Doppel came first with 18 of its 26 openings in sales (69%), followed by 7AI with 20 of 45. I didn't know much about Doppel going in, but once I read up on it and saw it had raised a Series C a year ago, the result made sense. Of the 59 sales openings across Doppel, 7AI, and Cogent, 33 were for account executives, mostly covering U.S. regions, and just one was for an SDR. My guess is they already know who they're selling to and have leads coming in, so they need people who can close. Cogent had the most sales openings (21) and was the only one of the three hiring for sales ops (3), which suggests its sales team is already big enough to need more support.
+Doppel came first with 18 of its 26 openings in sales (69%), followed by Cogent with 21 of 52 and 7AI with 20 of 45. I didn't know much about Doppel going in, but once I read up on it and saw it had raised a Series C a year ago, the result made sense. Of the 59 sales openings across Doppel, 7AI, and Cogent, 33 were for account executives, mostly covering U.S. regions, and just one was for an SDR. My guess is they already know who they're selling to and have leads coming in, so they need people who can close. Cogent had the most sales openings (21) and was the only one of the three hiring for sales ops (3), which suggests its sales team is already big enough to need more support.
 
-Halcyon came in 17th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte, so it probably already has people covering other cities. That made me realize a company can rank low even if it already has a big sales team. I was surprised that only 28 of 56 companies could be ranked and that three of the five I picked to learn about were missing. The tool couldn't read Upwind's job board, Spur had no public board, and Sublime had nothing posted.
+Halcyon came in 16th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte, so it probably already has people covering other cities. That made me realize a company can rank low even if it already has a big sales team. I was surprised that only 28 of 56 companies could be ranked and that three of the five I picked to learn about were missing. The tool couldn't read Upwind's job board, Spur had no public board, and Sublime had nothing posted.
 
-Most of the top 10 lead with AI, but in a market this crowded it takes more than sticking AI into something to make it good. I'd start with 7AI, which has openings for 12 account executives and six sales engineers, because I think getting AI to do the work of an entire security operations team is harder than it sounds. I'd look at the competition and talk to customers about what they use 7AI for and whether they've kept paying for it.
+Most of the top 10 call themselves AI companies. But many startups are now including AI, so it doesn't tell me what sets one company apart from another. I'd start with 7AI, which has openings for 12 account executives and six sales engineers, because I think getting AI to do the work of an entire security operations team is harder than it sounds. I'd look at the competition and talk to customers about what they use 7AI for and whether they've kept paying for it.
 
 ## What changed by November 23
 
-Daylight Security made the biggest jump, going from 14th to 2nd. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles. It also announced an $80M Series B on November 10, just one day after my first pull.
+Daylight Security made the biggest jump, going from 12th to 1st. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles. It also announced an $80M Series B on November 10, just one day after my first pull.
 
-7AI moved into first place, with 21 of its 45 openings in sales. Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff, so it lost the 25% bonus.
+7AI moved from 3rd to 2nd, with 21 of its 45 openings in sales. Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff.
 
 ## Current ranking
 
@@ -23,8 +23,8 @@ Last updated: November 23, 2026
 
 | Company | Total roles | Sales roles | Share | Change since Nov 9 | Raised recently |
 |---|---|---|---|---|---|
-| 7AI | 45 | 21 | 47% | +1 | Yes |
 | Daylight Security | 34 | 21 | 62% | +16 | No |
+| 7AI | 45 | 21 | 47% | +1 | Yes |
 | Cogent Security | 54 | 21 | 39% | 0 | No |
 | Doppel | 23 | 15 | 65% | -3 | No |
 | HiddenLayer | 19 | 14 | 74% | -1 | No |
@@ -55,7 +55,6 @@ Each company is then scored as:
 ```
 sales_share = sales_roles / total_roles
 score       = sales_roles * (1 + sales_share)
-score       = score * 1.25    (only if raised_recently)
 ```
 
 `raised_recently` is true when the company filed a Form D with the SEC in the last 12 months. A Form D is the notice a private company files after selling shares, for example in a venture round.
@@ -76,7 +75,7 @@ Forward Deployed Engineers (FDEs) are tagged Engineering, not Sales. An FDE is u
 
 A "No" under raised recently can mean the Form D wasn't found. Cogent Security shows No even though it announced a Series A in February 2026, and Daylight Security shows No even though it announced a Series B on November 10, 2026.
 
-The 12 months is a hard cutoff. Doppel's Form D was filed on November 21, 2025, so it lost the bonus two days before the November 23 pull. With the bonus it would be third.
+The 12 months is a hard cutoff. Doppel's Form D was filed on November 21, 2025, so it shows as over 12 months old, two days before the November 23 pull.
 
 The score is weighted toward count. A v2 could weight share more heavily, which would move focused companies like HiddenLayer up.
 

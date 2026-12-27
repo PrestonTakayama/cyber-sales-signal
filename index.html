@@ -20,13 +20,14 @@
     --soft-rule: #cbd7ef;
     --hover: #f5f7fb;
     --bar-rest: #cfd6e4;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    --serif: Georgia, "Times New Roman", serif;
+    --sans: Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
 
   * { box-sizing: border-box; }
   html { scroll-padding-top: 72px; }
+  @media (min-width: 900px) { html { zoom: 1.2; } }   /* everything 20% bigger on a laptop screen */
   body {
     margin: 0;
     background: var(--paper);
@@ -36,7 +37,7 @@
   a { color: var(--blue); text-underline-offset: .2em; }
   a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .mono { font-family: var(--mono); }
+  .mono { font-variant-numeric: tabular-nums; }
   [hidden] { display: none !important; }
   .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px) 72px; }
@@ -71,36 +72,35 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px 24px;
-    padding: 14px 0;
+    padding: 20px 0;
     border-bottom: 1px solid var(--rule-strong);
   }
-  .brand { font-weight: 650; }
+  .brand { font-size: 19px; font-weight: 650; }
   /* Top of the page: what this is, the headline numbers, and the pick */
 
   .intro {
     display: grid;
     grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
-    align-items: stretch;
-    gap: 28px 48px;
+    align-items: start;
+    gap: 28px 64px;
     padding: 40px 0 36px;
   }
   h1 {
     margin: 0;
-    font: 400 clamp(40px, 5.4vw, 68px)/1 var(--serif);
-    letter-spacing: -.045em;
+    font: 600 clamp(32px, 4vw, 44px)/1.15 var(--serif);
   }
   .desc { max-width: 50ch; margin: 16px 0 0; font-size: 20px; line-height: 1.4; }
   .why { max-width: 58ch; margin: 12px 0 0; color: var(--muted); font-size: 16px; }
   .stats { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 30px 0 0; }
   .stats div { display: flex; flex-direction: column; }
-  .stats dd { order: -1; margin: 0; font: 400 40px/1.05 var(--serif); letter-spacing: -.03em; }
+  .stats dd { order: -1; margin: 0; font: 600 40px/1.05 var(--serif); }
   .stats dt { color: var(--muted); font-size: 14px; }
   .snapshot { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
 
-  .lead { display: flex; flex-direction: column; justify-content: center; padding: 26px 28px; background: var(--soft); }
-  .lead h2 { margin: 0; color: var(--muted); font: 600 14px/1.3 var(--sans); }
-  .pick { margin: 4px 0 8px; font: 400 46px/1.05 var(--serif); letter-spacing: -.04em; }
-  .lead p { margin: 0 0 18px; }
+  .lead { margin-top: 10px; padding: 16px 0 0; border-top: 2px solid var(--ink); }
+  .lead h2 { margin: 0 0 8px; font: 600 21px/1.3 var(--sans); }
+  .pick { display: none; }
+  .lead p { margin: 0 0 14px; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 
   /* Tabs. The bar stays at the top of the window while you scroll a tab. */
@@ -133,11 +133,11 @@
 
   /* Ranking */
 
-  .read h3 { margin: 0 0 8px; font: 400 21px/1.15 var(--serif); letter-spacing: -.03em; }
+  .read h3 { margin: 0 0 8px; font: 600 21px/1.15 var(--serif); }
   .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; margin: 4px 0 26px; padding: 20px 24px; background: var(--hover); }
   .read p { margin: 0 0 8px; font-size: 15px; }
   .read p:last-child { margin-bottom: 0; }
-  .example { font: 14px/1.5 var(--mono); }
+  .example { font: 15px/1.5 var(--sans); }
 
   .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; }
   .control { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 14px; }
@@ -157,7 +157,7 @@
   .linkbtn:hover { color: var(--blue-dark); }
 
   .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; padding-bottom: 14px; }
-  .toolbar h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.035em; }
+  .toolbar h2 { margin: 0; font: 600 34px/1.1 var(--serif); }
   .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
   .howto li { display: flex; align-items: center; gap: 8px; }
   .swatch { width: 22px; height: 10px; }
@@ -207,7 +207,7 @@
   .match { display: block; color: var(--blue-dark); font-size: 13px; font-weight: 600; }
   td.c-sales { color: var(--blue); font-weight: 700; }
   td.c-total { color: var(--muted); }
-  td.c-score { font-family: var(--mono); font-size: 14px; }
+  td.c-score { font-variant-numeric: tabular-nums; font-size: 15px; }
   .c-open { width: 1%; }
   td.c-open { padding-right: 0; }
   .sub { display: none; color: var(--muted); font-size: 13px; font-weight: 400; }
@@ -220,7 +220,7 @@
 
   tr.detail td { height: auto; padding: 6px 16px 28px 56px; border-bottom: 1px solid var(--rule-strong); background: var(--soft); text-align: left; white-space: normal; }
   .detail-grid { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 20px 44px; }
-  .detail h3 { margin: 0; font: 400 30px/1.1 var(--serif); letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .detail h3 { margin: 0; font: 600 30px/1.1 var(--serif); overflow-wrap: anywhere; }
   .about-what { margin: 8px 0 0; }
   .sum { margin: 6px 0 12px; color: var(--muted); }
   .flag { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid var(--blue); background: #fff; font-size: 14px; }
@@ -244,14 +244,14 @@
   /* Research notes */
 
   .note-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-  .note-head h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.035em; }
+  .note-head h2 { margin: 0; font: 600 34px/1.1 var(--serif); }
   .note-head p { margin: 0; color: var(--muted); font-size: 13px; }
-  .note-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .note-row > h3 { margin: 0; font: 400 23px/1.25 var(--serif); }
-  .note-body { font-size: 16px; line-height: 1.55; }
-  .note-body p { max-width: 72ch; margin: 0 0 10px; }
+  .note-row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .note-row > h3 { margin: 0; font: 600 23px/1.25 var(--serif); }
+  .note-body { font-size: 17px; line-height: 1.55; }
+  .note-body p { margin: 0 0 10px; }
   .note-body p:last-child { margin-bottom: 0; }
-  .note-body ul { max-width: 72ch; margin: 0; padding-left: 20px; }
+  .note-body ul { margin: 0; padding-left: 20px; }
   .note-body li { margin-bottom: 8px; }
   .note-body li:last-child { margin-bottom: 0; }
   .note-body h4 { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
@@ -285,8 +285,6 @@
     .desc { font-size: 17px; }
     .stats { gap: 12px 28px; }
     .stats dd { font-size: 32px; }
-    .lead { padding: 20px; }
-    .pick { font-size: 38px; }
     .seg button { padding: 0 12px; }
 
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -314,7 +312,7 @@
 <div class="wrap" id="top">
   <header class="app-header">
     <div class="brand">Preston Takayama</div>
-    <a class="btn ghost small" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
+    <a class="btn ghost" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
   </header>
 
   <main>
@@ -331,12 +329,12 @@
         <p class="snapshot">Data snapshot <time class="mono" id="m-date"></time><span id="saved-note" hidden>, shown from the copy saved in this page</span></p>
       </div>
       <aside class="lead" aria-label="Research takeaway">
-        <h2>Who I’d call first</h2>
-        <div class="pick">7AI</div>
-        <p>I’d call 7AI first because it’s the bigger bet. Based on what’s public, Doppel looks like the safer pick because it’s further along and already has some big customers.</p>
+        <h2>Who I’d call first: Daylight Security</h2>
+        <div class="pick">Daylight Security</div>
+        <p>I’d call Daylight Security first because its open sales roles went from 5 to 21 in two weeks, right after it announced an $80M Series B. Based on what’s public, Doppel looks like the safer pick because it has already raised a Series C and has some big customers.</p>
         <div class="actions">
-          <button type="button" class="btn" id="pick-btn" data-company="7AI">See 7AI’s open sales roles</button>
-          <a href="#why-7ai">Read why</a>
+          <button type="button" class="linkbtn" id="pick-btn" data-company="Daylight Security">See Daylight’s open sales roles</button>
+          <a href="#why-daylight">Read why</a>
         </div>
       </aside>
     </div>
@@ -365,7 +363,7 @@
       <div class="read">
         <div>
           <h3>How the score works</h3>
-          <p>The score is a company's open sales roles times (1 + sales share). Sales share is the part of all its open roles that are in sales. A company with an SEC Form D filing in the last 12 months gets a 25% bonus.</p>
+          <p>The score is a company's open sales roles times (1 + sales share). Sales share is the part of all its open roles that are in sales. Funding is shown in its own column and is not part of the score.</p>
           <p class="example" id="example"></p>
           <p>A higher score means more sales openings, and more of the company's hiring going to sales.</p>
         </div>
@@ -434,10 +432,10 @@
         <h3>Changed since Nov&nbsp;9</h3>
         <div class="note-body">
           <ul>
-            <li>Daylight Security made the biggest jump, going from 14th to 2nd. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles.</li>
+            <li>Daylight Security made the biggest jump, going from 12th to 1st. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles.</li>
             <li>It also announced an $80M Series B on November 10, just one day after my first pull. Source <a href="https://securityweek.com/daylight-lands-80-million-for-ai-powered-security-operations">SecurityWeek</a></li>
-            <li>7AI moved into first place, with 21 of its 45 openings in sales.</li>
-            <li>Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff, so it lost the 25% bonus.</li>
+            <li>7AI moved from 3rd to 2nd, with 21 of its 45 openings in sales.</li>
+            <li>Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff.</li>
           </ul>
         </div>
       </div>
@@ -446,10 +444,10 @@
         <h3>Observed on Nov&nbsp;9</h3>
         <div class="note-body">
           <ul>
-            <li>Doppel came first with 18 of its 26 openings in sales (69%), followed by 7AI with 20 of 45.</li>
+            <li>Doppel came first with 18 of its 26 openings in sales (69%), followed by Cogent with 21 of 52 and 7AI with 20 of 45.</li>
             <li>Of the 59 sales openings across Doppel, 7AI, and Cogent, 33 were for account executives, mostly covering U.S. regions, and just one was for an SDR.</li>
             <li>Cogent had the most sales openings (21) and was the only one of the three hiring for sales ops (3).</li>
-            <li>Halcyon came in 17th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte.</li>
+            <li>Halcyon came in 16th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte.</li>
             <li>Only 28 of 56 companies could be ranked. The tool couldn't read Upwind's job board, Spur had no public board, and Sublime had nothing posted.</li>
           </ul>
         </div>
@@ -466,12 +464,12 @@
         </div>
       </div>
 
-      <div class="note-row" id="why-7ai">
-        <h3>Why I'd call 7AI first</h3>
+      <div class="note-row" id="why-daylight">
+        <h3>Why I'd call Daylight first</h3>
         <div class="note-body">
-          <p>Based on what's public, Doppel looks like the safer pick. It's further along, having raised a Series C, and already has some big customers.</p>
-          <p>I'd still call 7AI first because it's the bigger bet. I'd want them to walk me through a real customer and show me what security work the AI handles on its own, where people still step in, and whether that customer renewed.</p>
-          <p>My tool also found 10 open account executive roles and four partner roles. Since 7AI says it's growing by selling through partners, I'd ask how those new reps would work with partners and how much selling they'd do directly. Source <a href="https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/">SecurityWeek</a></p>
+          <p>Based on what's public, Doppel looks like the safer pick. It has raised a Series C and already has some big customers.</p>
+          <p>I'd still call Daylight first because its sales hiring changed the most. It had 5 open sales roles on November 9 and 21 on November 23, and it announced an $80M Series B in between. Source <a href="https://securityweek.com/daylight-lands-80-million-for-ai-powered-security-operations">SecurityWeek</a>. I'd want them to walk me through a real customer and show me what security work the AI handles on its own, where people still step in, and whether that customer renewed.</p>
+          <p>My tool also found 11 open account executive roles and three regional channel manager roles. I'd ask how those new reps would work with partners and how much selling they'd do directly.</p>
         </div>
       </div>
     </section>
@@ -518,10 +516,9 @@
           <p>Every role is tagged Sales, Engineering or Other from its job title only (not its department). Sales Engineers, Solutions Engineers and Solutions Architects count as Sales. Sales support roles (Sales Ops, Revenue Ops, Sales Enablement, Revenue Marketing) count as Sales. Customer Success, Technical Account Manager, and brand, content, product or technical marketing roles never count as Sales.</p>
           <h4>Score</h4>
           <pre class="formula">sales_share = sales_roles / total_roles
-score       = sales_roles * (1 + sales_share)
-score       = score * 1.25    (only if raised_recently)</pre>
+score       = sales_roles * (1 + sales_share)</pre>
           <h4 id="recent-funding">Form D filing</h4>
-          <p>A company gets the 25% bonus when it filed a Form D with the SEC in the last 12 months. A Form D is the notice a private company files after selling shares, for example in a venture round. The ranking shows the amount sold and the filing month from the latest filing.</p>
+          <p>The Form D filing column shows whether a company filed a Form D with the SEC in the last 12 months. It is not part of the score, because the search misses some raises. A Form D is the notice a private company files after selling shares, for example in a venture round. The ranking shows the amount sold and the filing month from the latest filing.</p>
           <h4>Change since the last pull</h4>
           <p>The tool keeps the Nov 9 pull and compares it with this one. A sales role counts as new when its title wasn't posted on Nov 9.</p>
           <h4>Role types</h4>
@@ -536,8 +533,8 @@ score       = score * 1.25    (only if raised_recently)</pre>
             <li>Job postings aren't hires. The tool only sees who is hiring now, not how big a team already is.</li>
             <li>This tool only reads Greenhouse, Lever and Ashby job boards. 28 of the 56 companies in companies.csv aren't ranked.</li>
             <li>Tagging is by title only, so a few roles land in the wrong bucket. Halcyon's "Senior Deal Desk Lead" works on pricing and contracts for sales deals, but the title has no Sales word, so it's tagged Other.</li>
-            <li>"None found" under Form D filing can mean the search missed it. Daylight Security, Cogent Security, HiddenLayer, Zafran, AegisAI and Neo all announced funding in the last 12 months, but no Form D turned up under the names I searched, so none of them got the 25% bonus. With the bonus, Daylight would be first, ahead of 7AI.</li>
-            <li>The 12 months is a hard cutoff. Doppel's Form D was filed on Nov 21, 2025, so it lost the bonus two days before this pull. With the bonus it would be third.</li>
+            <li>"None found" under Form D filing can mean the search missed it. Daylight Security, Cogent Security, HiddenLayer, Zafran, AegisAI and Neo all announced funding in the last 12 months, but no Form D turned up under the names I searched. That is why funding is not part of the score.</li>
+            <li>The 12 months is a hard cutoff. Doppel's Form D was filed on Nov 21, 2025, so it shows as over 12 months old, two days before this pull.</li>
             <li>I only checked announced rounds for the top 10. Companies further down could have the same gap.</li>
             <li>The score is weighted toward count. A v2 could weight share more heavily, which would move focused companies like HiddenLayer up.</li>
             <li>This is two pulls, Nov 9 and Nov 23. Two weeks is short, so a change of one or two roles doesn't mean much.</li>
@@ -556,8 +553,8 @@ score       = score * 1.25    (only if raised_recently)</pre>
 <!-- A copy of ranked.csv, jobs.csv, companies.csv, form_d.csv and changes.csv, used only when the files themselves can't be read. -->
 <script type="text/plain" id="saved-ranked">
 company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
-7AI,45,21,0.467,38.5,0,True
 Daylight Security,34,21,0.618,33.97,0,False
+7AI,45,21,0.467,30.8,0,True
 Cogent Security,54,21,0.389,29.17,2,False
 Doppel,23,15,0.652,24.78,0,False
 HiddenLayer,19,14,0.737,24.32,0,False
@@ -565,25 +562,25 @@ Endor Labs,43,16,0.372,21.95,0,False
 Zafran,36,15,0.417,21.25,0,False
 AegisAI,24,11,0.458,16.04,0,False
 Neo,19,9,0.474,13.26,0,False
-Socket,23,7,0.304,11.41,1,True
-Armadin,24,7,0.292,11.3,1,True
-Obsidian Security,15,6,0.4,10.5,0,True
+Socket,23,7,0.304,9.13,1,True
+Armadin,24,7,0.292,9.04,1,True
+Obsidian Security,15,6,0.4,8.4,0,True
 Dropzone AI,10,5,0.5,7.5,0,False
-Fable Security,8,4,0.5,7.5,0,True
 Nudge Security,5,4,0.8,7.2,0,False
 Adaptive Security,12,5,0.417,7.08,0,False
 depthfirst,24,5,0.208,6.04,1,False
-Prophet Security,10,4,0.4,5.6,0,False
+Fable Security,8,4,0.5,6.0,0,True
 Halcyon,10,4,0.4,5.6,0,False
-Xage Security,10,3,0.3,4.88,0,True
-Empirical Security,3,2,0.667,4.17,0,True
+Prophet Security,10,4,0.4,5.6,0,False
+Xage Security,10,3,0.3,3.9,0,True
+Empirical Security,3,2,0.667,3.33,0,True
 WitnessAI,8,1,0.125,1.12,0,False
 VulnCheck,10,1,0.1,1.1,0,False
 Keycard,7,0,0.0,0.0,0,False
+Method Security,11,0,0.0,0.0,1,False
 Overwatch Data,2,0,0.0,0.0,0,True
 Reach Security,6,0,0.0,0.0,0,False
 XBOW,3,0,0.0,0.0,0,True
-Method Security,11,0,0.0,0.0,1,False
 </script>
 <script type="text/plain" id="saved-jobs">
 company,title,department,location,source,category
@@ -1189,31 +1186,31 @@ Xage Security,exact,"Xage Security, Inc.",2026-03-18,D,CA,Other,15072520,1484732
 </script>
 <script type="text/plain" id="saved-changes">
 company,sales_roles_before,sales_roles_now,sales_change,total_roles_before,total_roles_now,rank_before,rank_now,new_sales_roles,closed_sales_roles
-Daylight Security,5,21,16,15,34,14,2,Mid-Market Account Executive - Mid-Atlantic (United States - Remote); Mid-Market Account Executive - New York (United States - Remote); Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - PNW (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Mid-Market Account Executive - Southwest (United States - Remote); Regional Channel Manager - Central (United States - Remote); Regional Channel Manager - East (United States - Remote); Regional Channel Manager - West (United States - Remote); Sales Engineer - Great Lakes (United States - Remote); Sales Engineer - Midwest (United States - Remote); Sales Engineer - Pacific Northwest (United States - Remote); Sales Engineer - TOLA (United States - Remote); Senior Account Executive - Boston (United States - Remote); Senior Account Executive - New York (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote),Account Executive (London); Sales Engineer (United States)
+Daylight Security,5,21,16,15,34,12,1,Mid-Market Account Executive - Mid-Atlantic (United States - Remote); Mid-Market Account Executive - New York (United States - Remote); Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - PNW (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Mid-Market Account Executive - Southwest (United States - Remote); Regional Channel Manager - Central (United States - Remote); Regional Channel Manager - East (United States - Remote); Regional Channel Manager - West (United States - Remote); Sales Engineer - Great Lakes (United States - Remote); Sales Engineer - Midwest (United States - Remote); Sales Engineer - Pacific Northwest (United States - Remote); Sales Engineer - TOLA (United States - Remote); Senior Account Executive - Boston (United States - Remote); Senior Account Executive - New York (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote),Account Executive (London); Sales Engineer (United States)
 Endor Labs,13,16,3,36,43,6,6,"Enterprise Account Executive - Twin Cities (Minneapolis, MN); Head of Channels, Americas (United States); Solutions Architect - Central (Remote US (CST)); Solutions Architect Manager (First Line) (Remote US (EST))","Senior Sales Development Representative (London, UK)"
-Adaptive Security,3,5,2,9,12,20,16,"Channel Account Manager, West (Remote); Sales Engineer (NYC)",
-Dropzone AI,3,5,2,9,10,21,13,"Account Executive-N. Central (Remote - US); Account Executive-Southeast (Remote - US); Director of Sales, West (Remote - San Francisco Bay Area); Sr. Channel Manager (Remote)",Account Executive (Remote - US); Principal Sales Engineer (Remote - US)
-7AI,20,21,1,45,45,2,1,"Director, Public Sector Alliances (Remote); Enterprise Account Executive - North Carolina (Remote); Federal Sales Leader (Remote); RVP, Enterprise Sales - Mid Atlantic (Remote); Sales Enablement Manager (Boston, MA); Sr. Director, EMEA Alliances (Remote)","Enterprise Account Executive - Minneapolis (Remote); Enterprise Account Executive - Utah (Remote); Enterprise Account Executive - Wisconsin (Remote); Sales Enablement Specialist (Boston, MA); Sr. Sales Engineer – Service Providers (Remote)"
-Obsidian Security,5,6,1,15,15,11,12,"Channel Director, APAC (Sydney, Australia)",
-Halcyon,3,4,1,6,10,17,19,"VP Sales, UK & Europe (Remote)",
-Prophet Security,3,4,1,8,10,19,18,"Regional Sales Director, Upstate NY/NJ (New Jersey)",
-Cogent Security,21,21,0,52,54,3,3,,
+Adaptive Security,3,5,2,9,12,18,15,"Channel Account Manager, West (Remote); Sales Engineer (NYC)",
+Dropzone AI,3,5,2,9,10,19,13,"Account Executive-N. Central (Remote - US); Account Executive-Southeast (Remote - US); Director of Sales, West (Remote - San Francisco Bay Area); Sr. Channel Manager (Remote)",Account Executive (Remote - US); Principal Sales Engineer (Remote - US)
+7AI,20,21,1,45,45,3,2,"Director, Public Sector Alliances (Remote); Enterprise Account Executive - North Carolina (Remote); Federal Sales Leader (Remote); RVP, Enterprise Sales - Mid Atlantic (Remote); Sales Enablement Manager (Boston, MA); Sr. Director, EMEA Alliances (Remote)","Enterprise Account Executive - Minneapolis (Remote); Enterprise Account Executive - Utah (Remote); Enterprise Account Executive - Wisconsin (Remote); Sales Enablement Specialist (Boston, MA); Sr. Sales Engineer – Service Providers (Remote)"
+Obsidian Security,5,6,1,15,15,13,12,"Channel Director, APAC (Sydney, Australia)",
+Halcyon,3,4,1,6,10,16,18,"VP Sales, UK & Europe (Remote)",
+Prophet Security,3,4,1,8,10,17,19,"Regional Sales Director, Upstate NY/NJ (New Jersey)",
+Cogent Security,21,21,0,52,54,2,3,,
 Zafran,15,15,0,31,36,5,7,"Director of Product Partnerships (Tel Aviv); Regional Sales Manager, SLED (East) (USA)","Channel Account Manager (East) (USA); Regional Sales Manager, Majors (Bay Area) (USA)"
 AegisAI,11,11,0,28,24,7,8,,
-Neo,9,9,0,20,19,10,9,"Enterprise Sales Representative (Denver, CO)","BDR Manager (Boston, MA)"
-depthfirst,5,5,0,21,24,15,17,,
-Fable Security,4,4,0,8,8,12,14,,
-Nudge Security,4,4,0,5,5,13,15,,
-Xage Security,3,3,0,10,10,16,20,,
-Empirical Security,2,2,0,3,3,18,21,,
+Neo,9,9,0,20,19,8,9,"Enterprise Sales Representative (Denver, CO)","BDR Manager (Boston, MA)"
+depthfirst,5,5,0,21,24,14,16,,
+Fable Security,4,4,0,8,8,15,17,,
+Nudge Security,4,4,0,5,5,11,14,,
+Xage Security,3,3,0,10,10,20,20,,
+Empirical Security,2,2,0,3,3,21,21,,
 WitnessAI,1,1,0,7,8,24,22,,
-Method Security,0,0,0,8,11,28,28,,
-Overwatch Data,0,0,0,1,2,25,25,,
-Reach Security,0,0,0,6,6,26,26,,
-XBOW,0,0,0,3,3,27,27,,
+Method Security,0,0,0,8,11,25,25,,
+Overwatch Data,0,0,0,1,2,26,26,,
+Reach Security,0,0,0,6,6,27,27,,
+XBOW,0,0,0,3,3,28,28,,
 HiddenLayer,15,14,-1,20,19,4,5,"Solutions Engineer- Pre-sales (Remote- US); Solutions Engineer- Pre-sales (UK) (Remote- UK); VP, Sales Engineering (Pre-sales) (Remote, US)","AI Solutions Architect- Federal (Remote- US); AI Solutions Architect- Pre-sales (Remote- US); AI Solutions Architect- Pre-sales (UK) (Remote- UK); VP of Sales Engineering (Pre-sales) (Remote, US)"
-Armadin,8,7,-1,26,24,8,11,,Regional Sales Manager | Florida (Remote)
-Socket,8,7,-1,26,23,9,10,"Account Executive, SMB (United States)",Enterprise Account Executive (United States); Revenue Operations Manager (United States)
+Armadin,8,7,-1,26,24,9,11,,Regional Sales Manager | Florida (Remote)
+Socket,8,7,-1,26,23,10,10,"Account Executive, SMB (United States)",Enterprise Account Executive (United States); Revenue Operations Manager (United States)
 VulnCheck,2,1,-1,12,10,22,23,,"Sales Enablement Manager (Austin, TX OR Boston, MA) (Austin, TX OR Boston, MA)"
 Keycard,1,0,-1,6,7,23,24,,Founding Revenue Marketing Lead (US - Remote)
 Doppel,18,15,-3,26,23,1,4,Enterprise Account Executive - Chicago (Remote - Chicago); Enterprise Account Executive - Minnesota (Remote - Minnesota); Mid-Enterprise Account Executive - Minnesota/Wisconsin (Remote - Minnesota); Strategic Business Development (New York City or San Francisco),"Channel Account Manager - TOLA (Central); Enterprise Account Executive - Canada (Remote - Canada); Enterprise Account Executive - Michigan/Wisconsin (Remote - Michigan/Wisconsin); Mid-Enterprise Account Executive - Florida (Remote - Florida); Mid-Enterprise Account Executive - Rockies (Denver, Colorado); Senior Sales Engineer - EMEA (Remote); Sr. Manager, Sales Development Representative (Austin, Texas)"
@@ -1229,7 +1226,7 @@ const SNAPSHOT_DATE = "2026-11-23";
 const PREVIOUS_DATE = "2026-11-09";
 
 // Form D filings that are real but more than 12 months old, so they no
-// longer earn the bonus and form_d.csv no longer lists them. Kept by hand so
+// longer count as recent and form_d.csv no longer lists them. Kept by hand so
 // the page can say that instead of "None found". Amount is the amount sold.
 const OLD_FILINGS = {
   "Doppel": { amount: 61220305, date: "2025-11-21" },
@@ -1573,7 +1570,7 @@ function filingText(c) {
 
 // How a company's score was worked out, written as the sum itself.
 function scoreSum(c) {
-  return c.sales + " × (1 + " + c.sales + "/" + c.total + ")" + (c.raised ? " × 1.25" : "");
+  return c.sales + " × (1 + " + c.sales + "/" + c.total + ")";
 }
 
 function typeCount(c, type) { return c.types[type] ? c.types[type].length : 0; }
@@ -1715,7 +1712,7 @@ function detailRow(c, id) {
   addFact("Form D filing", c.raised && c.filing
     ? money(c.filing.amount) + " sold, filed " + monthYear(c.filing.date)
     : c.oldFiling
-      ? money(c.oldFiling.amount) + " sold, filed " + monthYear(c.oldFiling.date) + ". Over 12 months old, so no 25% bonus."
+      ? money(c.oldFiling.amount) + " sold, filed " + monthYear(c.oldFiling.date) + ". Over 12 months old."
       : filingText(c));
   if (c.note) {
     const link = el("a", "", c.note.source);
@@ -1725,7 +1722,7 @@ function detailRow(c, id) {
   about.append(facts);
 
   if (c.note && c.note.recent && !c.raised) {
-    about.append(el("p", "flag", "The Form D search found nothing for this round, so the score has no 25% bonus."));
+    about.append(el("p", "flag", "The Form D search found nothing for this round."));
   }
   if (c.website) {
     const link = el("a", "btn ghost small", "Visit " + c.website);

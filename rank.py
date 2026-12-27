@@ -8,8 +8,9 @@
 #   sorted from highest score to lowest. Prints the top 10.
 #
 # Step 7: companies that filed a Form D in the last 12 months (listed in
-#   form_d.csv, written by form_d.py) get raised_recently = True, and their
-#   score is multiplied by RAISED_BONUS.
+#   form_d.csv, written by form_d.py) get raised_recently = True. That is
+#   shown next to the score but is not part of it, because the Form D search
+#   misses some raises and a bonus would let those gaps decide the ranking.
 #
 # Run it with:  python3 rank.py   (after python3 form_d.py)
 
@@ -62,9 +63,6 @@ ENGINEERING_PHRASES = [
 # Forward Deployed Engineers are counted separately in ranked.csv as an
 # early-stage signal. They stay tagged Engineering and don't affect the score.
 FDE_PHRASE = "forward deployed"
-
-# A company that raised money recently has its score multiplied by this.
-RAISED_BONUS = 1.25
 
 # form_d.csv marks each filing's issuer name as an "exact", "partial" or
 # "none" match for the company we searched for. Only exact matches count,
@@ -136,8 +134,6 @@ def rank_companies(jobs, raised):
         sales_share = sales_roles / total_roles
         raised_recently = company in raised
         score = sales_roles * (1 + sales_share)
-        if raised_recently:
-            score = score * RAISED_BONUS
         fde_count = company_jobs["title"].str.lower().str.contains(FDE_PHRASE).sum()
 
         rows.append({
@@ -147,11 +143,13 @@ def rank_companies(jobs, raised):
             "sales_share": round(sales_share, 3),
             "score": round(score, 2),
             "fde_count": int(fde_count),  # not part of the score
-            "raised_recently": raised_recently,
+            "raised_recently": raised_recently,  # not part of the score
         })
 
     ranked = pd.DataFrame(rows)
-    return ranked.sort_values("score", ascending=False)
+    # Highest score first. A tie goes to the company with more sales roles,
+    # then alphabetically, so the order is the same every time this runs.
+    return ranked.sort_values(["score", "sales_roles", "company"], ascending=[False, False, True])
 
 
 if __name__ == "__main__":
@@ -159,7 +157,7 @@ if __name__ == "__main__":
 
     raised = raised_recently_companies()
     # sorted(set(...)) removes repeats (a company can file more than once).
-    print("\nRaised recently (score x 1.25):", ", ".join(sorted(set(raised))))
+    print("\nRaised recently:", ", ".join(sorted(set(raised))))
 
     ranked = rank_companies(jobs, raised)
     ranked.to_csv("ranked.csv", index=False)

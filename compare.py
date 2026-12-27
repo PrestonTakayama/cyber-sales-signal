@@ -20,7 +20,7 @@ from collections import Counter
 
 import pandas as pd
 
-from rank import tag_title
+from rank import tag_title, rank_companies
 
 SNAPSHOT_FOLDER = "snapshots"
 FILES_TO_SAVE = ["jobs.csv", "ranked.csv"]
@@ -63,10 +63,12 @@ def load_sales_roles(path):
     return jobs, sales
 
 
-def load_ranks(path):
-    """Read a ranked.csv and return {company: rank}. The file is already
-    sorted by score, so a company's row number is its rank."""
-    ranked = pd.read_csv(path, dtype=str, keep_default_na=False)
+def load_ranks(jobs):
+    """Score a pull's roles with the current rule from rank.py and return
+    {company: rank}. Scoring the old pull again, instead of reading its saved
+    ranked.csv, means both pulls are ranked the same way even if the score
+    rule changed in between."""
+    ranked = rank_companies(jobs, [])
     ranks = {}
     for position, company in enumerate(ranked["company"], start=1):
         ranks[company] = position
@@ -114,8 +116,8 @@ def compare(before_date):
     folder = os.path.join(SNAPSHOT_FOLDER, before_date)
     jobs_before, sales_before = load_sales_roles(os.path.join(folder, "jobs.csv"))
     jobs_now, sales_now = load_sales_roles("jobs.csv")
-    ranks_before = load_ranks(os.path.join(folder, "ranked.csv"))
-    ranks_now = load_ranks("ranked.csv")
+    ranks_before = load_ranks(jobs_before)
+    ranks_now = load_ranks(jobs_now)
 
     # Every company that shows up in either pull.
     companies = sorted(set(jobs_before["company"]) | set(jobs_now["company"]))
