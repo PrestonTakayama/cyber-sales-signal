@@ -1925,7 +1925,7 @@ async function start() {
 
     document.getElementById("m-total").textContent = String(jobs.length);
     document.getElementById("m-sales").textContent = String(jobs.filter(j => j.category === "Sales").length);
-    document.getElementById("m-companies").textContent = companies.length + " of " + list.length;
+    document.getElementById("m-companies").textContent = companies.length;
 
     // The button at the top only makes sense if that company is in the data.
     pickBtn.hidden = !companies.some(c => c.name === pickBtn.dataset.company);
