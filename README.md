@@ -42,7 +42,7 @@ Last updated: December 26, 2026
 
 ## Why sales hiring
 
-Sales hiring is one of the clearest outside signs that a company has product-market fit. Sales reps are expensive, and each one has to bring in more than they cost, so a company hires a lot of them only once its product sells again and again. A company still looking for fit hires mostly engineers. So many open sales roles, especially as a share of all open roles, suggest customers are buying and the company is growing to keep up.
+The revenue of private companies is not public, so I use sales hiring as a way to see which companies are selling. Sales reps are expensive, and each one has to bring in more than they cost, so a company hires a lot of them only once its product sells again and again. A company still looking for fit hires mostly engineers. So many open sales roles, especially as a share of all open roles, suggest customers are buying and the company is growing to keep up.
 
 ## Tagging rule and score
 
