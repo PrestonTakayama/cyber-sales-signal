@@ -319,6 +319,10 @@ def fetch_all_jobs():
             print("  " + posting)
     if failed:
         print("Couldn't load these boards, so try again later:", ", ".join(failed))
+    # Save the names of boards that didn't load, one per line, so compare.py
+    # doesn't mistake "couldn't read the board" for "every role was closed".
+    with open("failed_boards.txt", "w") as file:
+        file.write("\n".join(failed))
 
 
 if __name__ == "__main__":

@@ -1,29 +1,29 @@
 company,sales_roles_before,sales_roles_now,sales_change,total_roles_before,total_roles_now,rank_before,rank_now,new_sales_roles,closed_sales_roles
-Daylight Security,5,21,16,15,34,12,1,Mid-Market Account Executive - Mid-Atlantic (United States - Remote); Mid-Market Account Executive - New York (United States - Remote); Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - PNW (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Mid-Market Account Executive - Southwest (United States - Remote); Regional Channel Manager - Central (United States - Remote); Regional Channel Manager - East (United States - Remote); Regional Channel Manager - West (United States - Remote); Sales Engineer - Great Lakes (United States - Remote); Sales Engineer - Midwest (United States - Remote); Sales Engineer - Pacific Northwest (United States - Remote); Sales Engineer - TOLA (United States - Remote); Senior Account Executive - Boston (United States - Remote); Senior Account Executive - New York (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote),Account Executive (London); Sales Engineer (United States)
-Endor Labs,13,16,3,36,43,6,6,"Enterprise Account Executive - Twin Cities (Minneapolis, MN); Head of Channels, Americas (United States); Solutions Architect - Central (Remote US (CST)); Solutions Architect Manager (First Line) (Remote US (EST))","Senior Sales Development Representative (London, UK)"
-Adaptive Security,3,5,2,9,12,18,15,"Channel Account Manager, West (Remote); Sales Engineer (NYC)",
-Dropzone AI,3,5,2,9,10,19,13,"Account Executive-N. Central (Remote - US); Account Executive-Southeast (Remote - US); Director of Sales, West (Remote - San Francisco Bay Area); Sr. Channel Manager (Remote)",Account Executive (Remote - US); Principal Sales Engineer (Remote - US)
-7AI,20,21,1,45,45,3,2,"Director, Public Sector Alliances (Remote); Enterprise Account Executive - North Carolina (Remote); Federal Sales Leader (Remote); RVP, Enterprise Sales - Mid Atlantic (Remote); Sales Enablement Manager (Boston, MA); Sr. Director, EMEA Alliances (Remote)","Enterprise Account Executive - Minneapolis (Remote); Enterprise Account Executive - Utah (Remote); Enterprise Account Executive - Wisconsin (Remote); Sales Enablement Specialist (Boston, MA); Sr. Sales Engineer – Service Providers (Remote)"
-Obsidian Security,5,6,1,15,15,13,12,"Channel Director, APAC (Sydney, Australia)",
-Halcyon,3,4,1,6,10,16,18,"VP Sales, UK & Europe (Remote)",
-Prophet Security,3,4,1,8,10,17,19,"Regional Sales Director, Upstate NY/NJ (New Jersey)",
-Cogent Security,21,21,0,52,54,2,3,,
-Zafran,15,15,0,31,36,5,7,"Director of Product Partnerships (Tel Aviv); Regional Sales Manager, SLED (East) (USA)","Channel Account Manager (East) (USA); Regional Sales Manager, Majors (Bay Area) (USA)"
-AegisAI,11,11,0,28,24,7,8,,
-Neo,9,9,0,20,19,8,9,"Enterprise Sales Representative (Denver, CO)","BDR Manager (Boston, MA)"
-depthfirst,5,5,0,21,24,14,16,,
-Fable Security,4,4,0,8,8,15,17,,
-Nudge Security,4,4,0,5,5,11,14,,
-Xage Security,3,3,0,10,10,20,20,,
-Empirical Security,2,2,0,3,3,21,21,,
-WitnessAI,1,1,0,7,8,24,22,,
-Method Security,0,0,0,8,11,25,25,,
-Overwatch Data,0,0,0,1,2,26,26,,
-Reach Security,0,0,0,6,6,27,27,,
-XBOW,0,0,0,3,3,28,28,,
-HiddenLayer,15,14,-1,20,19,4,5,"Solutions Engineer- Pre-sales (Remote- US); Solutions Engineer- Pre-sales (UK) (Remote- UK); VP, Sales Engineering (Pre-sales) (Remote, US)","AI Solutions Architect- Federal (Remote- US); AI Solutions Architect- Pre-sales (Remote- US); AI Solutions Architect- Pre-sales (UK) (Remote- UK); VP of Sales Engineering (Pre-sales) (Remote, US)"
-Armadin,8,7,-1,26,24,9,11,,Regional Sales Manager | Florida (Remote)
-Socket,8,7,-1,26,23,10,10,"Account Executive, SMB (United States)",Enterprise Account Executive (United States); Revenue Operations Manager (United States)
-VulnCheck,2,1,-1,12,10,22,23,,"Sales Enablement Manager (Austin, TX OR Boston, MA) (Austin, TX OR Boston, MA)"
-Keycard,1,0,-1,6,7,23,24,,Founding Revenue Marketing Lead (US - Remote)
-Doppel,18,15,-3,26,23,1,4,Enterprise Account Executive - Chicago (Remote - Chicago); Enterprise Account Executive - Minnesota (Remote - Minnesota); Mid-Enterprise Account Executive - Minnesota/Wisconsin (Remote - Minnesota); Strategic Business Development (New York City or San Francisco),"Channel Account Manager - TOLA (Central); Enterprise Account Executive - Canada (Remote - Canada); Enterprise Account Executive - Michigan/Wisconsin (Remote - Michigan/Wisconsin); Mid-Enterprise Account Executive - Florida (Remote - Florida); Mid-Enterprise Account Executive - Rockies (Denver, Colorado); Senior Sales Engineer - EMEA (Remote); Sr. Manager, Sales Development Representative (Austin, Texas)"
+Socket,7,10,3,23,27,10,9,"Director of Enterprise Sales (United States); Enterprise Account Executive (United States); Manager, Sales Development (United States); Sales Development Representative (United States (Remote)); Sales Engineer, SMB (West) (United States)","Account Executive, SMB (United States); Sales Engineer, SMB (United States)"
+Obsidian Security,6,9,3,15,20,12,10,"Senior Channel Account Manager - West (US - Remote); Sr Director of Partnerships (US Remote); Strategic Account Executive (Atlanta, GA)",
+VulnCheck,1,4,3,10,8,23,18,"Enterprise Account Executive (Central) (Austin, Texas); Head of Sales Engineering, Americas (Austin, Boston, DMV); Senior Manager, Business Development (US) (Boston OR Austin)",
+WitnessAI,1,4,3,8,11,22,19,"Manager, Sales Engineering (Remote); Sales Development Representative (Atlanta); Senior Sales Engineer (Remote)",
+Overwatch Data,0,3,3,2,6,26,21,"Account Executive - Central (Boston HQ; various cities in US Central region); Account Executive - Northeast (Boston); Account Executive - West (Boston HQ, various cities in US West)",
+Armadin,7,9,2,24,38,11,11,"Senior Sales Engineer, Enterprise (Remote); Venture Partnerships Manager (Remote)",
+depthfirst,5,7,2,24,28,16,13,"Growth Marketing, Inbound (San Francisco); Growth Marketing, Outbound (San Francisco); Outbound Sales Development Representative (San Francisco)",Sales Development Representative (San Francisco)
+7AI,21,22,1,45,45,2,1,"AI Sales Engineer - Mountain Region (Remote); AI Sales Engineer - New York (Remote); Business Development Lead (Boston, MA); Channel Sales Engineer - West Coast (Remote); Director, DFIR Alliances (Remote); Enterprise Account Executive (Financial Services - NYC) (Remote); Enterprise Account Executive (Financial Services - Southeast) (Remote); Enterprise Account Executive (Financial Services - Toronto) (Remote); Enterprise Account Executive - Georgia (Remote)","Channel Sales Engineer (Remote); DFIR Alliances Director (Remote); Enterprise Account Executive - NYC (Remote); Enterprise Account Executive - North Carolina (Remote); Enterprise Account Executive - Toronto (Remote); Sales Enablement Manager (Boston, MA); Sales Engineer - Chicago (Remote); Sr. Director, EMEA Alliances (Remote)"
+Cogent Security,21,22,1,54,55,3,2,"Solutions Architect (Remote, US); Solutions Engineer, Atlanta (Remote, US)","Solutions Architect (US West) (Remote, US)"
+Doppel,15,16,1,23,22,4,3,"Channel Account Manager - DACH (Remote); Channel Account Manager - Middle East (Remote); Channel Account Manager - NYC (Northeast); Channel Account Manager - SoCal / Rockies (Remote); Mid-Enterprise Account Executive - Carolinas (Remote - North Carolina); Mid-Enterprise Account Executive - Upper NY/NJ/PA (New York, New Jersey, or Pennsylvania)",Enterprise Account Executive - Texas (Remote - Texas); Mid-Enterprise Sales Engineer (Remote); Sales Engineer - DACH (Remote); Senior Sales Engineer - NYC (Remote); Strategic Business Development (New York City or San Francisco)
+Dropzone AI,5,6,1,10,10,13,12,Senior Sales Development Representative - Southeast (Remote - US),
+Halcyon,4,5,1,10,7,18,14,"Senior Director, Strategic Alliances (Remote, US); VP Sales,  Europe (Remote, Europe)","VP Sales, UK & Europe (Remote)"
+HiddenLayer,14,14,0,19,20,5,5,Enterprise Account Director- UK (Remote- UK),Enterprise Account Director- Bay Area (Remote- Bay Area)
+Adaptive Security,5,5,0,12,11,15,15,Solutions Engineer (NYC),Sales Engineer (NYC)
+Nudge Security,4,4,0,5,5,14,16,"Revenue Operations Manager (United States); Sales Development Representative (Denver, Colorado)",Channel Account Manager - West (Northern California); Senior Revenue Operations Manager (United States)
+Prophet Security,4,4,0,10,8,19,17,,
+Empirical Security,2,2,0,3,4,21,22,,
+Keycard,0,0,0,7,5,24,23,,
+Method Security,0,0,0,11,16,25,24,,
+Reach Security,0,0,0,6,6,27,25,,
+XBOW,0,0,0,3,5,28,26,,
+AegisAI,11,10,-1,24,24,8,8,,Customer Engineer/Solutions Engineer (United States)
+Fable Security,4,3,-1,8,6,17,20,,Account Executive (TOLA) (Remote - Dallas)
+Daylight Security,21,18,-3,34,34,1,4,"Regional Channel Manager - Northeast (United States - Remote); Regional Channel Manager - South (United States - Remote); Sales Development Representative (US - Remote); Senior Account Executive - DACH (Germany, Austria, Switzerland)",Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Regional Channel Manager - East (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote); Senior Sales Enablement Manager (United States - Remote)
+Endor Labs,16,13,-3,43,29,6,6,"Solutions Architect - DACH (Germany); Solutions Architect - UK/I (London, England)","Enterprise Account Executive - LATAM (Miami, FL); Enterprise Account Executive - NY Tristate (New York, NY); Enterprise Account Executive - Southeast (Atlanta, GA); Head of Channels, Americas (United States); Solutions Architect - EMEA (Germany)"
+Zafran,15,11,-4,36,26,7,7,"Director of Alliances, CSP/ISV (USA); Regional Sales Manager, Enterprise (New England) (USA)","Channel Account Manager (EMEA) (EMEA Remote); Cyber Security Analyst, Sales Engineering (USA); Regional Sales Manager (PNW) (USA); Regional Sales Manager (United Kingdom) (EMEA Remote); Regional Sales Manager, Enterprise (DC, Maryland & Virginia) (USA); Regional Sales Manager, Enterprise (NYC) (USA)"
+Neo,9,,,19,,9,,board couldn't be read,
+Xage Security,3,,,10,,20,,board couldn't be read,

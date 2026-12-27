@@ -122,6 +122,12 @@ def compare(before_date):
     # Every company that shows up in either pull.
     companies = sorted(set(jobs_before["company"]) | set(jobs_now["company"]))
 
+    # Boards that fetch_jobs.py couldn't load this time. Their roles aren't in
+    # jobs.csv, but that doesn't mean the roles were closed.
+    failed = []
+    if os.path.exists("failed_boards.txt"):
+        failed = open("failed_boards.txt").read().split("\n")
+
     rows = []
     for company in companies:
         before = company_roles(sales_before, company)
@@ -133,6 +139,22 @@ def compare(before_date):
 
         sales_roles_before = len(before)
         sales_roles_now = len(now)
+
+        if company in failed:
+            # The board couldn't be read, so leave the "now" columns blank.
+            rows.append({
+                "company": company,
+                "sales_roles_before": sales_roles_before,
+                "sales_roles_now": "",
+                "sales_change": "",
+                "total_roles_before": int((jobs_before["company"] == company).sum()),
+                "total_roles_now": "",
+                "rank_before": ranks_before.get(company, ""),
+                "rank_now": "",
+                "new_sales_roles": "board couldn't be read",
+                "closed_sales_roles": "",
+            })
+            continue
 
         rows.append({
             "company": company,
@@ -150,10 +172,12 @@ def compare(before_date):
 
     changes = pd.DataFrame(rows)
     # Biggest increase in sales roles first. Ties go to the company with
-    # more sales roles open now.
-    return changes.sort_values(
-        ["sales_change", "sales_roles_now"], ascending=[False, False]
-    )
+    # more sales roles open now. Boards that couldn't be read go last.
+    order = changes.assign(
+        change=pd.to_numeric(changes["sales_change"], errors="coerce"),
+        now=pd.to_numeric(changes["sales_roles_now"], errors="coerce"),
+    ).sort_values(["change", "now"], ascending=[False, False], na_position="last")
+    return changes.loc[order.index]
 
 
 if __name__ == "__main__":
@@ -172,7 +196,7 @@ if __name__ == "__main__":
             "company", "sales_roles_before", "sales_roles_now",
             "sales_change", "rank_before", "rank_now",
         ]]
-        moved = short[short["sales_change"] != 0]
+        moved = short[(short["sales_change"] != 0) & (short["sales_change"] != "")]
         print(f"Compared with the snapshot from {before_date}.")
         print(f"{len(moved)} of {len(changes)} companies changed their sales role count:\n")
         if len(moved) > 0:

@@ -1,6 +1,6 @@
 # cyber-sales-signal
 
-A small sourcing tool that ranks private cybersecurity companies by how much sales hiring they're doing right now. It reads open roles from public job boards (Greenhouse, Lever and Ashby) and currently ranks 28 of the 56 companies in `companies.csv`.
+A small sourcing tool that ranks private cybersecurity companies by how much sales hiring they're doing right now. It reads open roles from public job boards (Greenhouse, Lever and Ashby) and currently ranks 26 of the 56 companies in `companies.csv`.
 
 ## What it found on November 9
 Doppel came first with 18 of its 26 openings in sales (69%), followed by Cogent with 21 of 52 and 7AI with 20 of 45. I didn't know much about Doppel going in, but once I read up on it and saw it had raised a Series C a year ago, the result made sense. Of the 59 sales openings across Doppel, 7AI, and Cogent, 33 were for account executives, mostly covering U.S. regions, and just one was for an SDR. My guess is they already know who they're selling to and have leads coming in, so they need people who can close. Cogent had the most sales openings (21) and was the only one of the three hiring for sales ops (3), which suggests its sales team is already big enough to need more support.
@@ -15,24 +15,30 @@ Daylight Security made the biggest jump, going from 12th to 1st. Its sales openi
 
 7AI moved from 3rd to 2nd, with 21 of its 45 openings in sales. Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff.
 
+## What changed by December 26
+
+7AI moved from 2nd to 1st, with 22 of its 45 openings in sales. Daylight Security dropped from 1st to 4th as its sales openings fell from 21 to 18. The top four are close, and Doppel and Daylight are 0.11 points apart.
+
+Zafran had the biggest drop, from 15 sales openings to 11. Socket, Obsidian Security, VulnCheck, WitnessAI and Overwatch Data each added three. Neo and Xage Security aren't ranked in this pull because the tool couldn't read their job boards.
+
 ## Current ranking
 
-Top 10 from `ranked.csv`, in score order. Share is sales roles as a percentage of all open roles. Change is sales roles now minus sales roles on November 9, from `changes.csv`.
+Top 10 from `ranked.csv`, in score order. Share is sales roles as a percentage of all open roles. Change is sales roles now minus sales roles on November 23, from `changes.csv`.
 
-Last updated: November 23, 2026
+Last updated: December 26, 2026
 
-| Company | Total roles | Sales roles | Share | Change since Nov 9 | Raised recently |
+| Company | Total roles | Sales roles | Share | Change since Nov 23 | Raised recently |
 |---|---|---|---|---|---|
-| Daylight Security | 34 | 21 | 62% | +16 | No |
-| 7AI | 45 | 21 | 47% | +1 | Yes |
-| Cogent Security | 54 | 21 | 39% | 0 | No |
-| Doppel | 23 | 15 | 65% | -3 | No |
-| HiddenLayer | 19 | 14 | 74% | -1 | No |
-| Endor Labs | 43 | 16 | 37% | +3 | No |
-| Zafran | 36 | 15 | 42% | 0 | No |
-| AegisAI | 24 | 11 | 46% | 0 | No |
-| Neo | 19 | 9 | 47% | 0 | No |
-| Socket | 23 | 7 | 30% | -1 | Yes |
+| 7AI | 45 | 22 | 49% | +1 | Yes |
+| Cogent Security | 55 | 22 | 40% | +1 | No |
+| Doppel | 22 | 16 | 73% | +1 | No |
+| Daylight Security | 34 | 18 | 53% | -3 | No |
+| HiddenLayer | 20 | 14 | 70% | 0 | No |
+| Endor Labs | 29 | 13 | 45% | -3 | No |
+| Zafran | 26 | 11 | 42% | -4 | No |
+| AegisAI | 24 | 10 | 42% | -1 | No |
+| Socket | 27 | 10 | 37% | +3 | Yes |
+| Obsidian Security | 20 | 9 | 45% | +3 | Yes |
 
 ## Why sales hiring
 
@@ -61,7 +67,7 @@ score       = sales_roles * (1 + sales_share)
 
 ## Notes
 
-This tool only reads Greenhouse, Lever and Ashby job boards. 28 of the 56 companies in `companies.csv` aren't ranked. 10 use hiring systems the tool can't read (8 of them Comeet, 1 Rippling and 1 JazzHR), 5 post jobs only on their own site, 11 had no listings I could find, and 2 have a board with no open roles.
+This tool only reads Greenhouse, Lever and Ashby job boards. 30 of the 56 companies in `companies.csv` aren't ranked, including Neo and Xage Security, whose job boards couldn't be read on December 26. 10 use hiring systems the tool can't read (8 of them Comeet, 1 Rippling and 1 JazzHR), 5 post jobs only on their own site, 11 had no listings I could find, and 2 have a board with no open roles.
 
 Talent pool and general application postings (like "Don't see a role that fits? Apply here.") are excluded from `jobs.csv`, since they aren't real openings.
 
@@ -81,7 +87,7 @@ The score is weighted toward count. A v2 could weight share more heavily, which 
 
 The list is 56 private, venture-backed cybersecurity companies, mostly US-based, most of which announced a Series A, B or C between November 2024 and November 2026. I used an AI assistant to draft the first 50 and check them against news reports. I cut 4, added Spur, Oligo and Daylight, and added 7 more from the Form D search, which were picked for filing a raise of $5M or more in the last 12 months.
 
-This is two pulls, November 9 and November 23. Two weeks is short, so a change of one or two roles doesn't mean much. A role that's gone could have been filled or taken down, and the tool can't tell which.
+This is three pulls, November 9, November 23 and December 26. The December 26 pull was the day after Christmas, so a change of one or two roles doesn't mean much. A role that's gone could have been filled or taken down, and the tool can't tell which.
 
 ## How to run it
 
