@@ -443,8 +443,17 @@
   /* Same type as the Texas site: heavier headings, and a little bigger on laptop and desktop screens */
   h1, .note-head h2 { font-weight: 600; }
   .graph-head h2, .row h2, .toolbar h2 { font-weight: 500; }
-  @media (min-width: 761px) { html { font-size: 110%; } }
-  @media (min-width: 1151px) { :root { --wide: min(90%, 1310px); } }
+  @media (min-width: 761px) { html { font-size: 121%; } }
+  @media (min-width: 1151px) { :root { --wide: min(92%, 1440px); } }
+
+  /* A bigger bar across the top */
+  @media (min-width: 761px) {
+    .signature { font-size: 1.5rem; }
+    .tabs button { font-size: 1.02rem; }
+    .mast .actions { font-size: .95rem; }
+    .export { height: 2.1rem; }
+  }
+  @media (min-width: 921px) { :root { --mast: 76px; } }
 </style>
 </head>
 <body id="top">
