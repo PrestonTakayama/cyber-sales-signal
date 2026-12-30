@@ -3,352 +3,539 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Cyber Sales Signal</title>
 <meta name="description" content="Which private cybersecurity companies are hiring for sales right now, ranked from their public job boards.">
 <link rel="icon" href="data:,">
 <style>
   :root {
     color-scheme: light;
-    --paper: #ffffff;
-    --ink: #16181d;
-    --muted: #555b66;
-    --rule: #dfe2e8;
-    --rule-strong: #b3b9c4;
-    --blue: #1a4fd6;
-    --blue-dark: #123a9e;
-    --soft: #eef3fd;
-    --soft-rule: #cbd7ef;
-    --hover: #f5f7fb;
-    --bar-rest: #cfd6e4;
-    --sans: Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --serif: Aptos, Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --paper: #fff;
+    --ink: #101e32;
+    --copy: #293748;
+    --muted: #596677;
+    --rule: #d4d9df;
+    --soft: #e8ebef;
+    --panel: #f7f9fb;
+    --blue: #375578;
+    --bar: #405c78;
+    --rest: #cbd5e1;
+    --hot: #be4117;
+    --accent: #dd5320;
+    --hover: #f4f6f9;
+    --edge: #b7c0ca;
+    --sans: Aptos, Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(30px, 4vw, 68px);
+    --wide: min(88%, 1192px);
+    --mast: 64px;
   }
-
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 72px; }
-  @media (min-width: 900px) { html { zoom: 1.2; } }   /* everything 20% bigger on a laptop screen */
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 16px/1.5 var(--sans);
-  }
-  a { color: var(--blue); text-underline-offset: .2em; }
-  a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .mono { font-variant-numeric: tabular-nums; }
-  [hidden] { display: none !important; }
-  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px) 72px; }
+  html { scroll-padding-top: calc(var(--mast) + 16px); }
+  body { margin:0; background:var(--paper); color:var(--ink); font: 1rem/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  .wrap { width:var(--wide); margin-inline:auto; }
+  h1,h2,h3,h4,h5,p,dl,dd,figure { margin:0; }
+  h1,h2,h3,h4 { line-height:1.22; font-weight:600; color:var(--ink); text-wrap:balance; }
+  button,select { font:inherit; color:inherit; cursor:pointer; }
+  button { padding:0; border:0; background:none; }
+  a,.linkbtn { color:var(--ink); text-underline-offset:.23em; text-decoration:underline; text-decoration-color:#7a889a; text-decoration-thickness:1px; }
+  a:hover,.linkbtn:hover,.mast a:hover { color:var(--hot); text-decoration-color:currentColor; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  [hidden] { display:none!important; }
+  .hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip { position:absolute; top:-120px; left:5%; z-index:12; padding:.7rem; background:var(--paper); }
+  .skip:focus { top:0; }
 
-  /* Buttons. Every one of these does something when pressed. */
+  /* Navigation is separate from the controls that change a chart. */
+  .mast { position:sticky; top:0; z-index:10; border-bottom:1px solid var(--rule); background:var(--paper); }
+  .mast-inner, .tabs, .actions, .export, .signature { display:flex; align-items:center; }
+  .mast-inner { height:var(--mast); gap:clamp(28px,3.2vw,48px); white-space:nowrap; }
+  .signature { font-size:1.38rem; font-weight:600; color:var(--ink); }
+  .mast a { text-decoration:none; }
+  .tabs { margin-left:auto; align-self:stretch; gap:clamp(24px,2.3vw,40px); }
+  .tabs button { display:flex; align-items:center; height:100%; position:relative; color:var(--muted); font-size:.93rem; font-weight:500; }
+  .tabs button:hover,.tabs button[aria-selected=true] { color:var(--ink); }
+  .tabs button[aria-selected=true]::after { content:""; position:absolute; inset:auto 0 -1px; height:3px; background:var(--accent); }
+  .mast .actions { margin-left:0; gap:21px; font-size:.875rem; }
+  .mast .code-link { color:var(--ink); text-decoration:underline; font-weight:500; }
+  .export { border:1px solid var(--edge); padding:0 13px; height:34px; gap:8px; color:var(--ink); border-radius:4px; font-weight:500; }
+  .export svg { width:15px; height:15px; }
+  .export:hover { border-color:var(--blue); color:var(--blue); }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
-    border: 1px solid var(--blue);
-    border-radius: 6px;
-    background: var(--blue);
-    color: #fff;
-    font: 600 15px/1.2 var(--sans);
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
-  .btn.ghost { background: #fff; color: var(--blue); }
-  .btn.ghost:hover { background: var(--soft); color: var(--blue-dark); }
-  .btn.small { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  /* Lead with the question. The date line sits with the data source. */
+  #ranking { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.99fr); column-gap:clamp(42px,5.25vw,84px); padding:clamp(30px,3.2vw,50px) 0 70px; }
+  .hero, .lede { display:contents; }
+  h1,.note-head h2 { font-size:clamp(2.375rem,3.75vw,3.28rem); line-height:1.1; font-weight:400; }
+  .lede h1 { grid-area:1/1; }
+  .lede h1+p { grid-area:2/1; font-size:clamp(1rem,1.28vw,1.12rem); line-height:1.48; color:var(--copy); margin-top:12px; max-width:58ch; text-wrap:pretty; }
+  .lede h1+p+p { grid-area:1/2/3/3; align-self:center; font-size:1rem; line-height:1.62; color:#364455; text-wrap:pretty; }
+  #ranking>.feature, #ranking>.row, #ranking>.tool, .byline { grid-column:1/-1; min-width:0; }
+  .byline { grid-row:4; border-top:1px solid var(--rule); color:var(--muted); font-size:.815rem; line-height:1.55; padding-top:13px; }
+  .byline a { margin-left:4px; white-space:nowrap; }
+  .feature { grid-row:3; display:grid; grid-template-columns:minmax(0,2.12fr) minmax(305px,1fr); gap:var(--gutter); margin-top:clamp(24px,2.5vw,38px); padding:29px 0 22px; align-items:stretch; border-top:1.5px solid var(--ink); }
+  .chartcol { display:grid; grid-template-columns:minmax(0,1fr) max-content; grid-template-rows:auto 1fr auto; align-items:center; column-gap:14px; min-width:0; }
+  .graph-head h2,.row h2,.toolbar h2 { font-size:clamp(1.52rem,2.25vw,1.875rem); font-weight:400; }
+  .sub { color:var(--muted); font-size:.9rem; line-height:1.45; margin-top:4px; }
+  .whatif, .seg { display:inline-flex; align-items:center; flex-wrap:nowrap; }
+  .whatif>span { color:var(--muted); font-size:.825rem; margin-right:12px; }
+  .whatif button,.seg button,select { padding:0 11px; height:34px; white-space:nowrap; border:1px solid var(--rule); border-radius:0; font-size:.875rem; font-weight:500; color:var(--copy); background:var(--paper); }
+  .whatif button:first-of-type,.seg button:first-of-type { border-radius:5px 0 0 5px; }
+  .whatif button:last-of-type,.seg button:last-of-type { border-radius:0 5px 5px 0; }
+  .whatif button+button,.seg button+button { margin-left:-1px; }
+  .whatif button:hover,.seg button:enabled:hover { background:var(--hover); color:var(--ink); }
+  :is(.whatif,.seg) button[aria-pressed=true]:enabled { position:relative; z-index:1; color:white; background:var(--ink); border-color:var(--ink); }
+  :is(.whatif,.seg) button:focus-visible { position:relative; z-index:2; }
+  .seg button:disabled { color:#8493a9; cursor:default; }
+  .hbars,.fig-note { grid-column:1/-1; }
+  .hbars { display:grid; grid-template-rows:repeat(10,1fr); margin:16px 0 12px; align-self:stretch; min-width:0; }
+  .hrow,.drow { width:100%; display:grid; align-items:center; text-align:left; font-variant-numeric:tabular-nums; }
+  .hrow { grid-template-columns:22px minmax(0,10rem) minmax(0,1fr) 4.5rem; min-height:clamp(34px,4.35vh,42px); column-gap:14px; padding:0 6px 0 0; line-height:1.25; }
+  .hr-rank { font-size:.84rem; color:var(--muted); text-align:right; }
+  .hr-name { color:var(--ink); font-size:.965rem; font-weight:500; }
+  .hr-track,.hr-bar,.hr-bar i { display:block; }
+  .hr-track { min-width:0; }
+  .hr-bar { height:12px; background:var(--rest); }
+  .hr-bar i { height:100%; background:var(--bar); }
+  .hr-val { font-weight:500; font-size:.96rem; text-align:right; white-space:nowrap; }
+  .hrow.is-shown .hr-bar i { background:var(--accent); }
+  .hrow.is-shown .hr-name,.hrow.is-shown .hr-val { color:var(--hot); font-weight:600; }
+  .hrow.is-picked .hr-name { font-weight:600; }
+  .hrow:hover, .drow:hover { background:var(--hover); }
+  .fig-note { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; font-size:.825rem; line-height:1.5; color:var(--muted); }
+  .fig-note b { color:var(--copy); font-weight:600; }
+  .readout { display:flex; flex-direction:column; padding:4px 0 4px clamp(24px,2.8vw,42px); font-variant-numeric:tabular-nums; min-width:0; border-left:1px solid var(--rule); }
+  .selected { display:flex; align-items:center; justify-content:space-between; min-height:20px; line-height:1.35; color:var(--hot); font-size:.91rem; font-weight:600; }
+  #reset { color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  #reset:hover { color:var(--ink); }
+  .readout h3 { margin-top:6px; font-size:clamp(1.5rem,2vw,1.825rem); overflow-wrap:anywhere; }
+  #sel-what { color:var(--copy); font-size:.94rem; line-height:1.44; min-height:2.88em; margin-top:6px; }
+  .readout dl { display:flex; flex-direction:column; flex:1; margin:18px 0 20px; }
+  .readout dl>div { display:flex; flex:1; justify-content:space-between; gap:8px; align-items:center; font-size:.965rem; border-top:1px solid var(--soft); padding:8px 0; line-height:1.36; }
+  .readout dt { color:var(--muted); }
+  .readout dd { font-weight:500; text-align:right; }
+  .readout .linkbtn { display:flex; align-items:center; align-self:flex-start; font-weight:500; font-size:.94rem; }
+  .readout .linkbtn::after,.btn::after { content:""; width:6px; height:6px; transform:rotate(-45deg); border:solid currentColor; border-width:0 1.5px 1.5px 0; margin-left:9px; }
 
-  /* Header */
+  /* Research takeaway, snapshots and chart controls */
+  .row { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:7%; margin:48px 0; padding-top:38px; border-top:1px solid var(--rule); align-items:start; }
+  .lead h2 { margin-bottom:15px; }
+  .lead p { font-size:1.04rem; line-height:1.67; color:var(--copy); text-wrap:pretty; }
+  .pick { display:none; }
+  .lead .actions { flex-wrap:wrap; gap:10px 22px; margin-top:18px; font-size:.94rem; }
+  .row figure { min-width:0; display:grid; grid-template-columns:1fr max-content; align-items:center; gap:12px 18px; }
+  .row figure h3,.single h3,.read h3 { font-size:1.13rem; }
+  .plot { grid-column:1/-1; height:248px; min-width:0; touch-action:pan-y; cursor:pointer; }
+  .plot>svg { width:100%; height:100%; display:block; overflow:visible; }
+  .plot polyline { stroke:var(--accent); }
+  .plot circle { fill:var(--accent); }
+  .plot polyline[stroke="#5f7190"] { stroke:#a0afc0; stroke-width:1.5; }
+  .plot circle[fill="#5f7190"] { fill:#a0afc0; }
+  .plot text { font:13px var(--sans); fill:var(--muted); font-variant-numeric:tabular-nums; }
+  .plot .on { fill:var(--ink); font-weight:600; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round; }
+  .chips { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:3px 17px; }
+  .chips button { min-height:32px; font-size:.86rem; color:var(--muted); }
+  .chips button:hover { color:var(--ink); }
+  .chips button[aria-pressed=true] { color:var(--hot); font-weight:600; text-decoration:underline; text-underline-offset:6px; }
+  /* The full ranking */
 
-  .app-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .brand { font-size: 19px; font-weight: 650; }
-  /* Top of the page: what this is, the headline numbers, and the pick */
-
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
-    align-items: start;
-    gap: 28px 64px;
-    padding: 40px 0 36px;
-  }
-  h1 {
-    margin: 0;
-    font: 600 clamp(32px, 4vw, 44px)/1.15 var(--serif);
-  }
-  .desc { max-width: 50ch; margin: 16px 0 0; font-size: 20px; line-height: 1.4; }
-  .why { max-width: 58ch; margin: 12px 0 0; color: var(--muted); font-size: 16px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 30px 0 0; }
-  .stats div { display: flex; flex-direction: column; }
-  .stats dd { order: -1; margin: 0; font: 600 40px/1.05 var(--serif); }
-  .stats dt { color: var(--muted); font-size: 14px; }
-  .snapshot { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-
-  .lead { margin-top: 10px; padding: 16px 0 0; border-top: 2px solid var(--ink); }
-  .lead h2 { margin: 0 0 8px; font: 600 21px/1.3 var(--sans); }
-  .pick { display: none; }
-  .lead p { margin: 0 0 14px; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-
-  /* Tabs. The bar stays at the top of the window while you scroll a tab. */
-
-  .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    gap: 2px;
-    overflow-x: auto;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .tabs button {
-    min-height: 54px;
-    padding: 0 20px;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    background: none;
-    color: var(--muted);
-    font: 600 16px/1.2 var(--sans);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .tabs button:hover { background: var(--hover); color: var(--ink); }
-  .tabs button[aria-selected="true"] { border-bottom-color: var(--blue); color: var(--ink); }
-  .tabs button:focus-visible { outline-offset: -3px; }
-  .panel { padding-top: 34px; }
-
-  /* Ranking */
-
-  .read h3 { margin: 0 0 8px; font: 600 21px/1.15 var(--serif); }
-  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; margin: 4px 0 26px; padding: 20px 24px; background: var(--hover); }
-  .read p { margin: 0 0 8px; font-size: 15px; }
+  .tool { padding-top: 42px; border-top: 1px solid var(--rule); }
+  .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .95rem; }
+  .howto li { display: flex; align-items: center; gap: 8px; }
+  .swatch { display: inline-block; width: 20px; height: 9px; }
+  .swatch.sales { background: var(--blue); }
+  .swatch.rest { background: var(--rest); }
+  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 7%; margin: 28px 0 30px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .read h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+  .read p { font-size: .98rem; line-height: 1.6; color: var(--copy); margin-bottom: 8px; }
   .read p:last-child { margin-bottom: 0; }
-  .example { font: 15px/1.5 var(--sans); }
+  .example { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
 
   .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; }
-  .control { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 14px; }
+  .control { min-width:0; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .88rem; }
   .control.push { margin-left: auto; }
-  select {
-    min-height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 6px;
-    background: #fff;
-    color: var(--ink);
-    font: 500 14px/1.2 var(--sans);
-  }
-  .seg button:disabled { color: #8a909b; background: var(--hover); cursor: default; }
-  .showing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 38px; margin: 0 0 8px; color: var(--muted); font-size: 14px; }
-  .linkbtn { padding: 0; border: 0; background: none; color: var(--blue); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-  .linkbtn:hover { color: var(--blue-dark); }
-
-  .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; padding-bottom: 14px; }
-  .toolbar h2 { margin: 0; font: 600 34px/1.1 var(--serif); }
-  .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
-  .howto li { display: flex; align-items: center; gap: 8px; }
-  .swatch { width: 22px; height: 10px; }
-  .swatch.sales { background: var(--blue); }
-  .swatch.rest { background: var(--bar-rest); }
-
-  .seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
-  .seg button {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-right: 1px solid var(--rule-strong);
-    background: #fff;
-    color: var(--ink);
-    font: 500 14px/1.2 var(--sans);
-    cursor: pointer;
-  }
-  .seg button:last-child { border-right: 0; }
-  .seg button:hover { background: var(--hover); }
-  .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  select { height:36px; border-radius:4px; max-width:100%; }
+  .seg button { height:36px; }
+  .showing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 34px; margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
 
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  thead th {
-    padding: 10px 12px;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--rule-strong);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: right;
-    white-space: nowrap;
-  }
+  thead th { padding: 12px 10px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .86rem; font-weight: 500; text-align: right; white-space: nowrap; }
   thead th a { color: inherit; }
-  thead th a:hover { color: var(--blue); }
-  tbody td { height: 54px; padding: 8px 12px; border-bottom: 1px solid var(--rule); font-size: 15px; text-align: right; white-space: nowrap; }
+  tbody td { height: 58px; padding: 13px 10px; border-bottom: 1px solid var(--soft); font-size: .98rem; text-align: right; white-space: nowrap; }
   .c-rank { width: 44px; color: var(--muted); }
   .c-name, .c-bar, .c-fund { text-align: left; }
-  td.c-name { font-size: 16px; font-weight: 600; white-space: normal; }
+  td.c-name { font-size: 1.05rem; font-weight: 600; white-space: normal; }
   td.c-bar { width: 20%; min-width: 120px; }
-  td.c-fund { color: var(--ink); font-size: 14px; }
+  td.c-fund { font-size: .92rem; }
   td.c-fund .none { color: var(--muted); }
-  .delta { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .delta { display: block; font-size: .84rem; font-weight: 600; line-height: 1.35; }
   .delta.up { color: var(--blue); }
   .delta.down { color: var(--muted); }
-  .new-tag { margin-left: 8px; padding: 0 5px; border: 1px solid var(--blue); border-radius: 3px; color: var(--blue); font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .what { display: block; max-width: 46ch; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.35; }
-  .match { display: block; color: var(--blue-dark); font-size: 13px; font-weight: 600; }
-  td.c-sales { color: var(--blue); font-weight: 700; }
+  .new-tag { margin-left: 8px; padding: 0 5px; border: 1px solid var(--blue); border-radius: 3px; color: var(--blue); font-size: .72rem; font-weight: 600; white-space: nowrap; }
+  .what { display: block; max-width: 45ch; color: var(--muted); font-size: .86rem; font-weight: 400; line-height: 1.35; }
+  .match { display: block; color: var(--blue); font-size: .86rem; font-weight: 600; }
+  td.c-sales { color: var(--blue); font-weight: 600; }
   td.c-total { color: var(--muted); }
-  td.c-score { font-variant-numeric: tabular-nums; font-size: 15px; }
   .c-open { width: 1%; }
   td.c-open { padding-right: 0; }
-  .sub { display: none; color: var(--muted); font-size: 13px; font-weight: 400; }
-  .bar { display: flex; height: 10px; background: var(--bar-rest); }
+  .sub2 { display: none; }
+  td .sub { display: none; margin: 0; font-size: .84rem; font-weight: 400; }
+  .bar { display: flex; height: 10px; background: var(--rest); }
   .bar span { background: var(--blue); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 5px; background: none; color: var(--ink); font: 500 .875rem/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { border-color: var(--hot); color: var(--hot); }
 
-  tr.row { cursor: pointer; }
-  tr.row:hover td { background: var(--hover); }
-  tr.row.is-open td { background: var(--soft); border-bottom-color: var(--soft); }
-
-  tr.detail td { height: auto; padding: 6px 16px 28px 56px; border-bottom: 1px solid var(--rule-strong); background: var(--soft); text-align: left; white-space: normal; }
+  tr.row-co { cursor: pointer; }
+  tr.row-co:hover td { background: var(--hover); }
+  tr.row-co.is-open td { background: var(--panel); border-bottom-color: var(--panel); }
+  tr.row-co.is-open td:first-child { box-shadow: inset 2px 0 0 var(--hot); }
+  tr.detail td { height: auto; padding: 8px 18px 30px 56px; border-bottom: 1px solid var(--rule); background: var(--panel); text-align: left; white-space: normal; box-shadow: inset 2px 0 0 var(--hot); }
   .detail-grid { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 20px 44px; }
-  .detail h3 { margin: 0; font: 600 30px/1.1 var(--serif); overflow-wrap: anywhere; }
-  .about-what { margin: 8px 0 0; }
+  .detail h3 { font-size: 1.9rem; line-height: 1.1; font-weight: 600; overflow-wrap: anywhere; }
+  .about-what { margin: 8px 0 0; color: var(--copy); }
   .sum { margin: 6px 0 12px; color: var(--muted); }
-  .flag { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid var(--blue); background: #fff; font-size: 14px; }
-  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: 14px; line-height: 1.4; }
+  .flag { margin: 0 0 16px; padding: 10px 12px; border-left: 2px solid var(--blue); background: var(--hover); font-size: .9rem; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: .92rem; line-height: 1.4; }
   .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; }
-  .mix { margin: 0 0 6px; padding: 0; list-style: none; font-size: 14px; }
+  .mix { margin: 0 0 6px; padding: 0; list-style: none; font-size: .92rem; }
   .mix li { display: grid; grid-template-columns: minmax(0, 250px) 26px minmax(40px, 1fr); align-items: center; gap: 0 10px; padding: 4px 0; }
-  .mix .n { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .mix .n { font-weight: 600; text-align: right; }
   .mix .bar { height: 8px; background: none; }
-  .mix-note { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .mix-note { margin: 0 0 18px; color: var(--muted); font-size: .84rem; }
   .role-groups { columns: 2; column-gap: 40px; }
-  .role-groups h5 { margin: 0; padding: 12px 0 4px; font: 600 13px/1.3 var(--sans); color: var(--muted); break-after: avoid; }
+  .role-groups h5 { margin: 0; padding: 12px 0 4px; font: 600 .84rem/1.3 var(--sans); color: var(--muted); break-after: avoid; }
   .role-groups section:first-child h5 { padding-top: 0; }
-  .roles-title { margin: 4px 0 6px; color: var(--muted); font: 600 14px/1.3 var(--sans); }
-  .roles { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
-  .roles li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--soft-rule); overflow-wrap: anywhere; }
-  .where { display: block; color: var(--muted); font-size: 13px; }
+  .roles-title { margin: 4px 0 6px; color: var(--muted); font: 600 .9rem/1.3 var(--sans); }
+  .roles { margin: 0; padding: 0; list-style: none; font-size: .92rem; line-height: 1.35; }
+  .roles li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .where { display: block; color: var(--muted); font-size: .84rem; }
   .state { padding: 14px 12px; color: var(--muted); }
 
-  /* Research notes */
+  /* Findings, Top 10 and Method */
 
-  .note-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-  .note-head h2 { margin: 0; font: 600 34px/1.1 var(--serif); }
-  .note-head p { margin: 0; color: var(--muted); font-size: 13px; }
-  .note-row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .note-row > h3 { margin: 0; font: 600 23px/1.25 var(--serif); }
-  .note-body { font-size: 17px; line-height: 1.55; }
-  .note-body p { margin: 0 0 10px; }
+  .notes { max-width: 1030px; margin: 46px auto 70px; }
+  .note-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+  .note-head h2 { font: 400 clamp(2.375rem, 3.75vw, 3.28rem)/1.1 var(--sans); }
+  .note-head p { color: var(--muted); font-size: .9rem; }
+  .note-row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 8px 30px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .note-row > h3 { font-size: 1.37rem; line-height: 1.25; font-weight: 500; }
+  .note-body { font-size: 1.04rem; line-height: 1.68; color: var(--copy); }
+  .note-body p { margin: 0 0 12px; }
   .note-body p:last-child { margin-bottom: 0; }
-  .note-body ul { margin: 0; padding-left: 20px; }
+  .note-body ul { margin: 0; padding-left: 1.2em; }
   .note-body li { margin-bottom: 8px; }
   .note-body li:last-child { margin-bottom: 0; }
-  .note-body h4 { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
-  .note-body h4:not(:first-child) { margin-top: 16px; }
-  .formula { max-width: 69ch; margin: 0 0 10px; padding: 10px 14px; background: var(--hover); border: 1px solid var(--rule); font: 13px/1.65 var(--mono); overflow-x: auto; }
-  .note-body .cos { max-width: 860px; margin: 0; padding: 0; list-style: none; }
-  .note-body .cos li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 20px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .note-body li::marker { color: var(--blue); }
+  .note-body h4 { margin: 0 0 6px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+  .note-body h4:not(:first-child) { margin-top: 18px; }
+  .formula { max-width: 100%; margin: 0 0 10px; padding: 12px 14px; background: var(--hover); border: 1px solid var(--rule); color: var(--ink); font: .94rem/1.65 var(--sans); white-space:pre-wrap; overflow-x: auto; }
+  .note-body .cos { margin: 0; padding: 0; list-style: none; }
+  .note-body .cos li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 24px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .note-body .cos li:first-child { padding-top: 0; }
   .note-body .cos li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .cos strong { font-weight: 600; }
+  .cos strong { font-weight: 600; color: var(--ink); }
   .cos span { display: block; }
-  .cos .round { color: var(--muted); font-size: 14px; }
-  .solo { padding: 22px 0 0; }
-  .solo > p { margin-bottom: 18px; }
-  .foot { margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .cos .round { color: var(--muted); font-size: .92rem; }
+  .solo { padding: 24px 0 0; }
+  .solo > p { margin-bottom: 20px; }
+  .foot { margin-top: 22px; color: var(--muted); font-size: .9rem; }
 
-  @media (max-width: 900px) {
-    .intro { grid-template-columns: minmax(0, 1fr); padding: 28px 0 32px; }
-    td.c-bar { width: 16%; min-width: 80px; }
-    .detail-grid { grid-template-columns: minmax(0, 1fr); }
-    .read { grid-template-columns: minmax(0, 1fr); }
-    .control.push { margin-left: 0; }
-    tr.detail td { padding-left: 16px; }
+  /* Change since the last pull, drawn at the top of Findings */
+
+  .single { margin: 30px 0 14px; padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+  .single h3 { font-size: 1.25rem; font-weight: 600; }
+  .diffs { margin-top: 14px; }
+  .drow { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 1fr) 7.5rem; align-items: center; gap: 0; width: 100%; height: 32px; padding: 0 6px; border-radius: 4px; text-align: left; font-variant-numeric: tabular-nums; }
+  .drow:hover { background: var(--hover); }
+  .d-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+  .d-neg, .d-pos { display: flex; height: 12px; }
+  .d-neg { justify-content: flex-end; border-right: 1px solid #5d6980; }
+  .d-neg i { display: block; background: #95a5b8; }
+  .d-pos i { display: block; background: var(--blue); }
+  .d-val { text-align: right; font-size: .9rem; color: var(--copy); }
+
+  .bar { border-radius:0; }
+  .tool { min-width:0; }
+  .tool td.c-name { min-width:155px; }
+  .tool td.c-open button { color:var(--blue); border:none; padding:0 3px; }
+  .tool td.c-open button:hover { color:var(--hot); }
+  .tool td.c-open button::after { transform:rotate(45deg); margin-bottom:4px; }
+  .tool td.c-open button[aria-expanded=true]::after { transform:rotate(225deg); margin:5px 0 0 9px; }
+  .tool .delta,.tool .what { margin-top:3px; }
+  .tool .delta { font-weight:500; }
+  @media (min-width:761px) { .tool .row-co { scroll-margin-top:2.85rem; } }
+  .tool th { position:sticky; top:var(--mast); background:white; z-index:2; box-shadow:inset 0 -1px var(--rule), inset 0 1px var(--ink); border:none; }
+  .notes .note-head p { font-size:.95rem; }
+  .note-body h4 { font-size:1.05rem; color:var(--ink); }
+  .note-body .cos li { padding-block:18px; }
+  .note-body .cos .round { margin-top:5px; }
+  .note-body a,.foot a { color:var(--blue); }
+  .note-body a:hover,.foot a:hover { color:var(--hot); }
+  .drow { height:34px; border-radius:0; }
+  .d-neg,.d-pos { height:11px; }
+  .note-body,.detail,.facts,.note-head { overflow-wrap:anywhere; }
+  .read h3 { font-size:1.09rem; }
+  .read .example { font-weight:500; }
+  .facts { grid-template-columns:minmax(72px, 31%) minmax(0,1fr); }
+  .row figure .whatif button { height:32px; }
+  @media (min-width: 1001px) and (max-height:790px) {
+    :root { --mast:60px; }
+    #ranking { padding-top:26px; }
+    .feature { margin-top:23px; padding:22px 0 16px; }
+    .hbars { margin:12px 0; }
+    .lede h1+p { margin-top:9px; }
+    .hrow { min-height:33px; }
+    .readout dl { margin:12px 0 16px; }
   }
-
-  /* Phones: each company becomes a block with its bar underneath */
-
-  @media (max-width: 700px) {
-    .tabs button { min-height: 50px; padding: 0 13px; font-size: 15px; }
-    .panel { padding-top: 26px; }
-    .desc { font-size: 17px; }
-    .stats { gap: 12px 28px; }
-    .stats dd { font-size: 32px; }
-    .seg button { padding: 0 12px; }
-
+  @media (max-width:1150px) {
+    :root { --wide:91%; --gutter:30px; }
+    .mast-inner { gap:24px; }
+    .mast .actions { gap:16px; }
+    .tabs { gap:22px; }
+    .hrow { grid-template-columns:19px minmax(0,9.5rem) minmax(0,1fr) 4rem; column-gap:11px; }
+    .whatif button,.seg button { padding-inline:9px; }
+    .whatif>span { margin-right:8px; }
+    .chartcol { column-gap:10px; }
+    .feature { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); }
+    .readout { padding-left:25px; }
+    .readout dl>div { font-size:.92rem; }
+    .controls { gap:14px 18px; }
+    td.c-bar { width:15%; min-width:80px; }
+    .tool td,.tool th { padding-inline:7px; }
+    .role-groups { columns:1; }
+    .row { gap:5%; }
+  }
+  @media (max-width:1050px) {
+    .signature { font-size:1.14rem; }
+    .tabs { gap:18px; }
+    .mast .actions { gap:14px; }
+    .mast-inner { gap:20px; }
+    .export { padding:0 9px; }
+    .feature { grid-template-columns:minmax(0,1.75fr) minmax(265px,1fr); gap:22px; }
+    .chartcol { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr auto; }
+    .whatif { justify-self:start; margin-top:12px; }
+    .row figure { grid-template-columns:minmax(0,1fr); gap:5px; }
+    .readout { padding:8px 0 8px 20px; }
+    .hrow { grid-template-columns:19px minmax(0,9.4rem) minmax(0,1fr) 4.25rem; }
+    .detail-grid { grid-template-columns:minmax(0,1fr); }
+    tr.detail td { padding-left:18px; }
+    .role-groups { columns:2; }
+    .note-row { grid-template-columns:185px minmax(0,1fr); }
+    .tool .control.push { margin-left:0; }
+    .controls { justify-content:space-between; }
+    .control select { max-width:225px; }
+  }
+  @media (max-width:920px) {
+    :root { --mast:96px; }
+    .mast-inner { flex-wrap:wrap; justify-content:space-between; gap:0; }
+    .mast .actions { height:52px; }
+    .tabs { order:3; height:44px; width:100%; gap:30px; }
+    .signature { font-size:1.21rem; }
+    #ranking { column-gap:30px; }
+    .lede h1+p+p { font-size:.955rem; line-height:1.52; }
+    .readout dl>div { flex-wrap:wrap; gap:2px 8px; }
+    .hrow { grid-template-columns:1.1rem minmax(0,8.25rem) minmax(0,1fr) 3.6rem; column-gap:8px; }
+    .hr-name { font-size:.9rem; }
+    .hr-val { font-size:.86rem; }
+    .fig-note { font-size:.8rem; }
+    .controls { justify-content:flex-start; }
+    .read { gap:25px; }
+    .tool .c-name { width:auto; }
+    .tool td,.tool th { font-size:.845rem; padding-inline:5px; }
+    .tool td.c-bar { min-width:42px; width:11%; }
+    .tool td.c-name { min-width:105px; font-size:.96rem; }
+  }
+  @media (max-width:760px) {
+    :root { --wide:90%; --mast:0px; }
+    .mast { position:static; }
+    .mast-inner { height:auto; }
+    .mast .actions { height:56px; }
+    .tabs { gap:0; justify-content:space-between; }
+    .tabs button { font-size:.91rem; }
+    .signature { font-size:1.12rem; }
+    .mast .code-link { font-size:.84rem; }
+    #ranking { padding:24px 0 48px; grid-template-columns:minmax(0,1fr); }
+    .lede h1, .lede h1+p, .lede h1+p+p { grid-area:auto; grid-column:1; }
+    .lede h1 { grid-row:1; font-size:clamp(1.78rem,8.3vw,2.3rem); }
+    .lede h1+p { grid-row:2; font-size:1.015rem; margin-top:11px; max-width:none; }
+    .lede h1+p+p { grid-row:3; margin-top:9px; font-size:.955rem; }
+    .feature { grid-row:4; display:block; margin-top:22px; padding:21px 0 17px; }
+    .byline { grid-row:5; font-size:.81rem; }
+    .chartcol { display:block; }
+    .whatif { margin-top:15px; }
+    .whatif button,.seg button { height:36px; padding:0 11px; font-size:.86rem; }
+    .whatif>span { font-size:.82rem; margin-right:11px; }
+    .hbars { margin:13px 0; }
+    .hrow { min-height:38px; padding:2px 0; grid-template-columns:1.1rem 8.3rem minmax(0,1fr) 3.75rem; gap:8px; }
+    .hr-name,.hr-val { font-size:.9rem; }
+    .hr-bar { height:10px; }
+    .fig-note { gap:4px 12px; }
+    .readout { margin-top:22px; padding:20px 0 5px; border:0; border-top:1px solid var(--rule); }
+    .readout h3 { margin-top:4px; }
+    #sel-what { min-height:0; }
+    .readout dl { margin:14px 0; }
+    .readout dl>div { padding:10px 0; }
+    .readout .linkbtn { padding-block:3px; }
+    .row { display:block; padding-top:24px; margin:28px 0; }
+    .lead p { font-size:1rem; }
+    .row figure { margin-top:27px; }
+    .row .plot { height:232px; }
+    .tool { padding-top:27px; }
+    .howto { font-size:.88rem; gap:5px 15px; }
+    .swatch { width:14px; }
+    .read { grid-template-columns:minmax(0,1fr); margin:20px 0 24px; gap:20px; }
+    .controls { gap:14px 24px; }
+    .control.push { margin-left:0; }
+    .control select { max-width:100%; }
+    .showing { margin:4px 0; }
+    .notes { margin:28px auto 48px; }
+    .note-head h2 { font-size:2.12rem; }
+    .note-row,.note-body .cos li { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .note-row { padding:20px 0; }
+    .note-body { font-size:1rem; }
+    .drow { grid-template-columns:minmax(0,8.2rem) minmax(0,1fr) minmax(0,1fr) 6.1rem; min-height:36px; height:auto; font-size:.9rem; padding:2px 0; }
+    .d-name { white-space:normal; line-height:1.25; }
+    .d-val { font-size:.82rem; }
+    .single { margin-top:23px; padding-bottom:24px; }
+    .tool table, .tool tbody { display:block; }
+    .tool tbody tr.row-co td { padding-inline:0; }
+    .tool tbody td.c-name { min-width:0; overflow-wrap:anywhere; }
+    .tool tbody td.c-bar { min-width:0; width:auto; }
+    .tool td.c-open button { font-size:.83rem; }
+    .tool th { position:static; }
+    .tool tr.row-co.is-open td:first-child { box-shadow:none; }
+    .tool tr.row-co.is-open { box-shadow:inset 2px 0 0 var(--hot); }
+    .tool tr.row-co td.c-rank { text-align:center; }
+    .note-body .cos strong { font-size:1.05rem; }
+    .tool .detail td { font-size:.94rem; }
+    /* Phones: each company becomes a block with its bar underneath */
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tbody tr.row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 10px 4px 12px; border-bottom: 1px solid var(--rule); }
+    tbody tr.row-co { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 10px 4px 12px; border-bottom: 1px solid var(--soft); }
     tbody td { height: auto; padding: 0; border: 0; white-space: normal; }
-    tr.row:hover td, tr.row.is-open td { background: none; }
-    tr.row.is-open { background: var(--soft); border-bottom-color: var(--soft); }
+    tr.row-co:hover td, tr.row-co.is-open td { background: none; box-shadow: none; }
+    tr.row-co.is-open { background: var(--panel); border-bottom-color: var(--panel); }
     td.c-rank { grid-area: 1 / 1; width: auto; text-align: left; }
     td.c-name { grid-area: 1 / 2; }
     td.c-open { grid-area: 1 / 3; width: auto; }
     td.c-bar { grid-area: 2 / 2 / 3 / 4; width: auto; min-width: 0; padding-top: 8px; }
     td.c-sales, td.c-total, td.c-share, td.c-fund, td.c-score { display: none; }
-    .sub { display: block; }
+    td .sub { display: block; }
     tr.detail, tr.detail td { display: block; }
     tr.detail td { padding: 4px 12px 22px; }
     .role-groups { columns: 1; }
-    .read { padding: 16px; }
     .mix li { grid-template-columns: minmax(0, 1fr) 26px 60px; }
-    .note-row, .note-body .cos li { grid-template-columns: minmax(0, 1fr); }
   }
+
+  @media (max-width:535px) {
+    .export { display:none; }
+  }
+  @media (max-width:385px) {
+    .whatif button,.seg button { font-size:.8rem; padding:0 8px; }
+    .whatif>span { font-size:.78rem; margin-right:8px; }
+    .hrow { grid-template-columns:1rem 7.1rem minmax(0,1fr) 3.6rem; gap:6px; min-height:40px; }
+    .hr-name,.hr-val { font-size:.85rem; }
+    .drow { grid-template-columns:6.6rem minmax(0,1fr) minmax(0,1fr) 5.6rem; }
+    .d-val { font-size:.8rem; }
+    .tabs button { font-size:.85rem; }
+    .mast .signature { font-size:1rem; }
+    .mast .code-link { font-size:.79rem; }
+    .seg button,.whatif button { padding:0 7px; }
+  }
+
+  /* Same type as the Texas site: heavier headings, and a little bigger on laptop and desktop screens */
+  h1, .note-head h2 { font-weight: 600; }
+  .graph-head h2, .row h2, .toolbar h2 { font-weight: 500; }
+  @media (min-width: 761px) { html { font-size: 110%; } }
+  @media (min-width: 1151px) { :root { --wide: min(90%, 1310px); } }
 </style>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="signature" href="#ranking">Preston Takayama</a>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections of this page">
+    <button type="button" role="tab" id="tab-ranking" aria-controls="ranking" aria-selected="true">Ranking</button>
+    <button type="button" role="tab" id="tab-findings" aria-controls="findings" aria-selected="false">Findings</button>
+    <button type="button" role="tab" id="tab-top10" aria-controls="top10" aria-selected="false">Top 10</button>
+    <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false">Method</button>
+  </nav>
+    <div class="actions">
+      <a class="code-link" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
+      <a class="export" href="ranked.csv" download="ranked.csv" aria-label="Download the ranking as CSV">
+        <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download CSV
+      </a>
+    </div>
+  </div>
+</header>
 
-<div class="wrap" id="top">
-  <header class="app-header">
-    <div class="brand">Preston Takayama</div>
-    <a class="btn ghost" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
-  </header>
-
-  <main>
-    <div class="intro">
-      <div>
+<main class="wrap" id="content">
+  <div id="panels">
+  <section id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
+    <div class="hero">
+      <div class="lede">
+        <p class="byline">Started Nov 6, 2026. Latest data pull <time id="m-date"></time><span id="saved-note" hidden>, shown from the copy saved in this page</span>. Last updated Dec 26, 2026. <a href="#updates">See updates</a></p>
         <h1>Cyber Sales Signal</h1>
-        <p class="desc">I built this to get a read on which private cybersecurity companies are hiring for sales positions right now.</p>
-        <p class="why">The revenue of private companies is not public, so I use sales hiring as a way to see which companies are selling. Pick a company in the ranking to see what it does, what it last raised and which sales roles it has open.</p>
-        <dl class="stats" id="meta">
-          <div><dt>open roles counted</dt><dd id="m-total">...</dd></div>
-          <div><dt>of them in sales</dt><dd id="m-sales">...</dd></div>
-          <div><dt>companies ranked</dt><dd id="m-companies">...</dd></div>
-        </dl>
-        <p class="snapshot">Started Nov 6, 2026. Latest data pull <time class="mono" id="m-date"></time><span id="saved-note" hidden>, shown from the copy saved in this page</span>. Last updated Dec 26, 2026. <a href="#updates">See updates</a></p>
+        <p>I built this to get a read on which private cybersecurity companies are hiring for sales positions right now.</p>
+        <p>The revenue of private companies is not public, so I use sales hiring as a way to see which companies are selling. Pick a company in the ranking to see what it does, what it last raised and which sales roles it has open.</p>
       </div>
-      <aside class="lead" aria-label="Research takeaway">
-        <h2>Who I’d call first: 7AI</h2>
-        <div class="pick">7AI</div>
-        <p>I’d call 7AI first because it has ranked in the top three in all three pulls and moved up each time. Based on what’s public, Doppel looks like the safer pick because it raised $150 million in December and says it has Fortune 500 customers.</p>
-        <div class="actions">
-          <button type="button" class="linkbtn" id="pick-btn" data-company="7AI">See 7AI’s open sales roles</button>
-          <a href="#why-7ai">Read why</a>
+    </div>
+
+    <div class="feature">
+      <div class="chartcol">
+        <div class="graph-head">
+          <h2 id="top-title">Top 10 by score</h2>
+          <p class="sub" id="top-sub">Open sales roles × (1 + sales share)</p>
         </div>
+        <div class="whatif" id="top-seg" role="group" aria-label="Rank the chart by">
+          <span>Rank by</span>
+          <button type="button" data-metric="score" aria-pressed="true">Score</button>
+          <button type="button" data-metric="sales" aria-pressed="false">Sales roles</button>
+          <button type="button" data-metric="share" aria-pressed="false">Sales share</button>
+        </div>
+        <div class="hbars" id="topchart"></div>
+        <div class="fig-note" id="meta">
+          <span><b id="m-total">...</b> open roles counted, <b id="m-sales">...</b> of them in sales, <b id="m-companies">...</b> companies ranked</span>
+          <span>Greenhouse, Lever and Ashby job boards</span>
+        </div>
+      </div>
+      <aside class="readout" aria-label="The company picked in the chart" aria-live="polite">
+        <div class="selected"><span id="sel-rank"></span><button type="button" id="reset" hidden>Reset</button></div>
+        <h3 id="sel-name"></h3>
+        <p id="sel-what"></p>
+        <dl>
+          <div><dt>Score</dt><dd id="sel-score"></dd></div>
+          <div><dt>Open sales roles</dt><dd id="sel-sales"></dd></div>
+          <div><dt>All open roles</dt><dd id="sel-total"></dd></div>
+          <div><dt>Sales share</dt><dd id="sel-share"></dd></div>
+          <div><dt>Form D filing</dt><dd id="sel-fund"></dd></div>
+          <div><dt id="sel-change-label">Since the last pull</dt><dd id="sel-change"></dd></div>
+        </dl>
+        <button type="button" class="linkbtn" id="sel-open">See its sales roles</button>
       </aside>
     </div>
 
-
-    <div class="tabs" id="tabs" role="tablist" aria-label="Sections of this page">
-      <button type="button" role="tab" id="tab-ranking" aria-controls="ranking" aria-selected="true">Ranking</button>
-      <button type="button" role="tab" id="tab-findings" aria-controls="findings" aria-selected="false">Findings</button>
-      <button type="button" role="tab" id="tab-top10" aria-controls="top10" aria-selected="false">Top 10</button>
-      <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false">Method</button>
+    <div class="row">
+    <div class="lead" aria-label="Research takeaway">
+      <h2>Who I’d call first: 7AI</h2>
+      <div class="pick">7AI</div>
+      <p>I’d call 7AI first because it has ranked in the top three in all three pulls and moved up each time. Based on what’s public, Doppel looks like the safer pick because it raised $150 million in December and says it has Fortune 500 customers.</p>
+      <div class="actions">
+        <button type="button" class="linkbtn" id="pick-btn" data-company="7AI">See 7AI’s open sales roles</button>
+        <a href="#why-7ai">Read why</a>
+      </div>
+    </div>
+      <figure>
+        <h3 id="pulls-title">Open sales roles in each pull</h3>
+        <div class="whatif" id="pull-seg" role="group" aria-label="What the chart shows">
+          <span>Show</span>
+          <button type="button" data-metric="sales" aria-pressed="true">Sales roles</button>
+          <button type="button" data-metric="rank" aria-pressed="false">Rank</button>
+        </div>
+        <div class="plot" id="pulls"></div>
+        <div class="chips" id="pull-chips" role="group" aria-label="Pick a company"></div>
+      </figure>
     </div>
 
-    <div id="panels">
-    <section class="panel" id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
+    <div class="tool">
       <div class="toolbar">
         <div>
           <h2>Company ranking</h2>
@@ -359,8 +546,7 @@
           </ul>
         </div>
       </div>
-
-      <div class="read">
+<div class="read">
         <div>
           <h3>How the score works</h3>
           <p>The score is a company's open sales roles times (1 + sales share). Sales share is the part of all its open roles that are in sales. Funding is shown in its own column and is not part of the score.</p>
@@ -420,15 +606,22 @@
 
       <p class="state" id="status">Loading the ranking.</p>
       <noscript><p class="state">This page needs JavaScript to draw the ranking. The same numbers are in ranked.csv in the repo.</p></noscript>
-    </section>
+    
+    </div>
+  </section>
 
-    <section class="panel" id="findings" role="tabpanel" aria-labelledby="tab-findings">
+  <section class="notes" id="findings" role="tabpanel" aria-labelledby="tab-findings">
       <div class="note-head">
         <h2>Findings</h2>
         <p>What the ranking showed, and what I make of it</p>
       </div>
 
-      <div class="note-row">
+      <figure class="single" id="changes-fig" hidden>
+        <h3 id="changes-title">Change in open sales roles</h3>
+        <div class="diffs" id="changes"></div>
+      </figure>
+
+<div class="note-row">
         <h3>Nov&nbsp;23 to Dec&nbsp;26</h3>
         <div class="note-body">
           <ul>
@@ -486,9 +679,10 @@
           <p>My tool also found 11 open account executive roles and three partner and alliances roles. Since 7AI says it's growing by selling through partners, I'd ask how those new reps would work with partners and how much selling they'd do directly. Source <a href="https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/">SecurityWeek</a></p>
         </div>
       </div>
-    </section>
+    
+  </section>
 
-    <section class="panel" id="top10" role="tabpanel" aria-labelledby="tab-top10">
+  <section class="notes" id="top10" role="tabpanel" aria-labelledby="tab-top10">
       <div class="note-head">
         <h2>Top 10</h2>
         <p>From news coverage, not from the tool</p>
@@ -497,9 +691,10 @@
         <p>One line on what each of the top 10 does and the last round it announced.</p>
         <ul class="cos" id="cos"></ul>
       </div>
-    </section>
+    
+  </section>
 
-    <section class="panel" id="method" role="tabpanel" aria-labelledby="tab-method">
+  <section class="notes" id="method" role="tabpanel" aria-labelledby="tab-method">
       <div class="note-head">
         <h2>Method</h2>
         <p>Data snapshot <time id="note-date"></time></p>
@@ -573,13 +768,12 @@ score       = sales_roles * (1 + sales_share)</pre>
       </div>
 
       <p class="foot">Data files <a href="ranked.csv">ranked.csv</a>, <a href="jobs.csv">jobs.csv</a> and <a href="form_d.csv">form_d.csv</a>. Code and full write-up in the <a href="https://github.com/PrestonTakayama/cyber-sales-signal">GitHub repo</a>. <a href="#top">Back to top</a></p>
-    </section>
-    </div>
-  </main>
+    
+  </section>
+  </div>
+</main>
 
-</div>
-
-<!-- A copy of ranked.csv, jobs.csv, companies.csv, form_d.csv and changes.csv, used only when the files themselves can't be read. -->
+<!-- A copy of ranked.csv, jobs.csv, companies.csv, form_d.csv, changes.csv and the ranked.csv of each earlier pull, used only when the files themselves can't be read. -->
 <script type="text/plain" id="saved-ranked">
 company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
 7AI,45,22,0.489,32.76,0,True
@@ -1221,6 +1415,69 @@ Neo,9,,,19,,9,,board couldn't be read,
 Xage Security,3,,,10,,20,,board couldn't be read,
 </script>
 
+<script type="text/plain" id="saved-ranked-2026-11-09">
+company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
+Doppel,26,18,0.692,38.08,0,True
+7AI,45,20,0.444,36.11,0,True
+Cogent Security,52,21,0.404,29.48,2,False
+HiddenLayer,20,15,0.75,26.25,0,False
+Zafran,31,15,0.484,22.26,0,False
+Endor Labs,36,13,0.361,17.69,0,False
+AegisAI,28,11,0.393,15.32,0,False
+Armadin,26,8,0.308,13.08,1,True
+Socket,26,8,0.308,13.08,1,True
+Neo,20,9,0.45,13.05,0,False
+Obsidian Security,15,5,0.333,8.33,0,True
+Fable Security,8,4,0.5,7.5,0,True
+Nudge Security,5,4,0.8,7.2,0,False
+Daylight Security,15,5,0.333,6.67,0,False
+depthfirst,21,5,0.238,6.19,1,False
+Xage Security,10,3,0.3,4.88,0,True
+Halcyon,6,3,0.5,4.5,0,False
+Empirical Security,3,2,0.667,4.17,0,True
+Prophet Security,8,3,0.375,4.12,0,False
+Adaptive Security,9,3,0.333,4.0,0,False
+Dropzone AI,9,3,0.333,4.0,1,False
+VulnCheck,12,2,0.167,2.33,0,False
+Keycard,6,1,0.167,1.17,0,False
+WitnessAI,7,1,0.143,1.14,0,False
+Overwatch Data,1,0,0.0,0.0,0,True
+Reach Security,6,0,0.0,0.0,0,False
+XBOW,3,0,0.0,0.0,0,True
+Method Security,8,0,0.0,0.0,1,False
+</script>
+<script type="text/plain" id="saved-ranked-2026-11-23">
+company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
+Daylight Security,34,21,0.618,33.97,0,False
+7AI,45,21,0.467,30.8,0,True
+Cogent Security,54,21,0.389,29.17,2,False
+Doppel,23,15,0.652,24.78,0,False
+HiddenLayer,19,14,0.737,24.32,0,False
+Endor Labs,43,16,0.372,21.95,0,False
+Zafran,36,15,0.417,21.25,0,False
+AegisAI,24,11,0.458,16.04,0,False
+Neo,19,9,0.474,13.26,0,False
+Socket,23,7,0.304,9.13,1,True
+Armadin,24,7,0.292,9.04,1,True
+Obsidian Security,15,6,0.4,8.4,0,True
+Dropzone AI,10,5,0.5,7.5,0,False
+Nudge Security,5,4,0.8,7.2,0,False
+Adaptive Security,12,5,0.417,7.08,0,False
+depthfirst,24,5,0.208,6.04,1,False
+Fable Security,8,4,0.5,6.0,0,True
+Halcyon,10,4,0.4,5.6,0,False
+Prophet Security,10,4,0.4,5.6,0,False
+Xage Security,10,3,0.3,3.9,0,True
+Empirical Security,3,2,0.667,3.33,0,True
+WitnessAI,8,1,0.125,1.12,0,False
+VulnCheck,10,1,0.1,1.1,0,False
+Keycard,7,0,0.0,0.0,0,False
+Method Security,11,0,0.0,0.0,1,False
+Overwatch Data,2,0,0.0,0.0,0,True
+Reach Security,6,0,0.0,0.0,0,False
+XBOW,3,0,0.0,0.0,0,True
+</script>
+
 <script>
 // This page draws the ranking from the same CSV files the Python tool writes.
 // After rerunning the tool, change this date and push. The saved copy of the
@@ -1229,6 +1486,9 @@ const SNAPSHOT_DATE = "2026-12-26";
 // The pull before this one. compare.py writes changes.csv, which says how
 // each company's sales roles changed between the two.
 const PREVIOUS_DATE = "2026-11-23";
+// Every earlier pull, oldest first. Each one needs its ranked.csv saved in
+// snapshots/<date>/, which compare.py does. The chart of pulls reads them.
+const PAST_PULLS = ["2026-11-09", "2026-11-23"];
 
 // Form D filings that are real but more than 12 months old, so they no
 // longer count as recent and form_d.csv no longer lists them. Kept by hand so
@@ -1391,15 +1651,17 @@ const panelsEl = document.getElementById("panels");
 const tabButtons = Array.from(tabsEl.querySelectorAll('[role="tab"]'));
 
 function showTab(id) {
+  const changed = document.getElementById(id).hidden;
   for (const button of tabButtons) {
     const on = button.getAttribute("aria-controls") === id;
     button.setAttribute("aria-selected", String(on));
     button.tabIndex = on ? 0 : -1;
     document.getElementById(button.getAttribute("aria-controls")).hidden = !on;
   }
-  // If the page is scrolled down inside a long tab, start the new one at its top.
-  const top = panelsEl.getBoundingClientRect().top + window.scrollY - tabsEl.offsetHeight;
-  if (window.scrollY > top) window.scrollTo(0, top);
+  // Start the new tab at its top. The charts are drawn to fit their boxes,
+  // which have no width while their tab is hidden, so draw them again.
+  if (changed) window.scrollTo(0, 0);
+  if (id === "ranking" && window.chartsReady) drawPulls();
 }
 
 // Go to any spot on the page by its id, opening the tab it sits in first.
@@ -1639,7 +1901,7 @@ function renderRows() {
   for (const c of list) {
     const isOpen = c.name === selected;
     const detailId = "detail-" + c.rank;
-    const tr = el("tr", "row" + (isOpen ? " is-open" : ""));
+    const tr = el("tr", "row-co" + (isOpen ? " is-open" : ""));
     tr.dataset.name = c.name;
     tr.addEventListener("click", () => toggle(c.name));
 
@@ -1679,7 +1941,7 @@ function renderRows() {
     tr.append(el("td", "c-score", c.score.toFixed(2)));
 
     const openCell = el("td", "c-open");
-    const button = el("button", "btn ghost small", isOpen ? "Hide roles" : "See roles");
+    const button = el("button", "btn", isOpen ? "Hide roles" : "See roles");
     button.type = "button";
     button.setAttribute("aria-expanded", String(isOpen));
     button.setAttribute("aria-controls", detailId);
@@ -1739,7 +2001,7 @@ function detailRow(c, id) {
     about.append(el("p", "flag", "The Form D search found nothing for this round."));
   }
   if (c.website) {
-    const link = el("a", "btn ghost small", "Visit " + c.website);
+    const link = el("a", "btn", "Visit " + c.website);
     link.href = "https://" + c.website;
     about.append(link);
   }
@@ -1817,7 +2079,7 @@ function renderTopTen() {
 }
 
 function buttonFor(name) {
-  for (const tr of rowsEl.querySelectorAll("tr.row")) {
+  for (const tr of rowsEl.querySelectorAll("tr.row-co")) {
     if (tr.dataset.name === name) return tr.querySelector("button");
   }
   return null;
@@ -1877,6 +2139,264 @@ for (const button of document.querySelectorAll("#fund-seg button")) {
 roleSelect.addEventListener("change", () => { roleFilter = roleSelect.value; renderRows(); });
 
 pickBtn.addEventListener("click", () => openCompany(pickBtn.dataset.company));
+
+// ---------- Charts ----------
+// Everything below draws from the same companies list the table uses.
+
+let topMetric = "score";  // what the top 10 chart is ranked by
+let picked = null;        // the company pinned in the panel next to the chart
+let defaultPick = null;
+let pulls = [];           // one entry per data pull, oldest first
+let pullMetric = "sales"; // "sales" or "rank"
+let pullPick = null;      // the company drawn in orange on the chart of pulls
+
+const TOP_TEXT = {
+  score: ["Top 10 by score", "Open sales roles × (1 + sales share)"],
+  sales: ["Top 10 by open sales roles", "The grey part of each bar is every other open role"],
+  share: ["Top 10 by sales share", "The part of a company's open roles that are in sales"],
+};
+
+function topList() {
+  const list = companies.slice();
+  if (topMetric === "sales") list.sort((a, b) => b.sales - a.sales || a.rank - b.rank);
+  else if (topMetric === "share") list.sort((a, b) => b.share - a.share || a.rank - b.rank);
+  return list.slice(0, 10);
+}
+
+// The top 10 as bars. Hovering a bar shows that company in the panel, and
+// clicking pins it there.
+function renderTop() {
+  const host = document.getElementById("topchart");
+  const list = topList();
+  document.getElementById("top-title").textContent = TOP_TEXT[topMetric][0];
+  document.getElementById("top-sub").textContent = TOP_TEXT[topMetric][1];
+  const mostScore = Math.max(...list.map(c => c.score));
+  const mostRoles = Math.max(...list.map(c => c.total));
+  host.replaceChildren();
+  list.forEach((c, i) => {
+    const row = el("button", "hrow" + (c.name === picked ? " is-picked" : ""));
+    row.type = "button";
+    row.dataset.name = c.name;
+    row.setAttribute("aria-pressed", String(c.name === picked));
+    row.append(el("span", "hr-rank", String(i + 1)), el("span", "hr-name", c.name));
+    const track = el("span", "hr-track");
+    const bar = el("span", "hr-bar");
+    const fill = el("i");
+    let value;
+    if (topMetric === "score") {
+      bar.style.width = (c.score / mostScore * 100) + "%";
+      fill.style.width = "100%";
+      value = c.score.toFixed(2);
+    } else if (topMetric === "sales") {
+      bar.style.width = (c.total / mostRoles * 100) + "%";
+      fill.style.width = (c.share * 100) + "%";
+      value = c.sales + " of " + c.total;
+    } else {
+      bar.style.width = "100%";
+      fill.style.width = (c.share * 100) + "%";
+      value = percent(c.share);
+    }
+    bar.append(fill);
+    track.append(bar);
+    row.append(track, el("span", "hr-val", value));
+    row.addEventListener("mouseenter", () => showCompany(c.name));
+    row.addEventListener("focus", () => showCompany(c.name));
+    row.addEventListener("click", () => { picked = c.name; renderTop(); });
+    host.append(row);
+  });
+  host.onmouseleave = () => showCompany(picked);
+  showCompany(picked);
+}
+
+// Fill the panel next to the top 10 chart with one company.
+function showCompany(name) {
+  const c = companies.find(company => company.name === name);
+  if (!c) return;
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  set("sel-rank", "Rank " + c.rank + " of " + companies.length);
+  set("sel-name", c.name);
+  set("sel-what", c.note ? c.note.short + ". Last round " + c.note.round + "." : "");
+  set("sel-score", c.score.toFixed(2));
+  set("sel-sales", String(c.sales));
+  set("sel-total", String(c.total));
+  set("sel-share", percent(c.share));
+  set("sel-fund", filingText(c));
+  set("sel-change-label", "Since " + shortDate(PREVIOUS_DATE));
+  set("sel-change", !c.change ? "No earlier pull" : c.change.diff === 0 ? "No change"
+    : (c.change.diff > 0 ? "Up " : "Down ") + Math.abs(c.change.diff) + (Math.abs(c.change.diff) === 1 ? " sales role" : " sales roles"));
+  document.getElementById("sel-open").dataset.company = c.name;
+  document.getElementById("reset").hidden = picked === defaultPick;
+  for (const row of document.querySelectorAll("#topchart .hrow")) row.classList.toggle("is-shown", row.dataset.name === name);
+}
+
+for (const button of document.querySelectorAll("#top-seg button")) {
+  button.addEventListener("click", () => {
+    topMetric = button.dataset.metric;
+    for (const other of document.querySelectorAll("#top-seg button")) other.setAttribute("aria-pressed", String(other === button));
+    renderTop();
+  });
+}
+document.getElementById("reset").addEventListener("click", () => { picked = defaultPick; renderTop(); });
+document.getElementById("sel-open").addEventListener("click", event => openCompany(event.currentTarget.dataset.company));
+
+// How each company's open sales roles changed since the last pull.
+function renderChanges() {
+  const figure = document.getElementById("changes-fig");
+  const list = companies.filter(c => c.change && c.change.diff !== 0)
+    .sort((a, b) => b.change.diff - a.change.diff || a.rank - b.rank);
+  figure.hidden = list.length === 0;
+  if (!list.length) return;
+  document.getElementById("changes-title").textContent =
+    "Change in open sales roles, " + shortDate(PREVIOUS_DATE) + " to " + shortDate(SNAPSHOT_DATE);
+  const most = Math.max(...list.map(c => Math.abs(c.change.diff)));
+  const host = document.getElementById("changes");
+  host.replaceChildren();
+  for (const c of list) {
+    const row = el("button", "drow");
+    row.type = "button";
+    row.setAttribute("aria-label", "See " + c.name + " sales roles");
+    const neg = el("span", "d-neg"), pos = el("span", "d-pos"), fill = el("i");
+    fill.style.width = (Math.abs(c.change.diff) / most * 100) + "%";
+    (c.change.diff > 0 ? pos : neg).append(fill);
+    row.append(el("span", "d-name", c.name), neg, pos,
+      el("span", "d-val", (c.change.diff > 0 ? "+" : "−") + Math.abs(c.change.diff) + ", " + c.change.before + " to " + c.sales));
+    row.addEventListener("click", () => { openCompany(c.name); history.pushState(null, "", "#ranking"); });
+    host.append(row);
+  }
+}
+
+// Read ranked.csv from each earlier pull, then add the current one. Every
+// pull is ranked again with today's score, so the ranks can be compared.
+async function loadPulls(current) {
+  const out = [];
+  for (const date of PAST_PULLS) {
+    let rows = null;
+    try {
+      if (usedSavedCopy) throw new Error("using the saved copy");
+      rows = await loadCsv("snapshots/" + date + "/ranked.csv");
+    } catch (error) {
+      const block = document.getElementById("saved-ranked-" + date);
+      if (block) rows = parseCsv(block.textContent.trim() + "\n");
+    }
+    if (rows) out.push({ date, rows });
+  }
+  out.push({ date: SNAPSHOT_DATE, rows: current });
+  return out.map(pull => {
+    const list = pull.rows.map(r => {
+      const sales = Number(r.sales_roles), total = Number(r.total_roles);
+      return { name: r.company, sales, score: total ? Math.round(sales * (1 + sales / total) * 100) / 100 : 0 };
+    });
+    // Same tie-break as rank.py: more sales roles first, then by name.
+    list.sort((a, b) => b.score - a.score || b.sales - a.sales || a.name.localeCompare(b.name));
+    const byName = {};
+    list.forEach((c, i) => { byName[c.name] = { sales: c.sales, rank: i + 1 }; });
+    return { date: pull.date, byName };
+  });
+}
+
+function renderChips() {
+  const host = document.getElementById("pull-chips");
+  host.replaceChildren();
+  for (const c of companies.slice(0, 10)) {
+    const chip = el("button", "", c.name);
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", String(c.name === pullPick));
+    chip.addEventListener("click", () => { pullPick = c.name; renderChips(); drawPulls(); });
+    host.append(chip);
+  }
+}
+
+// One line per top 10 company across every pull. The picked company is orange.
+function drawPulls(hover) {
+  const host = document.getElementById("pulls");
+  const w = host.clientWidth, h = host.clientHeight;
+  if (w < 80 || !pulls.length) return;
+  const names = companies.slice(0, 10).map(c => c.name);
+  const shown = hover || pullPick;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+  svg.setAttribute("role", "img");
+  const add = (tag, attrs, text) => {
+    const node = document.createElementNS(NS, tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+  };
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const left = 34, right = w - 26, top = 26, bottom = h - 30;
+  const x = i => pulls.length === 1 ? (left + right) / 2 : left + 30 + i * (right - left - 60) / (pulls.length - 1);
+  const values = name => pulls.map(p => p.byName[name] ? p.byName[name][pullMetric] : null);
+  const all = names.flatMap(values).filter(v => v !== null);
+  let ticks, y;
+  if (pullMetric === "rank") {
+    const worst = Math.max(10, Math.ceil(Math.max(...all) / 5) * 5);
+    ticks = [1]; for (let t = 5; t <= worst; t += 5) ticks.push(t);
+    y = v => top + (v - 1) / (worst - 1) * (bottom - top);
+  } else {
+    const most = Math.max(5, Math.ceil(Math.max(...all) / 5) * 5);
+    ticks = []; for (let t = 0; t <= most; t += 5) ticks.push(t);
+    y = v => bottom - v / most * (bottom - top);
+  }
+  for (const t of ticks) {
+    add("line", { x1: left, x2: right, y1: y(t), y2: y(t), stroke: css("--rule"), "stroke-dasharray": t === 0 ? "none" : "3 3" });
+    add("text", { x: left - 9, y: y(t) + 4, "text-anchor": "end" }, String(t));
+  }
+  pulls.forEach((p, i) => add("text", { x: x(i), y: h - 6, "text-anchor": "middle" }, shortDate(p.date)));
+  const draw = (name, on) => {
+    const pts = values(name).map((v, i) => v === null ? null : [x(i), y(v), v]).filter(Boolean);
+    if (!pts.length) return;
+    const color = on ? css("--hot") : "#5f7190";
+    add("polyline", { points: pts.map(p => p[0] + "," + p[1]).join(" "), fill: "none", stroke: color,
+      "stroke-width": on ? 2.8 : 1.6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    for (const p of pts) {
+      add("circle", { cx: p[0], cy: p[1], r: on ? 4.5 : 2.6, fill: color });
+      if (on) add("text", { x: p[0], y: p[1] - 11, "text-anchor": "middle", class: "on" }, String(p[2]));
+    }
+  };
+  names.filter(name => name !== shown).forEach(name => draw(name, false));
+  draw(shown, true);
+  svg.setAttribute("aria-label", shown + ", " + pulls.map((p, i) => shortDate(p.date) + " "
+    + (values(shown)[i] === null ? "not ranked" : values(shown)[i])).join(", "));
+  host.replaceChildren(svg);
+  document.getElementById("pulls-title").textContent =
+    (pullMetric === "rank" ? "Rank in each pull, " : "Open sales roles in each pull, ") + shown;
+
+  // Hovering highlights the nearest line. Clicking picks it.
+  const nearest = event => {
+    const box = host.getBoundingClientRect();
+    const px = event.clientX - box.left, py = event.clientY - box.top;
+    let best = null, bestGap = Infinity;
+    for (const name of names) {
+      const vals = values(name);
+      for (let i = 0; i < vals.length - 1; i++) {
+        if (vals[i] === null || vals[i + 1] === null) continue;
+        const x1 = x(i), x2 = x(i + 1);
+        const t = Math.max(0, Math.min(1, (px - x1) / (x2 - x1)));
+        const gap = Math.hypot(px - (x1 + t * (x2 - x1)), py - (y(vals[i]) + t * (y(vals[i + 1]) - y(vals[i]))));
+        if (gap < bestGap) { bestGap = gap; best = name; }
+      }
+    }
+    return bestGap < 28 ? best : null;
+  };
+  host.onpointermove = event => {
+    if (event.pointerType === "touch") return;
+    const name = nearest(event) || pullPick;
+    if (name !== shown) drawPulls(name === pullPick ? undefined : name);
+  };
+  host.onpointerleave = () => { if (shown !== pullPick) drawPulls(); };
+  host.onclick = event => { const name = nearest(event); if (name) { pullPick = name; renderChips(); drawPulls(); } };
+}
+
+for (const button of document.querySelectorAll("#pull-seg button")) {
+  button.addEventListener("click", () => {
+    pullMetric = button.dataset.metric;
+    for (const other of document.querySelectorAll("#pull-seg button")) other.setAttribute("aria-pressed", String(other === button));
+    drawPulls();
+  });
+}
+window.addEventListener("resize", () => drawPulls());
 
 async function start() {
   document.getElementById("m-date").textContent = SNAPSHOT_DATE;
@@ -1951,6 +2471,17 @@ async function start() {
 
     renderRows();
     renderTopTen();
+
+    // The charts: the top 10, the change since the last pull, and every pull.
+    picked = companies.some(c => c.name === pickBtn.dataset.company) ? pickBtn.dataset.company : companies[0].name;
+    defaultPick = picked;
+    renderTop();
+    renderChanges();
+    pulls = await loadPulls(ranked);
+    pullPick = picked;
+    renderChips();
+    window.chartsReady = true;
+    drawPulls();
 
     // The page is taller now that the table is drawn, so line up again with
     // whatever spot the link asked for.
