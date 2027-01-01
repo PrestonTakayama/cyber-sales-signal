@@ -3,354 +3,546 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Cyber Sales Signal</title>
 <meta name="description" content="Which private cybersecurity companies are hiring for sales right now, ranked from their public job boards.">
 <link rel="icon" href="data:,">
 <style>
   :root {
     color-scheme: light;
-    --paper: #ffffff;
-    --ink: #16181d;
-    --muted: #555b66;
-    --rule: #dfe2e8;
-    --rule-strong: #b3b9c4;
-    --blue: #1a4fd6;
-    --blue-dark: #123a9e;
-    --soft: #eef3fd;
-    --soft-rule: #cbd7ef;
-    --hover: #f5f7fb;
-    --bar-rest: #cfd6e4;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-    --serif: Georgia, "Times New Roman", serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --paper: #fff;
+    --ink: #101e32;
+    --copy: #293748;
+    --muted: #596677;
+    --rule: #d4d9df;
+    --soft: #e8ebef;
+    --panel: #f7f9fb;
+    --blue: #375578;
+    --bar: #405c78;
+    --rest: #cbd5e1;
+    --hot: #be4117;
+    --accent: #dd5320;
+    --hover: #f4f6f9;
+    --edge: #b7c0ca;
+    --sans: Aptos, Calibri, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --gutter: clamp(30px, 4vw, 68px);
+    --wide: min(88%, 1192px);
+    --mast: 64px;
   }
-
   * { box-sizing: border-box; }
-  html { scroll-padding-top: 72px; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 16px/1.5 var(--sans);
-  }
-  a { color: var(--blue); text-underline-offset: .2em; }
-  a:hover { color: var(--blue-dark); text-decoration-thickness: 2px; }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-  .mono { font-family: var(--mono); }
-  [hidden] { display: none !important; }
-  .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 48px) 72px; }
+  html { scroll-padding-top: calc(var(--mast) + 16px); }
+  body { margin:0; background:var(--paper); color:var(--ink); font: 1rem/1.55 var(--sans); -webkit-font-smoothing:antialiased; }
+  .wrap { width:var(--wide); margin-inline:auto; }
+  h1,h2,h3,h4,h5,p,dl,dd,figure { margin:0; }
+  h1,h2,h3,h4 { line-height:1.22; font-weight:600; color:var(--ink); text-wrap:balance; }
+  button,select { font:inherit; color:inherit; cursor:pointer; }
+  button { padding:0; border:0; background:none; }
+  a,.linkbtn { color:var(--ink); text-underline-offset:.23em; text-decoration:underline; text-decoration-color:#7a889a; text-decoration-thickness:1px; }
+  a:hover,.linkbtn:hover,.mast a:hover { color:var(--hot); text-decoration-color:currentColor; }
+  :focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  [hidden] { display:none!important; }
+  .hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .skip { position:absolute; top:-120px; left:5%; z-index:12; padding:.7rem; background:var(--paper); }
+  .skip:focus { top:0; }
 
-  /* Buttons. Every one of these does something when pressed. */
+  /* Navigation is separate from the controls that change a chart. */
+  .mast { position:sticky; top:0; z-index:10; border-bottom:1px solid var(--rule); background:var(--paper); }
+  .mast-inner, .tabs, .actions, .export, .signature { display:flex; align-items:center; }
+  .mast-inner { height:var(--mast); gap:clamp(28px,3.2vw,48px); white-space:nowrap; }
+  .signature { font-size:1.38rem; font-weight:600; color:var(--ink); }
+  .mast a { text-decoration:none; }
+  .tabs { margin-left:auto; align-self:stretch; gap:clamp(24px,2.3vw,40px); }
+  .tabs button { display:flex; align-items:center; height:100%; position:relative; color:var(--muted); font-size:.93rem; font-weight:500; }
+  .tabs button:hover,.tabs button[aria-selected=true] { color:var(--ink); }
+  .tabs button[aria-selected=true]::after { content:""; position:absolute; inset:auto 0 -1px; height:3px; background:var(--accent); }
+  .mast .actions { margin-left:0; gap:21px; font-size:.875rem; }
+  .mast .code-link { color:var(--ink); text-decoration:underline; font-weight:500; }
+  .export { border:1px solid var(--edge); padding:0 13px; height:34px; gap:8px; color:var(--ink); border-radius:4px; font-weight:500; }
+  .export svg { width:15px; height:15px; }
+  .export:hover { border-color:var(--blue); color:var(--blue); }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0 18px;
-    border: 1px solid var(--blue);
-    border-radius: 6px;
-    background: var(--blue);
-    color: #fff;
-    font: 600 15px/1.2 var(--sans);
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
-  .btn.ghost { background: #fff; color: var(--blue); }
-  .btn.ghost:hover { background: var(--soft); color: var(--blue-dark); }
-  .btn.small { min-height: 38px; padding: 0 14px; font-size: 14px; }
+  /* Lead with the question. The date line sits with the data source. */
+  #ranking { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.99fr); column-gap:clamp(42px,5.25vw,84px); padding:clamp(30px,3.2vw,50px) 0 70px; }
+  .hero, .lede { display:contents; }
+  h1,.note-head h2 { font-size:clamp(2.375rem,3.75vw,3.28rem); line-height:1.1; font-weight:400; }
+  .kicker { grid-area:1/1/2/-1; color:var(--muted); font-size:.82rem; line-height:1.3; }
+  .lede h1 { grid-area:2/1/3/-1; margin:21px 0 20px; font-size:clamp(2.73rem,4.47vw,3.5rem); line-height:1.055; }
+  .lede h1+p { grid-area:3/1/4/-1; font-size:clamp(.966rem,1.33vw,1.068rem); line-height:1.57; color:#364455; text-wrap:pretty; }
+  #ranking>.feature, #ranking>.row, #ranking>.tool, .byline { grid-column:1/-1; min-width:0; }
+  .byline { grid-row:5; border-top:1px solid var(--rule); color:var(--muted); font-size:.815rem; line-height:1.55; padding-top:13px; }
+  .byline a { margin-left:4px; white-space:nowrap; }
+  .feature { grid-row:4; display:grid; grid-template-columns:minmax(0,2.12fr) minmax(305px,1fr); gap:var(--gutter); margin-top:clamp(36px,3.4vw,52px); padding:29px 0 22px; align-items:stretch; border-top:1.5px solid var(--ink); }
+  .chartcol { display:grid; grid-template-columns:minmax(0,1fr) max-content; grid-template-rows:auto 1fr auto; align-items:center; column-gap:14px; min-width:0; }
+  .graph-head h2,.row h2,.toolbar h2 { font-size:clamp(1.52rem,2.25vw,1.875rem); font-weight:400; }
+  .sub { color:var(--muted); font-size:.9rem; line-height:1.45; margin-top:4px; }
+  .whatif, .seg { display:inline-flex; align-items:center; flex-wrap:nowrap; }
+  .whatif>span { color:var(--muted); font-size:.825rem; margin-right:12px; }
+  .whatif button,.seg button,select { padding:0 11px; height:34px; white-space:nowrap; border:1px solid var(--rule); border-radius:0; font-size:.875rem; font-weight:500; color:var(--copy); background:var(--paper); }
+  .whatif button:first-of-type,.seg button:first-of-type { border-radius:5px 0 0 5px; }
+  .whatif button:last-of-type,.seg button:last-of-type { border-radius:0 5px 5px 0; }
+  .whatif button+button,.seg button+button { margin-left:-1px; }
+  .whatif button:hover,.seg button:enabled:hover { background:var(--hover); color:var(--ink); }
+  :is(.whatif,.seg) button[aria-pressed=true]:enabled { position:relative; z-index:1; color:white; background:var(--ink); border-color:var(--ink); }
+  :is(.whatif,.seg) button:focus-visible { position:relative; z-index:2; }
+  .seg button:disabled { color:#8493a9; cursor:default; }
+  .hbars,.fig-note { grid-column:1/-1; }
+  .hbars { display:grid; grid-template-rows:repeat(10,1fr); margin:16px 0 12px; align-self:stretch; min-width:0; }
+  .hrow,.drow { width:100%; display:grid; align-items:center; text-align:left; font-variant-numeric:tabular-nums; }
+  .hrow { grid-template-columns:22px minmax(0,10rem) minmax(0,1fr) 4.5rem; min-height:clamp(34px,4.35vh,42px); column-gap:14px; padding:0 6px 0 0; line-height:1.25; }
+  .hr-rank { font-size:.84rem; color:var(--muted); text-align:right; }
+  .hr-name { color:var(--ink); font-size:.965rem; font-weight:500; }
+  .hr-track,.hr-bar,.hr-bar i { display:block; }
+  .hr-track { min-width:0; }
+  .hr-bar { height:12px; background:var(--rest); }
+  .hr-bar i { height:100%; background:var(--bar); }
+  .hr-val { font-weight:500; font-size:.96rem; text-align:right; white-space:nowrap; }
+  .hrow.is-shown .hr-bar i { background:var(--accent); }
+  .hrow.is-shown .hr-name,.hrow.is-shown .hr-val { color:var(--hot); font-weight:600; }
+  .hrow.is-picked .hr-name { font-weight:600; }
+  .hrow:hover, .drow:hover { background:var(--hover); }
+  .fig-note { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; font-size:.825rem; line-height:1.5; color:var(--muted); }
+  .fig-note b { color:var(--copy); font-weight:600; }
+  .readout { display:flex; flex-direction:column; padding:4px 0 4px clamp(24px,2.8vw,42px); font-variant-numeric:tabular-nums; min-width:0; border-left:1px solid var(--rule); }
+  .selected { display:flex; align-items:center; justify-content:space-between; min-height:20px; line-height:1.35; color:var(--hot); font-size:.91rem; font-weight:600; }
+  #reset { color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+  #reset:hover { color:var(--ink); }
+  .readout h3 { margin-top:6px; font-size:clamp(1.5rem,2vw,1.825rem); overflow-wrap:anywhere; }
+  #sel-what { color:var(--copy); font-size:.94rem; line-height:1.44; min-height:2.88em; margin-top:6px; }
+  .readout dl { display:flex; flex-direction:column; flex:1; margin:18px 0 20px; }
+  .readout dl>div { display:flex; flex:1; justify-content:space-between; gap:8px; align-items:center; font-size:.965rem; border-top:1px solid var(--soft); padding:8px 0; line-height:1.36; }
+  .readout dt { color:var(--muted); }
+  .readout dd { font-weight:500; text-align:right; }
+  .readout .linkbtn { display:flex; align-items:center; align-self:flex-start; font-weight:500; font-size:.94rem; }
+  .readout .linkbtn::after,.btn::after { content:""; width:6px; height:6px; transform:rotate(-45deg); border:solid currentColor; border-width:0 1.5px 1.5px 0; margin-left:9px; }
 
-  /* Header */
+  /* Research takeaway, snapshots and chart controls */
+  .row { display:grid; grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr); gap:7%; margin:48px 0; padding-top:38px; border-top:1px solid var(--rule); align-items:start; }
+  .lead h2 { margin-bottom:15px; }
+  .lead p { font-size:1.04rem; line-height:1.67; color:var(--copy); text-wrap:pretty; }
+  .pick { display:none; }
+  .lead .actions { flex-wrap:wrap; gap:10px 22px; margin-top:18px; font-size:.94rem; }
+  .row figure { min-width:0; display:grid; grid-template-columns:1fr max-content; align-items:center; gap:12px 18px; }
+  .row figure h3,.single h3,.read h3 { font-size:1.13rem; }
+  .plot { grid-column:1/-1; height:248px; min-width:0; touch-action:pan-y; cursor:pointer; }
+  .plot>svg { width:100%; height:100%; display:block; overflow:visible; }
+  .plot polyline { stroke:var(--accent); }
+  .plot circle { fill:var(--accent); }
+  .plot polyline[stroke="#5f7190"] { stroke:#a0afc0; stroke-width:1.5; }
+  .plot circle[fill="#5f7190"] { fill:#a0afc0; }
+  .plot text { font:13px var(--sans); fill:var(--muted); font-variant-numeric:tabular-nums; }
+  .plot .on { fill:var(--ink); font-weight:600; paint-order:stroke; stroke:var(--paper); stroke-width:4px; stroke-linejoin:round; }
+  .chips { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:3px 17px; }
+  .chips button { min-height:32px; font-size:.86rem; color:var(--muted); }
+  .chips button:hover { color:var(--ink); }
+  .chips button[aria-pressed=true] { color:var(--hot); font-weight:600; text-decoration:underline; text-underline-offset:6px; }
+  /* The full ranking */
 
-  .app-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 24px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .brand { font-weight: 650; }
-  /* Top of the page: what this is, the headline numbers, and the pick */
-
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
-    align-items: stretch;
-    gap: 28px 48px;
-    padding: 40px 0 36px;
-  }
-  h1 {
-    margin: 0;
-    font: 400 clamp(40px, 5.4vw, 68px)/1 var(--serif);
-    letter-spacing: -.045em;
-  }
-  .desc { max-width: 50ch; margin: 16px 0 0; font-size: 20px; line-height: 1.4; }
-  .why { max-width: 58ch; margin: 12px 0 0; color: var(--muted); font-size: 16px; }
-  .stats { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 30px 0 0; }
-  .stats div { display: flex; flex-direction: column; }
-  .stats dd { order: -1; margin: 0; font: 400 40px/1.05 var(--serif); letter-spacing: -.03em; }
-  .stats dt { color: var(--muted); font-size: 14px; }
-  .snapshot { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
-
-  .lead { display: flex; flex-direction: column; justify-content: center; padding: 26px 28px; background: var(--soft); }
-  .lead h2 { margin: 0; color: var(--muted); font: 600 14px/1.3 var(--sans); }
-  .pick { margin: 4px 0 8px; font: 400 46px/1.05 var(--serif); letter-spacing: -.04em; }
-  .lead p { margin: 0 0 18px; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
-
-  /* Tabs. The bar stays at the top of the window while you scroll a tab. */
-
-  .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    display: flex;
-    gap: 2px;
-    overflow-x: auto;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .tabs button {
-    min-height: 54px;
-    padding: 0 20px;
-    border: 0;
-    border-bottom: 3px solid transparent;
-    background: none;
-    color: var(--muted);
-    font: 600 16px/1.2 var(--sans);
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .tabs button:hover { background: var(--hover); color: var(--ink); }
-  .tabs button[aria-selected="true"] { border-bottom-color: var(--blue); color: var(--ink); }
-  .tabs button:focus-visible { outline-offset: -3px; }
-  .panel { padding-top: 34px; }
-
-  /* Ranking */
-
-  .read h3 { margin: 0 0 8px; font: 400 21px/1.15 var(--serif); letter-spacing: -.03em; }
-  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 48px; margin: 4px 0 26px; padding: 20px 24px; background: var(--hover); }
-  .read p { margin: 0 0 8px; font-size: 15px; }
+  .tool { padding-top: 42px; border-top: 1px solid var(--rule); }
+  .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .95rem; }
+  .howto li { display: flex; align-items: center; gap: 8px; }
+  .swatch { display: inline-block; width: 20px; height: 9px; }
+  .swatch.sales { background: var(--blue); }
+  .swatch.rest { background: var(--rest); }
+  .read { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 7%; margin: 28px 0 30px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .read h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+  .read p { font-size: .98rem; line-height: 1.6; color: var(--copy); margin-bottom: 8px; }
   .read p:last-child { margin-bottom: 0; }
-  .example { font: 14px/1.5 var(--mono); }
+  .example { color: var(--ink) !important; font-variant-numeric: tabular-nums; }
 
   .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 28px; padding-bottom: 12px; }
-  .control { display: flex; flex-direction: column; gap: 5px; color: var(--muted); font-size: 14px; }
+  .control { min-width:0; display: flex; flex-direction: column; gap: 6px; color: var(--muted); font-size: .88rem; }
   .control.push { margin-left: auto; }
-  select {
-    min-height: 40px;
-    padding: 0 12px;
-    border: 1px solid var(--rule-strong);
-    border-radius: 6px;
-    background: #fff;
-    color: var(--ink);
-    font: 500 14px/1.2 var(--sans);
-  }
-  .seg button:disabled { color: #8a909b; background: var(--hover); cursor: default; }
-  .showing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 38px; margin: 0 0 8px; color: var(--muted); font-size: 14px; }
-  .linkbtn { padding: 0; border: 0; background: none; color: var(--blue); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
-  .linkbtn:hover { color: var(--blue-dark); }
-
-  .toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 28px; padding-bottom: 14px; }
-  .toolbar h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.035em; }
-  .howto { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
-  .howto li { display: flex; align-items: center; gap: 8px; }
-  .swatch { width: 22px; height: 10px; }
-  .swatch.sales { background: var(--blue); }
-  .swatch.rest { background: var(--bar-rest); }
-
-  .seg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; }
-  .seg button {
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-right: 1px solid var(--rule-strong);
-    background: #fff;
-    color: var(--ink);
-    font: 500 14px/1.2 var(--sans);
-    cursor: pointer;
-  }
-  .seg button:last-child { border-right: 0; }
-  .seg button:hover { background: var(--hover); }
-  .seg button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+  select { height:36px; border-radius:4px; max-width:100%; }
+  .seg button { height:36px; }
+  .showing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-height: 34px; margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
 
   table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-  thead th {
-    padding: 10px 12px;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--rule-strong);
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    text-align: right;
-    white-space: nowrap;
-  }
+  thead th { padding: 12px 10px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .86rem; font-weight: 500; text-align: right; white-space: nowrap; }
   thead th a { color: inherit; }
-  thead th a:hover { color: var(--blue); }
-  tbody td { height: 54px; padding: 8px 12px; border-bottom: 1px solid var(--rule); font-size: 15px; text-align: right; white-space: nowrap; }
+  tbody td { height: 58px; padding: 13px 10px; border-bottom: 1px solid var(--soft); font-size: .98rem; text-align: right; white-space: nowrap; }
   .c-rank { width: 44px; color: var(--muted); }
   .c-name, .c-bar, .c-fund { text-align: left; }
-  td.c-name { font-size: 16px; font-weight: 600; white-space: normal; }
+  td.c-name { font-size: 1.05rem; font-weight: 600; white-space: normal; }
   td.c-bar { width: 20%; min-width: 120px; }
-  td.c-fund { color: var(--ink); font-size: 14px; }
+  td.c-fund { font-size: .92rem; }
   td.c-fund .none { color: var(--muted); }
-  .delta { display: block; font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .delta { display: block; font-size: .84rem; font-weight: 600; line-height: 1.35; }
   .delta.up { color: var(--blue); }
   .delta.down { color: var(--muted); }
-  .new-tag { margin-left: 8px; padding: 0 5px; border: 1px solid var(--blue); border-radius: 3px; color: var(--blue); font-size: 11px; font-weight: 600; white-space: nowrap; }
-  .what { display: block; max-width: 46ch; color: var(--muted); font-size: 13px; font-weight: 400; line-height: 1.35; }
-  .match { display: block; color: var(--blue-dark); font-size: 13px; font-weight: 600; }
-  td.c-sales { color: var(--blue); font-weight: 700; }
+  .new-tag { margin-left: 8px; padding: 0 5px; border: 1px solid var(--blue); border-radius: 3px; color: var(--blue); font-size: .72rem; font-weight: 600; white-space: nowrap; }
+  .what { display: block; max-width: 45ch; color: var(--muted); font-size: .86rem; font-weight: 400; line-height: 1.35; }
+  .match { display: block; color: var(--blue); font-size: .86rem; font-weight: 600; }
+  td.c-sales { color: var(--blue); font-weight: 600; }
   td.c-total { color: var(--muted); }
-  td.c-score { font-family: var(--mono); font-size: 14px; }
   .c-open { width: 1%; }
   td.c-open { padding-right: 0; }
-  .sub { display: none; color: var(--muted); font-size: 13px; font-weight: 400; }
-  .bar { display: flex; height: 10px; background: var(--bar-rest); }
+  .sub2 { display: none; }
+  td .sub { display: none; margin: 0; font-size: .84rem; font-weight: 400; }
+  .bar { display: flex; height: 10px; background: var(--rest); }
   .bar span { background: var(--blue); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--edge); border-radius: 5px; background: none; color: var(--ink); font: 500 .875rem/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+  .btn:hover { border-color: var(--hot); color: var(--hot); }
 
-  tr.row { cursor: pointer; }
-  tr.row:hover td { background: var(--hover); }
-  tr.row.is-open td { background: var(--soft); border-bottom-color: var(--soft); }
-
-  tr.detail td { height: auto; padding: 6px 16px 28px 56px; border-bottom: 1px solid var(--rule-strong); background: var(--soft); text-align: left; white-space: normal; }
+  tr.row-co { cursor: pointer; }
+  tr.row-co:hover td { background: var(--hover); }
+  tr.row-co.is-open td { background: var(--panel); border-bottom-color: var(--panel); }
+  tr.row-co.is-open td:first-child { box-shadow: inset 2px 0 0 var(--hot); }
+  tr.detail td { height: auto; padding: 8px 18px 30px 56px; border-bottom: 1px solid var(--rule); background: var(--panel); text-align: left; white-space: normal; box-shadow: inset 2px 0 0 var(--hot); }
   .detail-grid { display: grid; grid-template-columns: minmax(260px, 380px) minmax(0, 1fr); gap: 20px 44px; }
-  .detail h3 { margin: 0; font: 400 30px/1.1 var(--serif); letter-spacing: -.035em; overflow-wrap: anywhere; }
-  .about-what { margin: 8px 0 0; }
+  .detail h3 { font-size: 1.9rem; line-height: 1.1; font-weight: 600; overflow-wrap: anywhere; }
+  .about-what { margin: 8px 0 0; color: var(--copy); }
   .sum { margin: 6px 0 12px; color: var(--muted); }
-  .flag { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid var(--blue); background: #fff; font-size: 14px; }
-  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: 14px; line-height: 1.4; }
+  .flag { margin: 0 0 16px; padding: 10px 12px; border-left: 2px solid var(--blue); background: var(--hover); font-size: .9rem; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0 0 16px; font-size: .92rem; line-height: 1.4; }
   .facts dt { color: var(--muted); }
-  .facts dd { margin: 0; }
-  .mix { margin: 0 0 6px; padding: 0; list-style: none; font-size: 14px; }
+  .mix { margin: 0 0 6px; padding: 0; list-style: none; font-size: .92rem; }
   .mix li { display: grid; grid-template-columns: minmax(0, 250px) 26px minmax(40px, 1fr); align-items: center; gap: 0 10px; padding: 4px 0; }
-  .mix .n { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .mix .n { font-weight: 600; text-align: right; }
   .mix .bar { height: 8px; background: none; }
-  .mix-note { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+  .mix-note { margin: 0 0 18px; color: var(--muted); font-size: .84rem; }
   .role-groups { columns: 2; column-gap: 40px; }
-  .role-groups h5 { margin: 0; padding: 12px 0 4px; font: 600 13px/1.3 var(--sans); color: var(--muted); break-after: avoid; }
+  .role-groups h5 { margin: 0; padding: 12px 0 4px; font: 600 .84rem/1.3 var(--sans); color: var(--muted); break-after: avoid; }
   .role-groups section:first-child h5 { padding-top: 0; }
-  .roles-title { margin: 4px 0 6px; color: var(--muted); font: 600 14px/1.3 var(--sans); }
-  .roles { margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.35; }
-  .roles li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--soft-rule); overflow-wrap: anywhere; }
-  .where { display: block; color: var(--muted); font-size: 13px; }
+  .roles-title { margin: 4px 0 6px; color: var(--muted); font: 600 .9rem/1.3 var(--sans); }
+  .roles { margin: 0; padding: 0; list-style: none; font-size: .92rem; line-height: 1.35; }
+  .roles li { break-inside: avoid; padding: 7px 0; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .where { display: block; color: var(--muted); font-size: .84rem; }
   .state { padding: 14px 12px; color: var(--muted); }
 
-  /* Research notes */
+  /* Findings, Top 10 and Method */
 
-  .note-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-  .note-head h2 { margin: 0; font: 400 34px/1.1 var(--serif); letter-spacing: -.035em; }
-  .note-head p { margin: 0; color: var(--muted); font-size: 13px; }
-  .note-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
-  .note-row > h3 { margin: 0; font: 400 23px/1.25 var(--serif); }
-  .note-body { font-size: 16px; line-height: 1.55; }
-  .note-body p { max-width: 72ch; margin: 0 0 10px; }
+  .notes { max-width: 1030px; margin: 46px auto 70px; }
+  .note-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+  .note-head h2 { font: 400 clamp(2.375rem, 3.75vw, 3.28rem)/1.1 var(--sans); }
+  .note-head p { color: var(--muted); font-size: .9rem; }
+  .note-row { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 8px 30px; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+  .note-row > h3 { font-size: 1.37rem; line-height: 1.25; font-weight: 500; }
+  .note-body { font-size: 1.04rem; line-height: 1.68; color: var(--copy); }
+  .note-body p { margin: 0 0 12px; }
   .note-body p:last-child { margin-bottom: 0; }
-  .note-body ul { max-width: 72ch; margin: 0; padding-left: 20px; }
+  .note-body ul { margin: 0; padding-left: 1.2em; }
   .note-body li { margin-bottom: 8px; }
   .note-body li:last-child { margin-bottom: 0; }
-  .note-body h4 { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
-  .note-body h4:not(:first-child) { margin-top: 16px; }
-  .formula { max-width: 69ch; margin: 0 0 10px; padding: 10px 14px; background: var(--hover); border: 1px solid var(--rule); font: 13px/1.65 var(--mono); overflow-x: auto; }
-  .note-body .cos { max-width: 860px; margin: 0; padding: 0; list-style: none; }
-  .note-body .cos li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 2px 20px; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .note-body li::marker { color: var(--blue); }
+  .note-body h4 { margin: 0 0 6px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+  .note-body h4:not(:first-child) { margin-top: 18px; }
+  .formula { max-width: 100%; margin: 0 0 10px; padding: 12px 14px; background: var(--hover); border: 1px solid var(--rule); color: var(--ink); font: .94rem/1.65 var(--sans); white-space:pre-wrap; overflow-x: auto; }
+  .note-body .cos { margin: 0; padding: 0; list-style: none; }
+  .note-body .cos li { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2px 24px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .note-body .cos li:first-child { padding-top: 0; }
   .note-body .cos li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .cos strong { font-weight: 600; }
+  .cos strong { font-weight: 600; color: var(--ink); }
   .cos span { display: block; }
-  .cos .round { color: var(--muted); font-size: 14px; }
-  .solo { padding: 22px 0 0; }
-  .solo > p { margin-bottom: 18px; }
-  .foot { margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .cos .round { color: var(--muted); font-size: .92rem; }
+  .solo { padding: 24px 0 0; }
+  .solo > p { margin-bottom: 20px; }
+  .foot { margin-top: 22px; color: var(--muted); font-size: .9rem; }
 
-  @media (max-width: 900px) {
-    .intro { grid-template-columns: minmax(0, 1fr); padding: 28px 0 32px; }
-    td.c-bar { width: 16%; min-width: 80px; }
-    .detail-grid { grid-template-columns: minmax(0, 1fr); }
-    .read { grid-template-columns: minmax(0, 1fr); }
-    .control.push { margin-left: 0; }
-    tr.detail td { padding-left: 16px; }
+  /* Change since the last pull, drawn at the top of Findings */
+
+  .single { margin: 30px 0 14px; padding-bottom: 30px; border-bottom: 1px solid var(--rule); }
+  .single h3 { font-size: 1.25rem; font-weight: 600; }
+  .diffs { margin-top: 14px; }
+  .drow { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) minmax(0, 1fr) 7.5rem; align-items: center; gap: 0; width: 100%; height: 32px; padding: 0 6px; border-radius: 4px; text-align: left; font-variant-numeric: tabular-nums; }
+  .drow:hover { background: var(--hover); }
+  .d-name { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 12px; }
+  .d-neg, .d-pos { display: flex; height: 12px; }
+  .d-neg { justify-content: flex-end; border-right: 1px solid #5d6980; }
+  .d-neg i { display: block; background: #95a5b8; }
+  .d-pos i { display: block; background: var(--blue); }
+  .d-val { text-align: right; font-size: .9rem; color: var(--copy); }
+
+  .bar { border-radius:0; }
+  .tool { min-width:0; }
+  .tool td.c-name { min-width:155px; }
+  .tool td.c-open button { color:var(--blue); border:none; padding:0 3px; }
+  .tool td.c-open button:hover { color:var(--hot); }
+  .tool td.c-open button::after { transform:rotate(45deg); margin-bottom:4px; }
+  .tool td.c-open button[aria-expanded=true]::after { transform:rotate(225deg); margin:5px 0 0 9px; }
+  .tool .delta,.tool .what { margin-top:3px; }
+  .tool .delta { font-weight:500; }
+  @media (min-width:761px) { .tool .row-co { scroll-margin-top:2.85rem; } }
+  .tool th { position:sticky; top:var(--mast); background:white; z-index:2; box-shadow:inset 0 -1px var(--rule), inset 0 1px var(--ink); border:none; }
+  .notes .note-head p { font-size:.95rem; }
+  .note-body h4 { font-size:1.05rem; color:var(--ink); }
+  .note-body .cos li { padding-block:18px; }
+  .note-body .cos .round { margin-top:5px; }
+  .note-body a,.foot a { color:var(--blue); }
+  .note-body a:hover,.foot a:hover { color:var(--hot); }
+  .drow { height:34px; border-radius:0; }
+  .d-neg,.d-pos { height:11px; }
+  .note-body,.detail,.facts,.note-head { overflow-wrap:anywhere; }
+  .read h3 { font-size:1.09rem; }
+  .read .example { font-weight:500; }
+  .facts { grid-template-columns:minmax(72px, 31%) minmax(0,1fr); }
+  .row figure .whatif button { height:32px; }
+  @media (min-width: 1001px) and (max-height:790px) {
+    :root { --mast:60px; }
+    #ranking { padding-top:26px; }
+    .feature { margin-top:29px; padding:22px 0 16px; }
+    .hbars { margin:12px 0; }
+    .lede h1 { margin:16px 0 15px; }
+    .hrow { min-height:33px; }
+    .readout dl { margin:12px 0 16px; }
   }
-
-  /* Phones: each company becomes a block with its bar underneath */
-
-  @media (max-width: 700px) {
-    .tabs button { min-height: 50px; padding: 0 13px; font-size: 15px; }
-    .panel { padding-top: 26px; }
-    .desc { font-size: 17px; }
-    .stats { gap: 12px 28px; }
-    .stats dd { font-size: 32px; }
-    .lead { padding: 20px; }
-    .pick { font-size: 38px; }
-    .seg button { padding: 0 12px; }
-
+  @media (max-width:1150px) {
+    :root { --wide:91%; --gutter:30px; }
+    .mast-inner { gap:24px; }
+    .mast .actions { gap:16px; }
+    .tabs { gap:22px; }
+    .hrow { grid-template-columns:19px minmax(0,9.5rem) minmax(0,1fr) 4rem; column-gap:11px; }
+    .whatif button,.seg button { padding-inline:9px; }
+    .whatif>span { margin-right:8px; }
+    .chartcol { column-gap:10px; }
+    .feature { grid-template-columns:minmax(0,2fr) minmax(280px,1fr); }
+    .readout { padding-left:25px; }
+    .readout dl>div { font-size:.92rem; }
+    .controls { gap:14px 18px; }
+    td.c-bar { width:15%; min-width:80px; }
+    .tool td,.tool th { padding-inline:7px; }
+    .role-groups { columns:1; }
+    .row { gap:5%; }
+  }
+  @media (max-width:1050px) {
+    .signature { font-size:1.14rem; }
+    .tabs { gap:18px; }
+    .mast .actions { gap:14px; }
+    .mast-inner { gap:20px; }
+    .export { padding:0 9px; }
+    .feature { grid-template-columns:minmax(0,1.75fr) minmax(265px,1fr); gap:22px; }
+    .chartcol { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto 1fr auto; }
+    .whatif { justify-self:start; margin-top:12px; }
+    .row figure { grid-template-columns:minmax(0,1fr); gap:5px; }
+    .readout { padding:8px 0 8px 20px; }
+    .hrow { grid-template-columns:19px minmax(0,9.4rem) minmax(0,1fr) 4.25rem; }
+    .detail-grid { grid-template-columns:minmax(0,1fr); }
+    tr.detail td { padding-left:18px; }
+    .role-groups { columns:2; }
+    .note-row { grid-template-columns:185px minmax(0,1fr); }
+    .tool .control.push { margin-left:0; }
+    .controls { justify-content:space-between; }
+    .control select { max-width:225px; }
+  }
+  @media (max-width:920px) {
+    :root { --mast:96px; }
+    .mast-inner { flex-wrap:wrap; justify-content:space-between; gap:0; }
+    .mast .actions { height:52px; }
+    .tabs { order:3; height:44px; width:100%; gap:30px; }
+    .signature { font-size:1.21rem; }
+    #ranking { column-gap:30px; }
+    .readout dl>div { flex-wrap:wrap; gap:2px 8px; }
+    .hrow { grid-template-columns:1.1rem minmax(0,8.25rem) minmax(0,1fr) 3.6rem; column-gap:8px; }
+    .hr-name { font-size:.9rem; }
+    .hr-val { font-size:.86rem; }
+    .fig-note { font-size:.8rem; }
+    .controls { justify-content:flex-start; }
+    .read { gap:25px; }
+    .tool .c-name { width:auto; }
+    .tool td,.tool th { font-size:.845rem; padding-inline:5px; }
+    .tool td.c-bar { min-width:42px; width:11%; }
+    .tool td.c-name { min-width:105px; font-size:.96rem; }
+  }
+  @media (max-width:760px) {
+    :root { --wide:90%; --mast:0px; }
+    .mast { position:static; }
+    .mast-inner { height:auto; }
+    .mast .actions { height:56px; }
+    .tabs { gap:0; justify-content:space-between; }
+    .tabs button { font-size:.91rem; }
+    .signature { font-size:1.12rem; }
+    .mast .code-link { font-size:.84rem; }
+    #ranking { padding:24px 0 48px; grid-template-columns:minmax(0,1fr); }
+    .lede h1, .lede h1+p { grid-area:auto; grid-column:1; }
+    .lede h1 { grid-row:2; font-size:clamp(1.9rem,8.35vw,3.34rem); margin:14px 0 13px; }
+    .lede h1+p { grid-row:3; font-size:1.025rem; line-height:1.5; }
+    .feature { grid-row:4; display:block; margin-top:22px; padding:21px 0 17px; }
+    .byline { grid-row:5; font-size:.81rem; }
+    .chartcol { display:block; }
+    .whatif { margin-top:15px; }
+    .whatif button,.seg button { height:36px; padding:0 11px; font-size:.86rem; }
+    .whatif>span { font-size:.82rem; margin-right:11px; }
+    .hbars { margin:13px 0; }
+    .hrow { min-height:38px; padding:2px 0; grid-template-columns:1.1rem 8.3rem minmax(0,1fr) 3.75rem; gap:8px; }
+    .hr-name,.hr-val { font-size:.9rem; }
+    .hr-bar { height:10px; }
+    .fig-note { gap:4px 12px; }
+    .readout { margin-top:22px; padding:20px 0 5px; border:0; border-top:1px solid var(--rule); }
+    .readout h3 { margin-top:4px; }
+    #sel-what { min-height:0; }
+    .readout dl { margin:14px 0; }
+    .readout dl>div { padding:10px 0; }
+    .readout .linkbtn { padding-block:3px; }
+    .row { display:block; padding-top:24px; margin:28px 0; }
+    .lead p { font-size:1rem; }
+    .row figure { margin-top:27px; }
+    .row .plot { height:232px; }
+    .tool { padding-top:27px; }
+    .howto { font-size:.88rem; gap:5px 15px; }
+    .swatch { width:14px; }
+    .read { grid-template-columns:minmax(0,1fr); margin:20px 0 24px; gap:20px; }
+    .controls { gap:14px 24px; }
+    .control.push { margin-left:0; }
+    .control select { max-width:100%; }
+    .showing { margin:4px 0; }
+    .notes { margin:28px auto 48px; }
+    .note-head h2 { font-size:2.12rem; }
+    .note-row,.note-body .cos li { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .note-row { padding:20px 0; }
+    .note-body { font-size:1rem; }
+    .drow { grid-template-columns:minmax(0,8.2rem) minmax(0,1fr) minmax(0,1fr) 6.1rem; min-height:36px; height:auto; font-size:.9rem; padding:2px 0; }
+    .d-name { white-space:normal; line-height:1.25; }
+    .d-val { font-size:.82rem; }
+    .single { margin-top:23px; padding-bottom:24px; }
+    .tool table, .tool tbody { display:block; }
+    .tool tbody tr.row-co td { padding-inline:0; }
+    .tool tbody td.c-name { min-width:0; overflow-wrap:anywhere; }
+    .tool tbody td.c-bar { min-width:0; width:auto; }
+    .tool td.c-open button { font-size:.83rem; }
+    .tool th { position:static; }
+    .tool tr.row-co.is-open td:first-child { box-shadow:none; }
+    .tool tr.row-co.is-open { box-shadow:inset 2px 0 0 var(--hot); }
+    .tool tr.row-co td.c-rank { text-align:center; }
+    .note-body .cos strong { font-size:1.05rem; }
+    .tool .detail td { font-size:.94rem; }
+    /* Phones: each company becomes a block with its bar underneath */
     thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    tbody tr.row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 10px 4px 12px; border-bottom: 1px solid var(--rule); }
+    tbody tr.row-co { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding: 10px 4px 12px; border-bottom: 1px solid var(--soft); }
     tbody td { height: auto; padding: 0; border: 0; white-space: normal; }
-    tr.row:hover td, tr.row.is-open td { background: none; }
-    tr.row.is-open { background: var(--soft); border-bottom-color: var(--soft); }
+    tr.row-co:hover td, tr.row-co.is-open td { background: none; box-shadow: none; }
+    tr.row-co.is-open { background: var(--panel); border-bottom-color: var(--panel); }
     td.c-rank { grid-area: 1 / 1; width: auto; text-align: left; }
     td.c-name { grid-area: 1 / 2; }
     td.c-open { grid-area: 1 / 3; width: auto; }
     td.c-bar { grid-area: 2 / 2 / 3 / 4; width: auto; min-width: 0; padding-top: 8px; }
     td.c-sales, td.c-total, td.c-share, td.c-fund, td.c-score { display: none; }
-    .sub { display: block; }
+    td .sub { display: block; }
     tr.detail, tr.detail td { display: block; }
     tr.detail td { padding: 4px 12px 22px; }
     .role-groups { columns: 1; }
-    .read { padding: 16px; }
     .mix li { grid-template-columns: minmax(0, 1fr) 26px 60px; }
-    .note-row, .note-body .cos li { grid-template-columns: minmax(0, 1fr); }
   }
+
+  @media (max-width:535px) {
+    .export { display:none; }
+  }
+  @media (max-width:385px) {
+    .whatif button,.seg button { font-size:.8rem; padding:0 8px; }
+    .whatif>span { font-size:.78rem; margin-right:8px; }
+    .hrow { grid-template-columns:1rem 7.1rem minmax(0,1fr) 3.6rem; gap:6px; min-height:40px; }
+    .hr-name,.hr-val { font-size:.85rem; }
+    .drow { grid-template-columns:6.6rem minmax(0,1fr) minmax(0,1fr) 5.6rem; }
+    .d-val { font-size:.8rem; }
+    .tabs button { font-size:.85rem; }
+    .mast .signature { font-size:1rem; }
+    .mast .code-link { font-size:.79rem; }
+    .seg button,.whatif button { padding:0 7px; }
+  }
+
+  /* Same type as the Texas site: heavier headings, and a little bigger on laptop and desktop screens */
+  h1, .note-head h2 { font-weight: 600; }
+  .graph-head h2, .row h2, .toolbar h2 { font-weight: 500; }
+  @media (min-width: 761px) { html { font-size: 121%; } }
+  @media (min-width: 1151px) { :root { --wide: min(92%, 1440px); } }
+
+  /* A bigger bar across the top */
+  @media (min-width: 761px) {
+    .signature { font-size: 1.5rem; }
+    .tabs button { font-size: 1.02rem; }
+    .mast .actions { font-size: .95rem; }
+    .export { height: 2.1rem; }
+  }
+  @media (min-width: 921px) { :root { --mast: 76px; } }
 </style>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="signature" href="#ranking">Preston Takayama</a>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections of this page">
+    <button type="button" role="tab" id="tab-ranking" aria-controls="ranking" aria-selected="true">Ranking</button>
+    <button type="button" role="tab" id="tab-findings" aria-controls="findings" aria-selected="false">Findings</button>
+    <button type="button" role="tab" id="tab-top10" aria-controls="top10" aria-selected="false">Top 10</button>
+    <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false">Method</button>
+  </nav>
+    <div class="actions">
+      <a class="code-link" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
+      <a class="export" href="ranked.csv" download="ranked.csv" aria-label="Download the ranking as CSV">
+        <svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Download CSV
+      </a>
+    </div>
+  </div>
+</header>
 
-<div class="wrap" id="top">
-  <header class="app-header">
-    <div class="brand">Preston Takayama</div>
-    <a class="btn ghost small" href="https://github.com/PrestonTakayama/cyber-sales-signal">Code on GitHub</a>
-  </header>
-
-  <main>
-    <div class="intro">
-      <div>
+<main class="wrap" id="content">
+  <div id="panels">
+  <section id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
+    <div class="hero">
+      <div class="lede">
+        <p class="byline">Started Nov 6, 2026. Latest data pull <time id="m-date"></time><span id="saved-note" hidden>, shown from the copy saved in this page</span>. Last updated Dec 26, 2026. <a href="#updates">See updates</a></p>
+        <p class="kicker"><span>Hiring tracker,</span> <time datetime="2026-12">December 2026</time></p>
         <h1>Cyber Sales Signal</h1>
-        <p class="desc">I built this to get a read on which private cybersecurity companies are hiring for sales positions right now.</p>
-        <p class="why">Sales hiring is one of the clearest outside signs that a company has product-market fit. Pick a company in the ranking to see what it does, what it last raised and which sales roles it has open.</p>
-        <dl class="stats" id="meta">
-          <div><dt>open roles counted</dt><dd id="m-total">...</dd></div>
-          <div><dt>of them in sales</dt><dd id="m-sales">...</dd></div>
-          <div><dt>companies ranked</dt><dd id="m-companies">...</dd></div>
-        </dl>
-        <p class="snapshot">Data snapshot <time class="mono" id="m-date"></time><span id="saved-note" hidden>, shown from the copy saved in this page</span></p>
+        <p>I built this to get a read on which private cybersecurity companies are hiring for sales positions right now. The revenue of private companies is not public, so I use sales hiring as a way to see which companies are selling. Pick a company in the ranking to see what it does, what it last raised and which sales roles it has open.</p>
       </div>
-      <aside class="lead" aria-label="Research takeaway">
-        <h2>Who I’d call first</h2>
-        <div class="pick">7AI</div>
-        <p>I’d call 7AI first because it’s the bigger bet. Based on what’s public, Doppel looks like the safer pick because it’s further along and already has some big customers.</p>
-        <div class="actions">
-          <button type="button" class="btn" id="pick-btn" data-company="7AI">See 7AI’s open sales roles</button>
-          <a href="#why-7ai">Read why</a>
+    </div>
+
+    <div class="feature">
+      <div class="chartcol">
+        <div class="graph-head">
+          <h2 id="top-title">Top 10 by score</h2>
+          <p class="sub" id="top-sub">Open sales roles × (1 + sales share)</p>
         </div>
+        <div class="whatif" id="top-seg" role="group" aria-label="Rank the chart by">
+          <span>Rank by</span>
+          <button type="button" data-metric="score" aria-pressed="true">Score</button>
+          <button type="button" data-metric="sales" aria-pressed="false">Sales roles</button>
+          <button type="button" data-metric="share" aria-pressed="false">Sales share</button>
+        </div>
+        <div class="hbars" id="topchart"></div>
+        <div class="fig-note" id="meta">
+          <span><b id="m-total">...</b> open roles counted, <b id="m-sales">...</b> of them in sales, <b id="m-companies">...</b> companies ranked</span>
+          <span>Greenhouse, Lever and Ashby job boards</span>
+        </div>
+      </div>
+      <aside class="readout" aria-label="The company picked in the chart" aria-live="polite">
+        <div class="selected"><span id="sel-rank"></span><button type="button" id="reset" hidden>Reset</button></div>
+        <h3 id="sel-name"></h3>
+        <p id="sel-what"></p>
+        <dl>
+          <div><dt>Score</dt><dd id="sel-score"></dd></div>
+          <div><dt>Open sales roles</dt><dd id="sel-sales"></dd></div>
+          <div><dt>All open roles</dt><dd id="sel-total"></dd></div>
+          <div><dt>Sales share</dt><dd id="sel-share"></dd></div>
+          <div><dt>Form D filing</dt><dd id="sel-fund"></dd></div>
+          <div><dt id="sel-change-label">Since the last pull</dt><dd id="sel-change"></dd></div>
+        </dl>
+        <button type="button" class="linkbtn" id="sel-open">See its sales roles</button>
       </aside>
     </div>
 
-
-    <div class="tabs" id="tabs" role="tablist" aria-label="Sections of this page">
-      <button type="button" role="tab" id="tab-ranking" aria-controls="ranking" aria-selected="true">Ranking</button>
-      <button type="button" role="tab" id="tab-findings" aria-controls="findings" aria-selected="false">Findings</button>
-      <button type="button" role="tab" id="tab-top10" aria-controls="top10" aria-selected="false">Top 10</button>
-      <button type="button" role="tab" id="tab-method" aria-controls="method" aria-selected="false">Method</button>
+    <div class="row">
+    <div class="lead" aria-label="Research takeaway">
+      <h2>Who I’d call first: 7AI</h2>
+      <div class="pick">7AI</div>
+      <p>I’d call 7AI first because it has ranked in the top three in all three pulls and moved up each time. Based on what’s public, Doppel looks like the safer pick because it raised $150 million in December and says it has Fortune 500 customers.</p>
+      <div class="actions">
+        <button type="button" class="linkbtn" id="pick-btn" data-company="7AI">See 7AI’s open sales roles</button>
+        <a href="#why-7ai">Read why</a>
+      </div>
+    </div>
+      <figure>
+        <h3 id="pulls-title">Open sales roles in each pull</h3>
+        <div class="whatif" id="pull-seg" role="group" aria-label="What the chart shows">
+          <span>Show</span>
+          <button type="button" data-metric="sales" aria-pressed="true">Sales roles</button>
+          <button type="button" data-metric="rank" aria-pressed="false">Rank</button>
+        </div>
+        <div class="plot" id="pulls"></div>
+        <div class="chips" id="pull-chips" role="group" aria-label="Pick a company"></div>
+      </figure>
     </div>
 
-    <div id="panels">
-    <section class="panel" id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
+    <div class="tool">
       <div class="toolbar">
         <div>
           <h2>Company ranking</h2>
@@ -361,11 +553,10 @@
           </ul>
         </div>
       </div>
-
-      <div class="read">
+<div class="read">
         <div>
           <h3>How the score works</h3>
-          <p>The score is a company's open sales roles times (1 + sales share). Sales share is the part of all its open roles that are in sales. A company with an SEC Form D filing in the last 12 months gets a 25% bonus.</p>
+          <p>The score is a company's open sales roles times (1 + sales share). Sales share is the part of all its open roles that are in sales. Funding is shown in its own column and is not part of the score.</p>
           <p class="example" id="example"></p>
           <p>A higher score means more sales openings, and more of the company's hiring going to sales.</p>
         </div>
@@ -422,22 +613,43 @@
 
       <p class="state" id="status">Loading the ranking.</p>
       <noscript><p class="state">This page needs JavaScript to draw the ranking. The same numbers are in ranked.csv in the repo.</p></noscript>
-    </section>
+    
+    </div>
+  </section>
 
-    <section class="panel" id="findings" role="tabpanel" aria-labelledby="tab-findings">
+  <section class="notes" id="findings" role="tabpanel" aria-labelledby="tab-findings">
       <div class="note-head">
         <h2>Findings</h2>
         <p>What the ranking showed, and what I make of it</p>
       </div>
 
-      <div class="note-row">
-        <h3>Changed since Nov&nbsp;9</h3>
+      <figure class="single" id="changes-fig" hidden>
+        <h3 id="changes-title">Change in open sales roles</h3>
+        <div class="diffs" id="changes"></div>
+      </figure>
+
+<div class="note-row">
+        <h3>Nov&nbsp;23 to Dec&nbsp;26</h3>
         <div class="note-body">
           <ul>
-            <li>Daylight Security made the biggest jump, going from 14th to 2nd. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles.</li>
+            <li>7AI moved from 2nd to 1st, with 22 of its 45 openings in sales.</li>
+            <li>Daylight Security dropped from 1st to 4th as its sales openings fell from 21 to 18. Seven of its sales roles from November 23 are no longer posted and four new ones are.</li>
+            <li>The top four are close. Doppel and Daylight are 0.11 points apart.</li>
+            <li>Zafran had the biggest drop, from 15 sales openings to 11. Socket, Obsidian Security, VulnCheck, WitnessAI and Overwatch Data each added three.</li>
+            <li>Across the 26 companies read in both pulls, sales openings went from 189 to 201.</li>
+            <li>Neo and Xage Security aren't ranked in this pull because the tool couldn't read their job boards on December 26.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note-row">
+        <h3>Nov&nbsp;9 to Nov&nbsp;23</h3>
+        <div class="note-body">
+          <ul>
+            <li>Daylight Security made the biggest jump, going from 12th to 1st. Its sales openings increased from 5 on November 9 to 21 on November 23, including 11 account executive roles.</li>
             <li>It also announced an $80M Series B on November 10, just one day after my first pull. Source <a href="https://securityweek.com/daylight-lands-80-million-for-ai-powered-security-operations">SecurityWeek</a></li>
-            <li>7AI moved into first place, with 21 of its 45 openings in sales.</li>
-            <li>Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff, so it lost the 25% bonus.</li>
+            <li>7AI moved from 3rd to 2nd, with 21 of its 45 openings in sales.</li>
+            <li>Doppel dropped from 1st to 4th as its sales openings fell from 18 to 15. Its November 2025 Form D also passed the 12-month cutoff.</li>
           </ul>
         </div>
       </div>
@@ -446,10 +658,10 @@
         <h3>Observed on Nov&nbsp;9</h3>
         <div class="note-body">
           <ul>
-            <li>Doppel came first with 18 of its 26 openings in sales (69%), followed by 7AI with 20 of 45.</li>
+            <li>Doppel came first with 18 of its 26 openings in sales (69%), followed by Cogent with 21 of 52 and 7AI with 20 of 45.</li>
             <li>Of the 59 sales openings across Doppel, 7AI, and Cogent, 33 were for account executives, mostly covering U.S. regions, and just one was for an SDR.</li>
             <li>Cogent had the most sales openings (21) and was the only one of the three hiring for sales ops (3).</li>
-            <li>Halcyon came in 17th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte.</li>
+            <li>Halcyon came in 16th out of 28 with six openings, three of them for account executives in Chicago, Boston, and Charlotte.</li>
             <li>Only 28 of 56 companies could be ranked. The tool couldn't read Upwind's job board, Spur had no public board, and Sublime had nothing posted.</li>
           </ul>
         </div>
@@ -469,34 +681,51 @@
       <div class="note-row" id="why-7ai">
         <h3>Why I'd call 7AI first</h3>
         <div class="note-body">
-          <p>Based on what's public, Doppel looks like the safer pick. It's further along, having raised a Series C, and already has some big customers.</p>
-          <p>I'd still call 7AI first because it's the bigger bet. I'd want them to walk me through a real customer and show me what security work the AI handles on its own, where people still step in, and whether that customer renewed.</p>
-          <p>My tool also found 10 open account executive roles and four partner roles. Since 7AI says it's growing by selling through partners, I'd ask how those new reps would work with partners and how much selling they'd do directly. Source <a href="https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/">SecurityWeek</a></p>
+          <p>Based on what's public, Doppel looks like the safer pick. It raised $150 million in December and says it has Fortune 500 customers.</p>
+          <p>I'd still call 7AI first because it has ranked in the top three in all three pulls and moved up each time. It was 3rd on November 9, 2nd on November 23 and 1st on December 26. I'd want them to walk me through a real customer and show me what security work the AI handles on its own, where people still step in, and whether that customer renewed.</p>
+          <p>My tool also found 11 open account executive roles and three partner and alliances roles. Since 7AI says it's growing by selling through partners, I'd ask how those new reps would work with partners and how much selling they'd do directly. Source <a href="https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/">SecurityWeek</a></p>
         </div>
       </div>
-    </section>
+    
+  </section>
 
-    <section class="panel" id="top10" role="tabpanel" aria-labelledby="tab-top10">
+  <section class="notes" id="top10" role="tabpanel" aria-labelledby="tab-top10">
       <div class="note-head">
-        <h2>The top 10</h2>
+        <h2>Top 10</h2>
         <p>From news coverage, not from the tool</p>
       </div>
       <div class="note-body solo">
         <p>One line on what each of the top 10 does and the last round it announced.</p>
         <ul class="cos" id="cos"></ul>
       </div>
-    </section>
+    
+  </section>
 
-    <section class="panel" id="method" role="tabpanel" aria-labelledby="tab-method">
+  <section class="notes" id="method" role="tabpanel" aria-labelledby="tab-method">
       <div class="note-head">
         <h2>Method</h2>
         <p>Data snapshot <time id="note-date"></time></p>
       </div>
 
+      <div class="note-row" id="updates">
+        <h3>Updates</h3>
+        <div class="note-body">
+          <ul>
+            <li>Dec 26, 2026. Third pull. Added the comparison with Nov 23.</li>
+            <li>Dec 26, 2026. Took the funding bonus out of the score, because the Form D search misses some raises. Ranked both pulls again with the new score.</li>
+            <li>Nov 23, 2026. Second pull. Added the comparison that shows what changed since Nov 9.</li>
+            <li>Nov 11, 2026. Added tabs and filters to this page.</li>
+            <li>Nov 10, 2026. Pulled fresh job data, added three companies the finder missed, wrote up what the tool found, and built this page.</li>
+            <li>Nov 7, 2026. Added three companies, counted solutions engineers as sales, and marked companies with a Form D in the last year.</li>
+            <li>Nov 6, 2026. First version. Pulled jobs from 22 cybersecurity companies and ranked them by sales hiring.</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="note-row" id="rationale">
         <h3>Rationale</h3>
         <div class="note-body">
-          <p>Sales hiring is one of the clearest outside signs that a company has product-market fit. Sales reps are expensive, and each one has to bring in more than they cost, so a company hires a lot of them only once its product sells again and again. A company still looking for fit hires mostly engineers. So many open sales roles, especially as a share of all open roles, suggest customers are buying and the company is growing to keep up.</p>
+          <p>The revenue of private companies is not public, so I use sales hiring as a way to see which companies are selling. Sales reps are expensive, and each one has to bring in more than they cost, so a company hires a lot of them only once its product sells again and again. A company still looking for fit hires mostly engineers. So many open sales roles, especially as a share of all open roles, suggest customers are buying and the company is growing to keep up.</p>
           <p>I use it as a sourcing signal. It tells me which companies to look at first, not which ones are good.</p>
           <h4>Assumptions</h4>
           <ul>
@@ -518,12 +747,11 @@
           <p>Every role is tagged Sales, Engineering or Other from its job title only (not its department). Sales Engineers, Solutions Engineers and Solutions Architects count as Sales. Sales support roles (Sales Ops, Revenue Ops, Sales Enablement, Revenue Marketing) count as Sales. Customer Success, Technical Account Manager, and brand, content, product or technical marketing roles never count as Sales.</p>
           <h4>Score</h4>
           <pre class="formula">sales_share = sales_roles / total_roles
-score       = sales_roles * (1 + sales_share)
-score       = score * 1.25    (only if raised_recently)</pre>
+score       = sales_roles * (1 + sales_share)</pre>
           <h4 id="recent-funding">Form D filing</h4>
-          <p>A company gets the 25% bonus when it filed a Form D with the SEC in the last 12 months. A Form D is the notice a private company files after selling shares, for example in a venture round. The ranking shows the amount sold and the filing month from the latest filing.</p>
+          <p>The Form D filing column shows whether a company filed a Form D with the SEC in the last 12 months. It is not part of the score, because the search misses some raises. A Form D is the notice a private company files after selling shares, for example in a venture round. The ranking shows the amount sold and the filing month from the latest filing. The Form D search was last run on Nov 23, 2026.</p>
           <h4>Change since the last pull</h4>
-          <p>The tool keeps the Nov 9 pull and compares it with this one. A sales role counts as new when its title wasn't posted on Nov 9.</p>
+          <p>The tool keeps the pull before this one and compares the two. A sales role counts as new when its title wasn't posted in the earlier pull.</p>
           <h4>Role types</h4>
           <p>Inside a company's panel, its sales roles are split by job title into account executives and sales reps, regional sales managers and directors, sales engineers, partners and channel, SDR and BDR, sales support and demand gen, and sales leadership. Each role is counted once, so a sales engineer who works with partners counts under partners and channel. This page does that split. The Python tool only tags Sales, Engineering or Other.</p>
         </div>
@@ -534,56 +762,53 @@ score       = score * 1.25    (only if raised_recently)</pre>
         <div class="note-body">
           <ul>
             <li>Job postings aren't hires. The tool only sees who is hiring now, not how big a team already is.</li>
-            <li>This tool only reads Greenhouse, Lever and Ashby job boards. 28 of the 56 companies in companies.csv aren't ranked.</li>
+            <li>This tool only reads Greenhouse, Lever and Ashby job boards. 30 of the 56 companies in companies.csv aren't ranked. That includes Neo and Xage Security, whose job boards couldn't be read on Dec 26.</li>
             <li>Tagging is by title only, so a few roles land in the wrong bucket. Halcyon's "Senior Deal Desk Lead" works on pricing and contracts for sales deals, but the title has no Sales word, so it's tagged Other.</li>
-            <li>"None found" under Form D filing can mean the search missed it. Daylight Security, Cogent Security, HiddenLayer, Zafran, AegisAI and Neo all announced funding in the last 12 months, but no Form D turned up under the names I searched, so none of them got the 25% bonus. With the bonus, Daylight would be first, ahead of 7AI.</li>
-            <li>The 12 months is a hard cutoff. Doppel's Form D was filed on Nov 21, 2025, so it lost the bonus two days before this pull. With the bonus it would be third.</li>
+            <li>"None found" under Form D filing can mean the search missed it. Daylight Security, Cogent Security, HiddenLayer, Zafran, AegisAI and Neo all announced funding in the last 12 months, but no Form D turned up under the names I searched. That is why funding is not part of the score.</li>
+            <li>The 12 months is a hard cutoff. Doppel's Form D was filed on Nov 21, 2025, so it shows as over 12 months old, two days before this pull.</li>
             <li>I only checked announced rounds for the top 10. Companies further down could have the same gap.</li>
             <li>The score is weighted toward count. A v2 could weight share more heavily, which would move focused companies like HiddenLayer up.</li>
-            <li>This is two pulls, Nov 9 and Nov 23. Two weeks is short, so a change of one or two roles doesn't mean much.</li>
+            <li>This is three pulls, Nov 9, Nov 23 and Dec 26. The Dec 26 pull was the day after Christmas, so a change of one or two roles doesn't mean much.</li>
             <li>A role that's gone could have been filled or taken down. The tool can't tell which.</li>
           </ul>
         </div>
       </div>
 
       <p class="foot">Data files <a href="ranked.csv">ranked.csv</a>, <a href="jobs.csv">jobs.csv</a> and <a href="form_d.csv">form_d.csv</a>. Code and full write-up in the <a href="https://github.com/PrestonTakayama/cyber-sales-signal">GitHub repo</a>. <a href="#top">Back to top</a></p>
-    </section>
-    </div>
-  </main>
+    
+  </section>
+  </div>
+</main>
 
-</div>
-
-<!-- A copy of ranked.csv, jobs.csv, companies.csv, form_d.csv and changes.csv, used only when the files themselves can't be read. -->
+<!-- A copy of ranked.csv, jobs.csv, companies.csv, form_d.csv, changes.csv and the ranked.csv of each earlier pull, used only when the files themselves can't be read. -->
 <script type="text/plain" id="saved-ranked">
 company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
-7AI,45,21,0.467,38.5,0,True
-Daylight Security,34,21,0.618,33.97,0,False
-Cogent Security,54,21,0.389,29.17,2,False
-Doppel,23,15,0.652,24.78,0,False
-HiddenLayer,19,14,0.737,24.32,0,False
-Endor Labs,43,16,0.372,21.95,0,False
-Zafran,36,15,0.417,21.25,0,False
-AegisAI,24,11,0.458,16.04,0,False
-Neo,19,9,0.474,13.26,0,False
-Socket,23,7,0.304,11.41,1,True
-Armadin,24,7,0.292,11.3,1,True
-Obsidian Security,15,6,0.4,10.5,0,True
-Dropzone AI,10,5,0.5,7.5,0,False
-Fable Security,8,4,0.5,7.5,0,True
+7AI,45,22,0.489,32.76,0,True
+Cogent Security,55,22,0.4,30.8,2,False
+Doppel,22,16,0.727,27.64,0,False
+Daylight Security,34,18,0.529,27.53,0,False
+HiddenLayer,20,14,0.7,23.8,0,False
+Endor Labs,29,13,0.448,18.83,0,False
+Zafran,26,11,0.423,15.65,0,False
+AegisAI,24,10,0.417,14.17,0,False
+Socket,27,10,0.37,13.7,1,True
+Obsidian Security,20,9,0.45,13.05,0,True
+Armadin,38,9,0.237,11.13,1,True
+Dropzone AI,10,6,0.6,9.6,0,False
+depthfirst,28,7,0.25,8.75,1,False
+Halcyon,7,5,0.714,8.57,0,False
+Adaptive Security,11,5,0.455,7.27,0,False
 Nudge Security,5,4,0.8,7.2,0,False
-Adaptive Security,12,5,0.417,7.08,0,False
-depthfirst,24,5,0.208,6.04,1,False
-Prophet Security,10,4,0.4,5.6,0,False
-Halcyon,10,4,0.4,5.6,0,False
-Xage Security,10,3,0.3,4.88,0,True
-Empirical Security,3,2,0.667,4.17,0,True
-WitnessAI,8,1,0.125,1.12,0,False
-VulnCheck,10,1,0.1,1.1,0,False
-Keycard,7,0,0.0,0.0,0,False
-Overwatch Data,2,0,0.0,0.0,0,True
+Prophet Security,8,4,0.5,6.0,0,False
+VulnCheck,8,4,0.5,6.0,0,False
+WitnessAI,11,4,0.364,5.45,0,False
+Fable Security,6,3,0.5,4.5,0,True
+Overwatch Data,6,3,0.5,4.5,0,True
+Empirical Security,4,2,0.5,3.0,1,True
+Keycard,5,0,0.0,0.0,0,False
+Method Security,16,0,0.0,0.0,1,False
 Reach Security,6,0,0.0,0.0,0,False
-XBOW,3,0,0.0,0.0,0,True
-Method Security,11,0,0.0,0.0,1,False
+XBOW,5,0,0.0,0.0,0,True
 </script>
 <script type="text/plain" id="saved-jobs">
 company,title,department,location,source,category
@@ -594,56 +819,55 @@ company,title,department,location,source,category
 7AI,Security Analyst - Tier 3 (West Coast),Security,West Coast,ashby,Other
 7AI,Enterprise Account Executive - Oregon,Sales,Remote,ashby,Sales
 7AI,Enterprise Account Executive - West,Sales,Remote,ashby,Sales
-7AI,Enterprise Account Executive - NYC,Sales,Remote,ashby,Sales
 7AI,Senior Frontend Engineer,R&D,"Boston, MA",ashby,Engineering
 7AI,Enterprise Account Executive - Washington,Sales,Remote,ashby,Sales
 7AI,Senior Software Architect,R&D,"Boston, MA",ashby,Engineering
 7AI,Security Analyst - Tier 3,Security,"Boston, MA",ashby,Other
 7AI,GTM Recruiter,G&A,"Boston, MA",ashby,Other
 7AI,Enterprise Account Executive - Ohio,Sales,Remote,ashby,Sales
+7AI,Sr. Technical Recruiter,G&A,"Boston, MA",ashby,Other
 7AI,Security Analyst - Tier 2,Security,"Boston, MA",ashby,Other
 7AI,AI Product Manager,Product,"Boston, MA",ashby,Other
-7AI,Sales Engineer - Chicago,Sales,Remote,ashby,Sales
 7AI,Enterprise Account Executive - Mid Atlantic,Sales,Remote,ashby,Sales
 7AI,Senior Software Engineer (Product),R&D,"Boston, MA",ashby,Engineering
 7AI,Principal Software Engineer (Cloud),R&D,"Boston, MA",ashby,Engineering
-7AI,Field Marketing Manager - Boston,Marketing,"Boston, MA",ashby,Other
 7AI,Principal Security Engineer - AI,R&D,"Boston, MA",ashby,Engineering
 7AI,AI Solutions Engineer,Product,"Boston, MA",ashby,Sales
-7AI,Channel Sales Engineer,Sales,Remote,ashby,Sales
+7AI,Channel Sales Engineer - West Coast,Sales,Remote,ashby,Sales
 7AI,Sr. Visual Designer,Product,"Boston, MA",ashby,Other
-7AI,"Field Marketing Manager - Dallas, TX",Marketing,Remote,ashby,Other
-7AI,"Field Marketing Manager - Chicago, IL",Marketing,Remote,ashby,Other
 7AI,IT Engineer,R&D,"Boston, MA",ashby,Engineering
+7AI,Business Development Lead,Sales,"Boston, MA",ashby,Sales
 7AI,Enterprise Account Executive - Philadelphia,Sales,Remote,ashby,Sales
-7AI,Field Marketing Manager - California,Marketing,Remote,ashby,Other
 7AI,"Director of Sales Engineering, East Coast",Sales,"Boston, MA",ashby,Sales
-7AI,Enterprise Account Executive - Toronto,Sales,Remote,ashby,Sales
-7AI,Sales Enablement Manager,Sales,"Boston, MA",ashby,Sales
 7AI,Enterprise Account Executive - Austin,Sales,Remote,ashby,Sales
 7AI,HR Operations Specialist,G&A,"Boston, MA",ashby,Other
-7AI,DFIR Alliances Director,Sales,Remote,ashby,Sales
+7AI,"Director, DFIR Alliances",Sales,Remote,ashby,Sales
 7AI,GRC Engineer,R&D,"Boston, MA",ashby,Engineering
-7AI,Sr. Product Marketing Manager - Commercial,Marketing,"Boston, MA",ashby,Other
+7AI,Senior Product Marketing Manager - GTM,Marketing,"Boston, MA",ashby,Other
 7AI,Marketing Operations Manager,Marketing,"Boston, MA",ashby,Other
 7AI,PLAID ELITE DFIR Consultant,Security,"Boston, MA",ashby,Other
 7AI,"RVP, Enterprise Sales - Mid Atlantic",Sales,Remote,ashby,Sales
-7AI,Enterprise Account Executive - North Carolina,Sales,Remote,ashby,Sales
 7AI,Federal Sales Leader,Sales,Remote,ashby,Sales
 7AI,"Director, Public Sector Alliances",Sales,Remote,ashby,Sales
-7AI,"Sr. Director, EMEA Alliances",Sales,Remote,ashby,Sales
+7AI,Head of Legal,G&A,"Boston, MA",ashby,Other
+7AI,AI Sales Engineer - Mountain Region,Sales,Remote,ashby,Sales
+7AI,Enterprise Account Executive (Financial Services - Toronto),Sales,Remote,ashby,Sales
+7AI,Enterprise Account Executive - Georgia,Sales,Remote,ashby,Sales
+7AI,Enterprise Account Executive (Financial Services - NYC),Sales,Remote,ashby,Sales
+7AI,Enterprise Account Executive (Financial Services - Southeast),Sales,Remote,ashby,Sales
+7AI,"Sr. Manager, Accounting",G&A,"Boston, MA",ashby,Other
+7AI,AI Sales Engineer - New York,Sales,Remote,ashby,Sales
 Adaptive Security,"Software Engineer, Product & Platform",Engineering,NYC,ashby,Engineering
 Adaptive Security,Business Development Representative,Sales,"NYC, LA, SF",ashby,Sales
-Adaptive Security,Senior Customer Success Manager,Customer Success,NYC,ashby,Other
 Adaptive Security,Senior Account Executive,Sales,"NYC, LA, SF",ashby,Sales
 Adaptive Security,Senior Account Executive (Remote),Sales,Remote,ashby,Sales
 Adaptive Security,Founding Machine Learning Engineer,Engineering,NYC,ashby,Engineering
-Adaptive Security,Customer Success Associate,Customer Success,NYC,ashby,Other
-Adaptive Security,Sales Engineer,Customer Success,NYC,ashby,Sales
-Adaptive Security,GTM Intern - Winter/Spring,Sales,LA,ashby,Other
+Adaptive Security,Solutions Engineer,Customer Success,NYC,ashby,Sales
+Adaptive Security,Commercial Counsel,Legal,NYC,ashby,Other
 Adaptive Security,"Channel Account Manager, West",Partnerships,Remote,ashby,Sales
 Adaptive Security,"Senior National Account Manager, CDW",Partnerships,Chicago,ashby,Other
 Adaptive Security,"Senior National Account Manager, SHI",Partnerships,Austin,ashby,Other
+Adaptive Security,Data Annotation Analyst,Product Management,NYC,ashby,Engineering
 AegisAI,AI Engineer - NYC,Engineering,New York City,ashby,Engineering
 AegisAI,Business Development Representative,Sales,New York City,ashby,Sales
 AegisAI,AI Engineer - SF,Engineering,San Francisco,ashby,Engineering
@@ -662,19 +886,20 @@ AegisAI,"Enterprise Account Executive, Ohio Valley",Sales,United States,ashby,Sa
 AegisAI,"Enterprise Account Executive, North Central",Sales,United States,ashby,Sales
 AegisAI,"Enterprise Account Executive, Northwest",Sales,United States,ashby,Sales
 AegisAI,"Enterprise Account Executive, Southwest",Sales,United States,ashby,Sales
-AegisAI,Customer Engineer/Solutions Engineer,Sales,United States,ashby,Sales
 AegisAI,Technical Recruiter,Operations,United States,ashby,Other
 AegisAI,"Visual Designer (AI-Native, Enterprise Focus)",Product and Design,United States,ashby,Other
 AegisAI,Infrastructure Engineer,Engineering,San Francisco,ashby,Engineering
 AegisAI,Infrastructure Engineer Lead,Engineering,New York City,ashby,Engineering
 AegisAI,Strategic Account Executive,Sales,United States,ashby,Sales
+AegisAI,Head of Product Marketing,Marketing,Remote,ashby,Other
 Armadin,Inside Sales Representative - Central,Go-to-Market,Palo Alto,ashby,Sales
 Armadin,Inside Sales Representative - Palo Alto,Go-to-Market,Palo Alto,ashby,Sales
 Armadin,"Inside Sales Representative - Washington, DC",Go-to-Market,"Washington, DC",ashby,Sales
+Armadin,"Senior Red Team Operator, Applications (CREST Certified)",Red Team,Remote,ashby,Other
 Armadin,Member of Technical Staff - Research,Engineering,Palo Alto,ashby,Other
 Armadin,"Senior Red Team Operator, Applications",Red Team,Palo Alto,ashby,Other
 Armadin,Regional Sales Manager | Los Angeles,Go-to-Market,Remote,ashby,Sales
-Armadin,"Red Team Operator, Operational Technology (OT)",Red Team,Remote,ashby,Other
+Armadin,"Senior Red Team Operator, Applications (CREST Certified)",Red Team,United Kingdom,ashby,Other
 Armadin,Regional Sales Manager | New York City,Go-to-Market,Remote,ashby,Sales
 Armadin,Regional Sales Manager | New England,Go-to-Market,Remote,ashby,Sales
 Armadin,Regional Sales Manager | San Francisco,Go-to-Market,Remote,ashby,Sales
@@ -687,11 +912,24 @@ Armadin,Technical Lead Manager - Platform,Engineering,Palo Alto,ashby,Other
 Armadin,Technical Lead Manager - Frontend,Engineering,Palo Alto,ashby,Other
 Armadin,Member of Technical Staff - Distributed Systems,Engineering,Palo Alto,ashby,Other
 Armadin,Member of Technical Staff - Agent,Engineering,Palo Alto,ashby,Other
-Armadin,"Senior FP&A Analyst, Services Finance",General & Administrative,Remote,ashby,Other
-Armadin,"Senior Financial Analyst, GTM Business Partner",General & Administrative,Palo Alto,ashby,Other
 Armadin,Summer 2027 Internship -  Member of Technical Staff -  Frontend,Engineering,Palo Alto,ashby,Other
 Armadin,Attack Operations Center Analyst (Nights/Weekends),Red Team,Remote,ashby,Other
 Armadin,"Senior Red Team Operator, Network",Red Team,Palo Alto,ashby,Other
+Armadin,Mid-Market | Northwest,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | Southwest,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | South Central,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | Northeast,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | Mid Atlantic,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | Southeast,Go-to-Market,Remote,ashby,Other
+Armadin,Mid-Market | North Central,Go-to-Market,Remote,ashby,Other
+Armadin,"Senior Sales Engineer, Enterprise",Go-to-Market,Remote,ashby,Sales
+Armadin,Venture Partnerships Manager,Go-to-Market,Remote,ashby,Sales
+Armadin,Member of Technical Staff - Infrastructure,Engineering,Palo Alto,ashby,Other
+Armadin,Member of Technical Staff - Infrastructure (Security and Compliance),Engineering,Palo Alto,ashby,Other
+Armadin,"Red Team Operator, Applications",Red Team,Remote,ashby,Other
+Armadin,"Red Team Operator, Network",Red Team,Remote,ashby,Other
+Armadin,"Senior Red Team Operator, Network (Federal)",Red Team,District of Columbia,ashby,Other
+Armadin,"Senior Red Team Operator, Applications (Federal)",Red Team,District of Columbia,ashby,Other
 Cogent Security,Software Engineer - Applied AI,Engineering,"San Francisco, CA",ashby,Engineering
 Cogent Security,Software Engineer - Backend,Engineering,"San Francisco, CA",ashby,Engineering
 Cogent Security,Software Engineer - Fullstack,Engineering,"San Francisco, CA",ashby,Engineering
@@ -704,7 +942,7 @@ Cogent Security,Regional Sales Manager,GTM,"Remote, US",ashby,Sales
 Cogent Security,Cogent AI Fellowship,Engineering,"San Francisco, CA",ashby,Other
 Cogent Security,AI Research Engineer,Engineering,"San Francisco, CA",ashby,Engineering
 Cogent Security,AI Research Scientist,Engineering,"San Francisco, CA",ashby,Other
-Cogent Security,Solutions Architect (US West),GTM,"Remote, US",ashby,Sales
+Cogent Security,Solutions Architect,GTM,"Remote, US",ashby,Sales
 Cogent Security,Security Engineer - Application Security (Senior),Engineering,"Remote, US",ashby,Engineering
 Cogent Security,Software Engineer - Infrastructure (Senior+),Engineering,"San Francisco, CA",ashby,Engineering
 Cogent Security,Software Engineer - Developer Experience,Engineering,"San Francisco, CA",ashby,Engineering
@@ -743,42 +981,43 @@ Cogent Security,Sr. Product Marketing Manager,GTM,"Remote, US",ashby,Other
 Cogent Security,Director of Communications,GTM,"Remote, US",ashby,Other
 Cogent Security,Director of Content Marketing,GTM,"Remote, US",ashby,Other
 Cogent Security,"Senior Manager, Content Marketing",GTM,"Remote, US",ashby,Other
+Cogent Security,"Solutions Engineer, Atlanta",GTM,"Remote, US",ashby,Sales
 Cogent Security,"Senior Product Manager, AI Platform",Product,"New York, NY",ashby,Other
 Cogent Security,"Senior Product Manager, Enterprise",Product,"New York, NY",ashby,Other
 Cogent Security,Technical Program Manager - POVs & Deployments,Product,"New York, NY",ashby,Other
-Daylight Security,Cloud FinOps Engineer,R&D,Tel Aviv,greenhouse,Engineering
-Daylight Security,Customer Success Engineer (CSE),R&D,United States - Remote,greenhouse,Engineering
-Daylight Security,IT Manager,R&D,Tel Aviv,greenhouse,Other
+Daylight Security,"AI Engineer, CTO Office",R&D,Tel Aviv,greenhouse,Engineering
+Daylight Security,Customer Success Engineer (CSE),Customer Success,United States - Remote,greenhouse,Engineering
+Daylight Security,Field Marketing Manager,Marketing,US - Remote,greenhouse,Other
+Daylight Security,Finance Operations Specialist,G&A,Tel Aviv,greenhouse,Other
 Daylight Security,Mid-Market Account Executive - Mid-Atlantic,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Mid-Market Account Executive - New York,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Mid-Market Account Executive - NorCal,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Mid-Market Account Executive - PNW,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Mid-Market Account Executive - Southeast,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Mid-Market Account Executive - Southwest,Sales,United States - Remote,greenhouse,Sales
+Daylight Security,Product Manager – Security Operations,Product,Tel Aviv,greenhouse,Other
 Daylight Security,Regional Channel Manager - Central,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Regional Channel Manager - East,Sales,United States - Remote,greenhouse,Sales
+Daylight Security,Regional Channel Manager - Northeast,Sales,United States - Remote,greenhouse,Sales
+Daylight Security,Regional Channel Manager - South,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Regional Channel Manager - West,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Regional Vice President (RVP) - EMEA,Sales,United Kingdom - Remote,greenhouse,Sales
 Daylight Security,Regional Vice President (RVP) - West,Sales,United States - Remote,greenhouse,Sales
+Daylight Security,Sales Development Representative,Sales,US - Remote,greenhouse,Sales
 Daylight Security,Sales Engineer - Great Lakes,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Sales Engineer - Midwest,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Sales Engineer - Pacific Northwest,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Sales Engineer - TOLA,Sales,United States - Remote,greenhouse,Sales
 Daylight Security,Senior Account Executive - Boston,Sales,United States - Remote,greenhouse,Sales
+Daylight Security,Senior Account Executive - DACH,Sales,"Germany, Austria, Switzerland",greenhouse,Sales
 Daylight Security,Senior Account Executive - New York,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Senior Account Executive - PNW,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Senior Account Executive - Texas,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Senior Account Executive - UK,Sales,United Kingdom - Remote,greenhouse,Sales
 Daylight Security,Senior Backend Engineer,R&D,Tel Aviv,greenhouse,Engineering
 Daylight Security,Senior Frontend Engineer,R&D,Tel Aviv,greenhouse,Engineering
 Daylight Security,Senior Full Stack Engineer,R&D,Tel Aviv,greenhouse,Engineering
+Daylight Security,Senior Marketing Operations,Marketing,US - Remote,greenhouse,Other
 Daylight Security,Senior Product Designer,Product,Tel Aviv,greenhouse,Other
-Daylight Security,Senior Product Manager,Product,Tel Aviv,greenhouse,Other
-Daylight Security,"Senior Program Manager, Brand & Marketing",Marketing,United States - Remote,greenhouse,Other
-Daylight Security,Senior Sales Enablement Manager,Sales,United States - Remote,greenhouse,Sales
-Daylight Security,Senior Security Engineer,Security Engineering,Singapore,greenhouse,Engineering
-Daylight Security,Senior Security Engineer,Security Engineering,United States,greenhouse,Engineering
+Daylight Security,Senior Product Manager - AI Engine,Product,Tel Aviv,greenhouse,Other
+Daylight Security,Senior Product Manager – Security Research,Product,Tel Aviv,greenhouse,Other
 Daylight Security,Senior Security Engineer,Security Engineering,Tel Aviv,greenhouse,Engineering
+Daylight Security,Senior Security Engineer,Security Engineering,Singapore,greenhouse,Engineering
+Daylight Security,Senior Security Engineer,Security Engineering,United States - Remote,greenhouse,Engineering
 Daylight Security,Talent Acquisition Partner,G&A,New York,greenhouse,Other
 depthfirst,Product Engineer,Engineering,San Francisco,ashby,Engineering
 depthfirst,Backend Engineer,Engineering,San Francisco,ashby,Engineering
@@ -787,14 +1026,13 @@ depthfirst,Research Engineer,Applied Research,San Francisco,ashby,Engineering
 depthfirst,Account Executive,Sales,San Francisco,ashby,Sales
 depthfirst,"Recruiter, Technical",General & Administrative,San Francisco,ashby,Other
 depthfirst,Forward-Deployed Security Engineer,Engineering,San Francisco,ashby,Engineering
-depthfirst,Sales Development Representative,Sales,San Francisco,ashby,Sales
 depthfirst,Solutions Engineer,Sales,San Francisco,ashby,Sales
 depthfirst,Security Product Engineer,Engineering,San Francisco,ashby,Engineering
 depthfirst,GTM Engineer,Engineering,San Francisco,ashby,Engineering
 depthfirst,Product Manager,Product,San Francisco,ashby,Other
 depthfirst,Technical Account Manager,Sales,San Francisco,ashby,Other
 depthfirst,Executive Assistant,General & Administrative,San Francisco,ashby,Other
-depthfirst,Field Marketing,Sales,San Francisco,ashby,Other
+depthfirst,Field Marketing Lead,Sales,San Francisco,ashby,Other
 depthfirst,"Senior Software Engineer, Corporate Security",Engineering,San Francisco,ashby,Engineering
 depthfirst,"Senior Software Security Engineer, Infrastructure & Identity",Engineering,San Francisco,ashby,Engineering
 depthfirst,Designer (Product + Brand),Product,San Francisco,ashby,Other
@@ -804,112 +1042,99 @@ depthfirst,"Strategic Account Executive, APJ",Sales,Australia,ashby,Sales
 depthfirst,"Senior Solutions Engineer, APJ",Sales,Australia,ashby,Sales
 depthfirst,"Recruiter, GTM",General & Administrative,San Francisco,ashby,Other
 depthfirst,IT Support Specialist,General & Administrative,San Francisco,ashby,Other
+depthfirst,"Field Marketing, East",Sales,San Francisco,ashby,Other
+depthfirst,"Growth Marketing, Inbound",Sales,San Francisco,ashby,Sales
+depthfirst,"Growth Marketing, Outbound",Sales,San Francisco,ashby,Sales
+depthfirst,"Field Marketing, West",Sales,San Francisco,ashby,Other
+depthfirst,Outbound Sales Development Representative,Sales,San Francisco,ashby,Sales
+Doppel,Channel Account Manager - DACH,Channel & Alliances,Remote,greenhouse,Sales
+Doppel,Channel Account Manager - Middle East,Channel & Alliances,Remote,greenhouse,Sales
 Doppel,Channel Account Manager - NorCal / Northwest,Channel & Alliances,Northwest,greenhouse,Sales
-Doppel,Director of ABM and Campaigns,Marketing,Remote,greenhouse,Other
+Doppel,Channel Account Manager - NYC,Channel & Alliances,Northeast,greenhouse,Sales
+Doppel,Channel Account Manager - SoCal / Rockies,Channel & Alliances,Remote,greenhouse,Sales
+Doppel,Director of Customer Success - West,Customer Success,Remote,greenhouse,Other
 Doppel,Enterprise Account Executive - Chicago,Account Executive,Remote - Chicago,greenhouse,Sales
 Doppel,Enterprise Account Executive - Los Angeles,Account Executive,"Los Angeles, California",greenhouse,Sales
 Doppel,Enterprise Account Executive - Minnesota,Account Executive,Remote - Minnesota,greenhouse,Sales
 Doppel,Enterprise Account Executive - New England,Account Executive,Remote - New England,greenhouse,Sales
 Doppel,Enterprise Account Executive - NYC/NJ,Account Executive,Remote - NYC/NJ,greenhouse,Sales
-Doppel,Enterprise Account Executive - Texas,Account Executive,Remote - Texas,greenhouse,Sales
-Doppel,Global People Ops Partner,People,Location,greenhouse,Other
 Doppel,Mid-Enterprise Account Executive - Atlanta,Account Executive,Remote - Atlanta,greenhouse,Sales
 Doppel,Mid-Enterprise Account Executive - Bay Area,Account Executive,San Francisco,greenhouse,Sales
+Doppel,Mid-Enterprise Account Executive - Carolinas,Account Executive,Remote - North Carolina,greenhouse,Sales
 Doppel,Mid-Enterprise Account Executive - Minnesota/Wisconsin,Account Executive,Remote - Minnesota,greenhouse,Sales
+Doppel,Mid-Enterprise Account Executive - Upper NY/NJ/PA,Account Executive,"New York, New Jersey, or Pennsylvania",greenhouse,Sales
 Doppel,Mid-Enterprise Customer Success Manager,Customer Success,Remote,greenhouse,Other
-Doppel,Mid-Enterprise Sales Engineer,Sales Engineering,Remote,greenhouse,Sales
+Doppel,National Account Manager - GuidePoint Security,Channel & Alliances,Northwest,greenhouse,Other
 Doppel,Payroll Accounting Manager,Finance,Remote,greenhouse,Other
-Doppel,Principal GTM Recruiter,People,Remote,greenhouse,Other
 Doppel,"Regional Vice President of Sales - Enterprise, Northeast",Sales,Remote - Northeast,greenhouse,Sales
 Doppel,Renewals Manager,Customer Success,Remote,greenhouse,Other
-Doppel,Sales Engineer - DACH,Sales Engineering,Remote,greenhouse,Sales
-Doppel,Senior Sales Engineer - NYC,Sales Engineering,Remote,greenhouse,Sales
-Doppel,Strategic Business Development,Sales,New York City or San Francisco,greenhouse,Sales
-Doppel,Strategic Customer Success Manager - East,Customer Success,Remote,greenhouse,Other
 Doppel,Strategic Customer Success Manager - West Coast,Customer Success,Remote,greenhouse,Other
 Dropzone AI,Account Executive-N. Central,Sales,Remote - US,greenhouse,Sales
 Dropzone AI,Account Executive-Southeast,Sales,Remote - US,greenhouse,Sales
 Dropzone AI,"Director of Sales, West",Sales,Remote - San Francisco Bay Area,greenhouse,Sales
 Dropzone AI,Federal Regional Sales Manager,Sales,Remote - US,greenhouse,Sales
-Dropzone AI,Senior DevOps Engineer,Engineering,Remote - US,greenhouse,Engineering
-Dropzone AI,"Senior Product Manager, Integrations & Platform",Product,Remote - US,greenhouse,Other
+Dropzone AI,Principal DevOps Engineer,Engineering,Remote - US,greenhouse,Engineering
+Dropzone AI,Principal Software Engineer - Core,Engineering,Remote - US,greenhouse,Engineering
+Dropzone AI,Senior Sales Development Representative - Southeast,Marketing,Remote - US,greenhouse,Sales
 Dropzone AI,Senior Software Engineer - Integrations,Engineering,Remote - US,greenhouse,Engineering
-Dropzone AI,Senior Technical Writer,Product,Remote - US,greenhouse,Other
 Dropzone AI,Sr. Channel Manager,Sales,Remote,greenhouse,Sales
 Dropzone AI,Threat Hunting Lead,Engineering,Remote - US,greenhouse,Other
+Empirical Security,Forward Deployed Data Scientist,Engineering,Remote,ashby,Engineering
 Empirical Security,Commercial Sales Executive,Sales,Remote,ashby,Sales
 Empirical Security,Enterprise Sales Executive,Sales,Remote,ashby,Sales
 Empirical Security,Software Engineer,Engineering,Remote,ashby,Engineering
 Endor Labs,Customer Marketing Manager,Marketing,"Palo Alto, CA",greenhouse,Other
+Endor Labs,Deal Desk & GTM Compensation Analyst,Finance,"Boston, MA",greenhouse,Other
 Endor Labs,Director of Engineering,Engineering,"Palo Alto, CA",greenhouse,Engineering
-Endor Labs,Director of Field Marketing,Marketing,"Palo Alto, CA",greenhouse,Other
-Endor Labs,EMEA Enablement Program Manager,RevOps,"London, UK",greenhouse,Other
+Endor Labs,Director of Strategic Finance,Finance,"Palo Alto, CA",greenhouse,Other
 Endor Labs,Enterprise Account Executive - Bay Area,Sales,SF Bay Area,greenhouse,Sales
-Endor Labs,Enterprise Account Executive - LATAM,Sales,"Miami, FL",greenhouse,Sales
 Endor Labs,Enterprise Account Executive - Northeast,Sales,"Boston, MA",greenhouse,Sales
-Endor Labs,Enterprise Account Executive - NY Tristate,Sales,"New York, NY",greenhouse,Sales
-Endor Labs,Enterprise Account Executive - Southeast,Sales,"Atlanta, GA",greenhouse,Sales
-Endor Labs,Enterprise Account Executive - Southwest,Sales,Los Angeles,greenhouse,Sales
+Endor Labs,Enterprise Account Executive - Southwest,Sales,Southern CA,greenhouse,Sales
 Endor Labs,Enterprise Account Executive - Twin Cities,Sales,"Minneapolis, MN",greenhouse,Sales
 Endor Labs,Enterprise Account Executive - UK,Sales,"London, UK",greenhouse,Sales
 Endor Labs,GTM Engineer,RevOps,Remote US,greenhouse,Engineering
-Endor Labs,"Head of Channels, Americas",Biz Dev,United States,greenhouse,Sales
 Endor Labs,Onboarding & Ramp Manager,RevOps,"Remote, US East Coast",greenhouse,Other
 Endor Labs,Principal/ Sr Principal Backend Engineer,Engineering,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Program Analysis Engineer,Engineering,"Palo Alto, CA",greenhouse,Engineering
-Endor Labs,Sales Development Representative,Sales,"Austin, TX",greenhouse,Sales
+Endor Labs,Sales Development Representative,Sales,London,greenhouse,Sales
 Endor Labs,Sales Director - Northeast,Sales,"Boston, Massachusetts",greenhouse,Sales
-Endor Labs,Senior Backend Engineer (Golang),Engineering,"Bengaluru, India",greenhouse,Engineering
 Endor Labs,Senior GTM Recruiter,Talent Acquisition,United States,greenhouse,Other
 Endor Labs,Senior Platform Engineer - Infrastructure / MongoDB,Engineering,"Palo Alto, CA",greenhouse,Engineering
-Endor Labs,Senior Product Security Engineer,Engineering,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Senior Quality Engineer(SDET),Engineering,"Bengaluru, India",greenhouse,Engineering
+Endor Labs,Senior Product Manager - App Security,Product,"Palo Alto, CA",greenhouse,Other
 Endor Labs,Senior Security Engineer - Vulnerability,Engineering,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Senior Security Researcher,Engineering,Remote US,greenhouse,Engineering
-Endor Labs,Senior / Staff Backend Software Engineer,Engineering,"Palo Alto, CA",greenhouse,Engineering
 Endor Labs,Solutions Architect - Central,Customer Solutions,Remote US (CST),greenhouse,Sales
+Endor Labs,Solutions Architect - DACH,Customer Solutions,Germany,greenhouse,Sales
 Endor Labs,Solutions Architect - East,Customer Solutions,Remote US (EST),greenhouse,Sales
-Endor Labs,Solutions Architect - EMEA,Customer Solutions,Germany,greenhouse,Sales
-Endor Labs,Solutions Architect Manager (First Line),Customer Solutions,Remote US (EST),greenhouse,Sales
+Endor Labs,Solutions Architect Manager (First Line),Customer Solutions,Remote US,greenhouse,Sales
+Endor Labs,Solutions Architect - UK/I,Customer Solutions,"London, England",greenhouse,Sales
 Endor Labs,Solutions Architect - West,Customer Solutions,Remote US (PST),greenhouse,Sales
-Endor Labs,Sr/Staff Backend Engineer (Golang),Engineering,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Sr Technical Support Engineer,Customer Solutions,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Staff Backend Engineer (Golang),Engineering,"Bengaluru, India",greenhouse,Engineering
-Endor Labs,Staff Product Security Engineer,Engineering,Remote - US,greenhouse,Engineering
+Endor Labs,"Sr Software Engineer, Growth",Engineering,"Palo Alto, CA",greenhouse,Engineering
+Endor Labs,Staff Accountant,Finance,"Bengaluru, India",greenhouse,Other
+Endor Labs,Staff/Principal Product Security Engineer,Engineering,Remote - US,greenhouse,Engineering
 Endor Labs,Staff Product (UX) Designer,Product,"Palo Alto, CA",greenhouse,Other
 Endor Labs,Technical Enablement Manager,Customer Solutions,"Palo Alto, CA",greenhouse,Other
-Endor Labs,Technical Product Marketing Manager,Marketing,"Palo Alto, CA OR Seattle, WA",greenhouse,Other
-Endor Labs,Technical Success Architect,Customer Solutions,Remote US,greenhouse,Other
-Endor Labs,Technical Success Architect,Customer Solutions,"Bengaluru, India",greenhouse,Other
-Endor Labs,Technical Success Engineer,Customer Solutions,Panama,greenhouse,Engineering
-Endor Labs,Technical Writer & Editor (AEO),Engineering,"Bengaluru, India",greenhouse,Other
 Fable Security,Backend Engineer,R&D,"San Francisco, CA (Hybrid)",ashby,Engineering
-Fable Security,Frontend Engineer,R&D,"San Francisco, CA (Hybrid)",ashby,Engineering
 Fable Security,Account Executive (NYC),GTM,Remote: NYC,ashby,Sales
-Fable Security,Account Executive (TOLA),GTM,Remote - Dallas,ashby,Sales
-Fable Security,Full-Stack Product Engineer,R&D,"San Francisco, CA (Hybrid)",ashby,Engineering
 Fable Security,Account Executive (Central),GTM,Remote - Chicago Area,ashby,Sales
 Fable Security,Product Manager,R&D,"San Francisco, CA (Hybrid)",ashby,Other
-Fable Security,Account Executive (Southeast),GTM,Remote: Southeast - Florida/Georgia,ashby,Sales
+Fable Security,Account Executive (Southeast),GTM,Remote - Georgia,ashby,Sales
+Fable Security,Commercial Contracts Counsel (Part-Time Contract),Operations,Remote - United States,ashby,Other
 Halcyon,Enterprise Account Executive,Sales: Enterprise Sales,"Chicago, IL",greenhouse,Sales
 Halcyon,"Enterprise Account Executive, Northeast",Sales: Enterprise Sales,Boston,greenhouse,Sales
 Halcyon,"Enterprise Account Executive, Southeast",Sales: Enterprise Sales,"Atlanta, GA",greenhouse,Sales
 Halcyon,Field CISO,Sales: Strategy,"Remote,US",greenhouse,Other
-Halcyon,Senior Backend Cloud Engineer,Prod: Cloud Engineering,"Austin, TX",greenhouse,Engineering
-Halcyon,Senior Backend Cloud Engineer,Prod: Cloud Engineering,"Remote, US",greenhouse,Engineering
-Halcyon,Senior Information Security Specialist,G&A: Security - CISO,"Remote, US",greenhouse,Other
+Halcyon,"Senior Director, Strategic Alliances",Sales: Strategy,"Remote, US",greenhouse,Sales
 Halcyon,Senior Product Manager,Product,"Remote, US",greenhouse,Other
-Halcyon,Senior Security Compliance Engineer (GRC / SOC 2),G&A: Security - CISO,"Remote, US",greenhouse,Engineering
-Halcyon,"VP Sales, UK & Europe",Sales,Remote,greenhouse,Sales
+Halcyon,"VP Sales,  Europe",Sales,"Remote, Europe",greenhouse,Sales
+HiddenLayer,AI Red Teamer,Professional Services,Remote- US,greenhouse,Other
 HiddenLayer,Channel Account Manager,Sales,Remote,greenhouse,Sales
 HiddenLayer,Director of Federal Sales,Sales,"Remote, US-  DC Metro Area",greenhouse,Sales
-HiddenLayer,Enterprise Account Director- Bay Area,Sales,Remote- Bay Area,greenhouse,Sales
 HiddenLayer,Enterprise Account Director- Federal,Sales,"Remote, US-  DC Metro Area",greenhouse,Sales
 HiddenLayer,Enterprise Account Director- Mountain Region,Sales,"Remote- Denver, CO",greenhouse,Sales
 HiddenLayer,Enterprise Account Director- NYC,Sales,"Remote- New York City, NY",greenhouse,Sales
 HiddenLayer,Enterprise Account Director- Pacific Northwest,Sales,Remote- Seattle or Portland,greenhouse,Sales
 HiddenLayer,Enterprise Account Director- SoCal,Sales,Remote- Southern California,greenhouse,Sales
 HiddenLayer,Enterprise Account Director- Southeast,Sales,"Remote- Nashville, Atlanta, or Knoxville",greenhouse,Sales
+HiddenLayer,Enterprise Account Director- UK,Sales,Remote- UK,greenhouse,Sales
 HiddenLayer,Head of Channel,Sales,"Remote, US",greenhouse,Sales
 HiddenLayer,Platform Engineer,Engineering,Remote- US,greenhouse,Engineering
 HiddenLayer,Software Engineer (Portugal),Engineering,"Lisbon, Portgual",greenhouse,Engineering
@@ -921,8 +1146,6 @@ HiddenLayer,Technical Product Manager for AI Security Products (Portugal),Produc
 HiddenLayer,VP of Sales,Sales,Remote - Within the US,greenhouse,Sales
 HiddenLayer,"VP, Sales Engineering (Pre-sales)",Sales,"Remote, US",greenhouse,Sales
 Keycard,"Software Engineer, SDK",Engineering,US - Remote,ashby,Engineering
-Keycard,"Product Manager, Growth & Developer Experience",Product,US - Remote,ashby,Engineering
-Keycard,Product Marketer,GTM,US - Remote,ashby,Other
 Keycard,"Software Engineer, Security",Engineering,US - Remote,ashby,Engineering
 Keycard,"Software Engineer, Infrastructure",Engineering,US - Remote,ashby,Engineering
 Keycard,Developer Advocate,GTM,US - Remote,ashby,Engineering
@@ -933,158 +1156,138 @@ Method Security,Security Engineer,Business Development,New York City Office,ashb
 Method Security,Backend Engineer,Product Development,New York City Office,ashby,Engineering
 Method Security,"Software Engineer, Product",Product Development,New York City Office,ashby,Engineering
 Method Security,Embedded Operator,Business Development,New York City Office,ashby,Other
+Method Security,Information Security Engineer,Information Security,New York City Office,ashby,Engineering
 Method Security,Forward Deployed Engineer,Business Development,New York City Office,ashby,Engineering
+Method Security,Executive Assistant,Operations,New York City Office,ashby,Other
 Method Security,Recruiting Coordinator,Operations,New York City Office,ashby,Other
+Method Security,Product Designer,Product Development,New York City Office,ashby,Other
 Method Security,USG Growth Lead,Business Development,Washington DC Office,ashby,Other
 Method Security,Recruiter,Operations,New York City Office,ashby,Other
 Method Security,Commercial Growth Lead,Business Development,New York City Office,ashby,Other
-Neo,Content Specialist,Marketing,USA,greenhouse,Other
-Neo,Enterprise Sales Representative,Sales,"Denver, CO",greenhouse,Sales
-Neo,Enterprise Sales Representative,Sales,NYC,greenhouse,Sales
-Neo,Federal Sales Engineer,Sales,Washington DC Metro Area,greenhouse,Sales
-Neo,Field Channel Manager - West,Sales,"San Francisco, California",greenhouse,Sales
-Neo,Field CTO - Americas,Sales,USA,greenhouse,Other
-Neo,Finance & Operations Manager,Operations,"Boston, MA",greenhouse,Other
-Neo,Head of MSSP,Sales,USA,greenhouse,Other
-Neo,"Sales Engineer - Chicago, IL",Sales,"Chicago, IL - USA",greenhouse,Sales
-Neo,"Sales Engineer - Denver, CO",Sales,"Denver, CO",greenhouse,Sales
-Neo,Sales Engineer - Northern California,Sales,"San Francisco, CA",greenhouse,Sales
-Neo,Sales Engineer - TOLA,Sales,"TOLA, USA",greenhouse,Sales
-Neo,"Sales Operations Manager - Boston, MA",Operations,"Boston, MA",greenhouse,Sales
-Neo,Senior Full-Stack Engineer,R&D,Tel Aviv,greenhouse,Engineering
-Neo,Senior Low Level Engineer,R&D,Tel Aviv,greenhouse,Engineering
-Neo,Senior Low Level Engineer - Infrastructure,R&D,Tel Aviv,greenhouse,Engineering
-Neo,Sr. Marketing Operations Manager,Marketing,"Boston, MA",greenhouse,Other
-Neo,Sustaining Engineer,Product,"Boston, MA",greenhouse,Engineering
-Neo,Technical Account Manager,Operations,tel aviv,greenhouse,Other
-Nudge Security,Channel Account Manager - West,Sales,Northern California,ashby,Sales
+Method Security,Finance Operations,Operations,New York City Office,ashby,Other
+Method Security,Information Security Systems Manager,Information Security,Washington DC Office,ashby,Other
 Nudge Security,Strategic Account Executive - Southeast,Sales,Georgia,ashby,Sales
-Nudge Security,Senior Revenue Operations Manager,Sales,United States,ashby,Sales
+Nudge Security,Revenue Operations Manager,Sales,United States,ashby,Sales
 Nudge Security,Strategic Product Success Manager,Product Success,United States,ashby,Other
 Nudge Security,Channel Account Manager - East,Sales,United States,ashby,Sales
-Obsidian Security,Agent Security Research Engineer – Taiwan,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
-Obsidian Security,AI Security Engineer - Taiwan,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
+Nudge Security,Sales Development Representative,Marketing,"Denver, Colorado",ashby,Sales
+Obsidian Security,AI Security Engineer – Taiwan,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
 Obsidian Security,"Channel Director, APAC",Int'l Sales - Enterprise,"Sydney, Australia",greenhouse,Sales
-Obsidian Security,Chief Information Security Officer (CISO),Corporate,"Palo Alto, CA",greenhouse,Other
-Obsidian Security,Customer Success Operations Analyst,Support - Customer Success,US Remote (East/Central),greenhouse,Other
+Obsidian Security,"Director, Product Marketing",Product Marketing,US Remote,greenhouse,Other
 Obsidian Security,Enterprise Account Executive – ANZ,Int'l Sales - Enterprise,"Melbourne, AUS",greenhouse,Sales
 Obsidian Security,Enterprise Account Executive - Central,US Sales - Enterprise,US Remote (Central),greenhouse,Sales
 Obsidian Security,"Enterprise Account Executive – EMEA (UK, London preferred)",Int'l Sales - Enterprise,UK - Remote,greenhouse,Sales
 Obsidian Security,Enterprise Account Executive - San Francisco Bay Area,US Sales - Enterprise,"Palo Alto, CA",greenhouse,Sales
 Obsidian Security,HR Manager,Human Resources,"Palo Alto, CA",greenhouse,Other
 Obsidian Security,Product Security Engineer (AI & Platform Security) – Taiwan,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
+Obsidian Security,RevOps Senior Manager,Finance,United States,greenhouse,Other
+Obsidian Security,Senior Channel Account Manager - West,US Sales - Partnerships,US - Remote,greenhouse,Sales
+Obsidian Security,Senior Customer Marketing Manager,Product Marketing,Palo Alto,greenhouse,Other
+Obsidian Security,Senior Platform Engineer - Agentic SDLC,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
+Obsidian Security,Senior Platform Engineer - Agentic SDLC,Engineering (D2010),"Sydney, New South Wales, Australia",greenhouse,Engineering
 Obsidian Security,Senior Solutions Engineer - East,US Sales - Solution Engineering,US Remote (East),greenhouse,Sales
 Obsidian Security,Senior Threat Research Engineer – Taiwan,Engineering (D2010),"Taipei, Taiwan",greenhouse,Engineering
 Obsidian Security,Software Engineer - AI Security Product,Engineering (D2010),"Palo Alto, California, USA",greenhouse,Engineering
+Obsidian Security,Sr Director of Partnerships,US Sales - Partnerships,US Remote,greenhouse,Sales
 Obsidian Security,Sr Technical Marketing Manager - Alliances & Competitive Strategy,Product Marketing,US Remote,greenhouse,Other
-Overwatch Data,Head of Product,Software,"Boston (preferred), New York",greenhouse,Other
+Obsidian Security,Strategic Account Executive,US Sales,"Atlanta, GA",greenhouse,Sales
+Overwatch Data,Account Executive - Central,Sales,Boston HQ; various cities in US Central region,greenhouse,Sales
+Overwatch Data,Account Executive - Northeast,Sales,Boston,greenhouse,Sales
+Overwatch Data,Account Executive - West,Sales,"Boston HQ, various cities in US West",greenhouse,Sales
+Overwatch Data,Fraud/Cyber Threat Account Manager,Investigations,Boston,greenhouse,Other
 Overwatch Data,Lead Software Engineer,Software,Boston,greenhouse,Engineering
+Overwatch Data,Senior Cyber Fraud Threat Intelligence Investigator,Investigations,"Boston, Remote",greenhouse,Other
 Prophet Security,"Senior Software Engineer, Backend",R&D,Remote,ashby,Engineering
 Prophet Security,"Regional Sales Director, Minnesota",GTM,Minneapolis-St. Paul Metro (Remote),ashby,Sales
 Prophet Security,"Software Engineer, Frontend",R&D,Remote,ashby,Engineering
 Prophet Security,"Software Engineer, Backend Intern",R&D,Palo Alto (In office),ashby,Engineering
-Prophet Security,Principal Product Manager,Product,US (Remote),ashby,Other
 Prophet Security,"Software Engineer, Backend New Graduate",R&D,Palo Alto (Hybrid),ashby,Engineering
 Prophet Security,"Regional Sales Director, Mid-Atlantic",GTM,"Washington, D.C.",ashby,Sales
 Prophet Security,"Regional Sales Director, NorCal",GTM,San Francisco Bay Area,ashby,Sales
-Prophet Security,Principal Product Designer,Product,Remote,ashby,Other
 Prophet Security,"Regional Sales Director, Upstate NY/NJ",GTM,New Jersey,ashby,Sales
 Reach Security,Staff Software Engineer (Backend),Engineering,San Francisco Bay Area,ashby,Engineering
 Reach Security,Senior Staff Software Engineer (Data Platform),Engineering,San Francisco Bay Area,ashby,Engineering
 Reach Security,Senior Staff Software Engineer (Integrations),Engineering,San Francisco Bay Area,ashby,Engineering
-Reach Security,Senior Staff Security Researcher,IT and Information Security,San Francisco Bay Area,ashby,Engineering
 Reach Security,Principal Support Engineer - Endpoint,Customer Support,Remote,ashby,Engineering
 Reach Security,Principal Support Engineer - Network,Customer Support,Remote,ashby,Engineering
+Reach Security,Field Marketing Manager,Go To Market,Remote,ashby,Other
+Socket,Customer Success Engineer,Go-to-Market,United States,ashby,Engineering
+Socket,Sales Development Representative,Go-to-Market,United States (Remote),ashby,Sales
+Socket,Enterprise Account Executive,Go-to-Market,United States,ashby,Sales
+Socket,Director of Enterprise Sales,Go-to-Market,United States,ashby,Sales
 Socket,"Sales Engineer, Enterprise",Go-to-Market,United States,ashby,Sales
-Socket,Vulnerability Research Engineer,Technology,Remote,ashby,Engineering
-Socket,"Forward Deployed Engineer, Python",Go-to-Market,United States,ashby,Engineering
+Socket,Forward Deployed Engineer,Go-to-Market,United States,ashby,Engineering
 Socket,"Sales Engineer, Commercial",Go-to-Market,United States,ashby,Sales
 Socket,"Sales Engineer, EMEA",Go-to-Market,United Kingdom,ashby,Sales
 Socket,Threat Researcher,Technology,United States,ashby,Other
 Socket,Senior Platform Engineer,Technology,Remote,ashby,Engineering
-Socket,"Sales Engineer, SMB",Go-to-Market,United States,ashby,Sales
 Socket,"Technical Support Engineer, APAC",Go-to-Market,Australia,ashby,Engineering
 Socket,"Account Executive, EMEA",Go-to-Market,United Kingdom,ashby,Sales
 Socket,Engineering Manager,Technology,United States,ashby,Engineering
+Socket,Research Engineer,Technology,United States,ashby,Engineering
 Socket,"Technical Account Manager, Enterprise",Go-to-Market,United States,ashby,Other
 Socket,"Technical Account Manager, Commercial",Go-to-Market,United States,ashby,Other
-Socket,"Manager, Technical Account Teams (Enterprise)",Go-to-Market,United States,ashby,Other
-Socket,"Manager, Technical Account Teams (Commercial)",Go-to-Market,United States,ashby,Other
-Socket,"Account Executive, SMB",Go-to-Market,United States,ashby,Sales
-Socket,Technical Enablement Manager,Go-to-Market,United States,ashby,Other
 Socket,"Manager, Technical Account Teams (Europe)",Go-to-Market,United Kingdom,ashby,Other
 Socket,Commercial Counsel,G&A,United States,ashby,Other
+Socket,"Manager, Sales Development",Go-to-Market,United States,ashby,Sales
 Socket,"Manager, Sales Engineering",Go-to-Market,United States,ashby,Sales
-Socket,Head of Customer Success,Go-to-Market,United States,ashby,Other
 Socket,Technical Account Manager (EMEA),Go-to-Market,United Kingdom,ashby,Other
 Socket,Research Intern,Technology,United States,ashby,Other
+Socket,"Manager, SMB",Go-to-Market,United States,ashby,Other
+Socket,"Manager, TAM Team",Go-to-Market,United States,ashby,Other
+Socket,"Sales Engineer, SMB (West)",Go-to-Market,United States,ashby,Sales
+Socket,Staff Security Engineer,Technology,United States,ashby,Engineering
+Socket,"Sr. Talent Partner, Technology",G&A,United States,ashby,Other
 VulnCheck,Director of Field Marketing (US),Marketing,Remote US,greenhouse,Other
-VulnCheck,"Engineering Manager, Rapid Response Assignment (UK)",Engineering,"Cheltenham, England, United Kingdom",greenhouse,Engineering
+VulnCheck,Enterprise Account Executive (Central),Sales,"Austin, Texas",greenhouse,Sales
 VulnCheck,Enterprise Account Executive (US - West),Sales,"San Francisco, CA",greenhouse,Sales
-VulnCheck,"Product Marketing Lead (Remote, US)",Marketing,"Boston, MA / Austin, TX",greenhouse,Other
-VulnCheck,Senior Security Engineer - US,InfoSec,Remote US,greenhouse,Engineering
-VulnCheck,Senior Software Engineer - Threat Intelligence - UK,Engineering,"Cheltenham, UK",greenhouse,Engineering
-VulnCheck,Senior Software Engineer (US),Engineering,"Massachusetts OR Maryland OR Greater Austin, TX.",greenhouse,Engineering
-VulnCheck,"Software Engineer, Rapid Response Assignment  - UK",Engineering,"Cheltenham, UK",greenhouse,Engineering
+VulnCheck,GTM Engineer,Sales Operations,Remote US,greenhouse,Engineering
+VulnCheck,"Head of Sales Engineering, Americas",Sales Engineering,"Austin, Boston, DMV",greenhouse,Sales
+VulnCheck,"Senior Manager, Business Development (US)",Sales,Boston OR Austin,greenhouse,Sales
 VulnCheck,"Sr. Exploit Developer (Cheltenham, UK)",Research,"Cheltenham, United Kingdom",greenhouse,Engineering
 VulnCheck,Sr. Exploit Developer (US),Research,Maryland,greenhouse,Engineering
 WitnessAI,Head of DevOps,Engineering,Bay Area,ashby,Other
+WitnessAI,Senior Sales Engineer,GTM,Remote,ashby,Sales
 WitnessAI,Technical Account Manager,GTM,Atlanta,ashby,Other
 WitnessAI,Machine Learning Engineer,Engineering,Remote,ashby,Engineering
-WitnessAI,Field Marketing Manager,Marketing,Remote,ashby,Other
+WitnessAI,Sales Development Representative,Marketing,Atlanta,ashby,Sales
 WitnessAI,Staff DevOps Engineer,Engineering,Bay Area,ashby,Engineering
 WitnessAI,Technical Support Engineer,GTM,Atlanta,ashby,Engineering
 WitnessAI,Regional Sales Director,GTM,Remote,ashby,Sales
 WitnessAI,Staff/Principal Fullstack Software Engineer,Engineering,Bay Area,ashby,Engineering
-Xage Security,Senior Backend Engineer,Engineering,"Palo Alto, CA",lever,Engineering
-Xage Security,Senior Backend Engineer,Engineering,"Lincoln, NE",lever,Engineering
-Xage Security,Senior Director of Partnerships and Business Development,Sales,remote- US,lever,Sales
-Xage Security,Senior Software Engineer - Network Security,Engineering,"Palo Alto, CA",lever,Engineering
-Xage Security,Senior Software Engineer - Network Security,Engineering,"Lincoln, NE",lever,Engineering
-Xage Security,Software Engineer - Full Stack,Engineering,"Palo Alto, CA",lever,Engineering
-Xage Security,"Software Engineer (Lincoln, NE)",Engineering,"Lincoln, NE",lever,Engineering
-Xage Security,Solutions Architect,Engineering,India,lever,Sales
-Xage Security,Solutions Engineer,Sales,Remote- North Eastern Region,lever,Sales
-Xage Security,Sr. Engineer,Engineering,Kuala Lumpur,lever,Engineering
+WitnessAI,"Manager, Sales Engineering",GTM,Remote,ashby,Sales
+WitnessAI,GTM Sourcer,G&A,Bay Area,ashby,Other
 XBOW,Software Engineer - AI Systems,Engineering,Austria (Remote),ashby,Engineering
 XBOW,Software Engineer - Console,Engineering,Europe (Remote),ashby,Engineering
 XBOW,Legal Operations and Contracts Manager,Legal,United Kingdom (Remote),ashby,Other
-Zafran,Regional Sales Manager (United Kingdom),Sales,EMEA Remote,ashby,Sales
-Zafran,"Regional Sales Manager, Enterprise (DC, Maryland & Virginia)",Sales,USA,ashby,Sales
+XBOW,Product Marketing Lead,Marketing,US remote,ashby,Other
+XBOW,Content Marketing Lead,Marketing,Remote (Global),ashby,Other
+Zafran,Backend Team Lead- Core Team,R&D,Tel Aviv,ashby,Other
 Zafran,"Regional Sales Manager, Majors (NYC)",Sales,New York,ashby,Sales
 Zafran,Backend Developer,R&D,Tel Aviv,ashby,Engineering
 Zafran,Security Researcher,R&D,Tel Aviv,ashby,Engineering
-Zafran,Devops Engineer,R&D,Tel Aviv,ashby,Engineering
-Zafran,Business Operations Manager,G&A,Tel Aviv,ashby,Other
 Zafran,Technical Account Manager,Customer Success,USA,ashby,Other
 Zafran,"Sales Engineer, Majors",Sales,USA,ashby,Sales
 Zafran,Senior DevOps Engineer (NYC),R&D,New York,ashby,Engineering
+Zafran,Senior Product Designer,Product,Tel Aviv,ashby,Other
 Zafran,Senior Product Manager,Product,Tel Aviv,ashby,Other
 Zafran,"Regional Sales Manager, Majors (Western Canada)",Sales,Canada,ashby,Sales
-Zafran,Query Infra Team Lead,R&D,Tel Aviv,ashby,Other
 Zafran,Business Development Representative,Marketing,New York,ashby,Sales
-Zafran,DevOps Data Infra Engineer,R&D,Tel Aviv,ashby,Engineering
 Zafran,"Director of Sales, Enterprise",Sales,USA,ashby,Sales
 Zafran,Director of Alliances,Sales,USA,ashby,Sales
-Zafran,"Cyber Security Analyst, Sales Engineering",Sales,USA,ashby,Sales
-Zafran,Senior Field Marketing Manager,Marketing,Chicago Remote,ashby,Other
 Zafran,AI Team Lead,R&D,Tel Aviv,ashby,Other
-Zafran,"Regional Sales Manager, Enterprise (NYC)",Sales,USA,ashby,Sales
 Zafran,Director of Product Partnerships,G&A,Tel Aviv,ashby,Sales
 Zafran,"Regional Sales Manager, SLED (East)",Sales,USA,ashby,Sales
-Zafran,Senior Software Engineer – Remediation Workflows,R&D,Tel Aviv,ashby,Engineering
-Zafran,Channel Account Manager (EMEA),Sales,EMEA Remote,ashby,Sales
-Zafran,Senior Bookkeeper,Finance,Tel Aviv,ashby,Other
-Zafran,Regional Sales Manager (PNW),Sales,USA,ashby,Sales
-Zafran,"Senior Manager, Global Corporate & Strategic Events",Marketing,USA,ashby,Other
 Zafran,Senior AI Engineer,R&D,Tel Aviv,ashby,Engineering
 Zafran,Backend Engineer – Discover Team,R&D,Tel Aviv,ashby,Engineering
-Zafran,Senior Field Marketing Manager,Marketing,USA,ashby,Other
 Zafran,Senior DevOps Engineer (DC),R&D,USA,ashby,Engineering
-Zafran,Security Analyst – Customer Trust & GRC,G&A,Tel Aviv,ashby,Other
 Zafran,"Sales Engineer, Enterprise",Sales,USA,ashby,Sales
 Zafran,Director of Digital Marketing,Marketing,USA,ashby,Other
+Zafran,"Regional Sales Manager, Enterprise (New England)",Sales,USA,ashby,Sales
 Zafran,Senior Product Manager,Product,New York,ashby,Other
+Zafran,Digital Marketing Manager,Marketing,USA,ashby,Other
+Zafran,"Director of Alliances, CSP/ISV",Sales,USA,ashby,Sales
+Zafran,Senior FP&A Manager,G&A,USA,ashby,Other
 </script>
 <script type="text/plain" id="saved-companies">
 name,website,board_type,slug
@@ -1189,47 +1392,113 @@ Xage Security,exact,"Xage Security, Inc.",2026-03-18,D,CA,Other,15072520,1484732
 </script>
 <script type="text/plain" id="saved-changes">
 company,sales_roles_before,sales_roles_now,sales_change,total_roles_before,total_roles_now,rank_before,rank_now,new_sales_roles,closed_sales_roles
-Daylight Security,5,21,16,15,34,14,2,Mid-Market Account Executive - Mid-Atlantic (United States - Remote); Mid-Market Account Executive - New York (United States - Remote); Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - PNW (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Mid-Market Account Executive - Southwest (United States - Remote); Regional Channel Manager - Central (United States - Remote); Regional Channel Manager - East (United States - Remote); Regional Channel Manager - West (United States - Remote); Sales Engineer - Great Lakes (United States - Remote); Sales Engineer - Midwest (United States - Remote); Sales Engineer - Pacific Northwest (United States - Remote); Sales Engineer - TOLA (United States - Remote); Senior Account Executive - Boston (United States - Remote); Senior Account Executive - New York (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote),Account Executive (London); Sales Engineer (United States)
-Endor Labs,13,16,3,36,43,6,6,"Enterprise Account Executive - Twin Cities (Minneapolis, MN); Head of Channels, Americas (United States); Solutions Architect - Central (Remote US (CST)); Solutions Architect Manager (First Line) (Remote US (EST))","Senior Sales Development Representative (London, UK)"
-Adaptive Security,3,5,2,9,12,20,16,"Channel Account Manager, West (Remote); Sales Engineer (NYC)",
-Dropzone AI,3,5,2,9,10,21,13,"Account Executive-N. Central (Remote - US); Account Executive-Southeast (Remote - US); Director of Sales, West (Remote - San Francisco Bay Area); Sr. Channel Manager (Remote)",Account Executive (Remote - US); Principal Sales Engineer (Remote - US)
-7AI,20,21,1,45,45,2,1,"Director, Public Sector Alliances (Remote); Enterprise Account Executive - North Carolina (Remote); Federal Sales Leader (Remote); RVP, Enterprise Sales - Mid Atlantic (Remote); Sales Enablement Manager (Boston, MA); Sr. Director, EMEA Alliances (Remote)","Enterprise Account Executive - Minneapolis (Remote); Enterprise Account Executive - Utah (Remote); Enterprise Account Executive - Wisconsin (Remote); Sales Enablement Specialist (Boston, MA); Sr. Sales Engineer – Service Providers (Remote)"
-Obsidian Security,5,6,1,15,15,11,12,"Channel Director, APAC (Sydney, Australia)",
-Halcyon,3,4,1,6,10,17,19,"VP Sales, UK & Europe (Remote)",
-Prophet Security,3,4,1,8,10,19,18,"Regional Sales Director, Upstate NY/NJ (New Jersey)",
-Cogent Security,21,21,0,52,54,3,3,,
-Zafran,15,15,0,31,36,5,7,"Director of Product Partnerships (Tel Aviv); Regional Sales Manager, SLED (East) (USA)","Channel Account Manager (East) (USA); Regional Sales Manager, Majors (Bay Area) (USA)"
-AegisAI,11,11,0,28,24,7,8,,
-Neo,9,9,0,20,19,10,9,"Enterprise Sales Representative (Denver, CO)","BDR Manager (Boston, MA)"
-depthfirst,5,5,0,21,24,15,17,,
-Fable Security,4,4,0,8,8,12,14,,
-Nudge Security,4,4,0,5,5,13,15,,
-Xage Security,3,3,0,10,10,16,20,,
-Empirical Security,2,2,0,3,3,18,21,,
-WitnessAI,1,1,0,7,8,24,22,,
-Method Security,0,0,0,8,11,28,28,,
-Overwatch Data,0,0,0,1,2,25,25,,
-Reach Security,0,0,0,6,6,26,26,,
-XBOW,0,0,0,3,3,27,27,,
-HiddenLayer,15,14,-1,20,19,4,5,"Solutions Engineer- Pre-sales (Remote- US); Solutions Engineer- Pre-sales (UK) (Remote- UK); VP, Sales Engineering (Pre-sales) (Remote, US)","AI Solutions Architect- Federal (Remote- US); AI Solutions Architect- Pre-sales (Remote- US); AI Solutions Architect- Pre-sales (UK) (Remote- UK); VP of Sales Engineering (Pre-sales) (Remote, US)"
-Armadin,8,7,-1,26,24,8,11,,Regional Sales Manager | Florida (Remote)
-Socket,8,7,-1,26,23,9,10,"Account Executive, SMB (United States)",Enterprise Account Executive (United States); Revenue Operations Manager (United States)
-VulnCheck,2,1,-1,12,10,22,23,,"Sales Enablement Manager (Austin, TX OR Boston, MA) (Austin, TX OR Boston, MA)"
-Keycard,1,0,-1,6,7,23,24,,Founding Revenue Marketing Lead (US - Remote)
-Doppel,18,15,-3,26,23,1,4,Enterprise Account Executive - Chicago (Remote - Chicago); Enterprise Account Executive - Minnesota (Remote - Minnesota); Mid-Enterprise Account Executive - Minnesota/Wisconsin (Remote - Minnesota); Strategic Business Development (New York City or San Francisco),"Channel Account Manager - TOLA (Central); Enterprise Account Executive - Canada (Remote - Canada); Enterprise Account Executive - Michigan/Wisconsin (Remote - Michigan/Wisconsin); Mid-Enterprise Account Executive - Florida (Remote - Florida); Mid-Enterprise Account Executive - Rockies (Denver, Colorado); Senior Sales Engineer - EMEA (Remote); Sr. Manager, Sales Development Representative (Austin, Texas)"
+Socket,7,10,3,23,27,10,9,"Director of Enterprise Sales (United States); Enterprise Account Executive (United States); Manager, Sales Development (United States); Sales Development Representative (United States (Remote)); Sales Engineer, SMB (West) (United States)","Account Executive, SMB (United States); Sales Engineer, SMB (United States)"
+Obsidian Security,6,9,3,15,20,12,10,"Senior Channel Account Manager - West (US - Remote); Sr Director of Partnerships (US Remote); Strategic Account Executive (Atlanta, GA)",
+VulnCheck,1,4,3,10,8,23,18,"Enterprise Account Executive (Central) (Austin, Texas); Head of Sales Engineering, Americas (Austin, Boston, DMV); Senior Manager, Business Development (US) (Boston OR Austin)",
+WitnessAI,1,4,3,8,11,22,19,"Manager, Sales Engineering (Remote); Sales Development Representative (Atlanta); Senior Sales Engineer (Remote)",
+Overwatch Data,0,3,3,2,6,26,21,"Account Executive - Central (Boston HQ; various cities in US Central region); Account Executive - Northeast (Boston); Account Executive - West (Boston HQ, various cities in US West)",
+Armadin,7,9,2,24,38,11,11,"Senior Sales Engineer, Enterprise (Remote); Venture Partnerships Manager (Remote)",
+depthfirst,5,7,2,24,28,16,13,"Growth Marketing, Inbound (San Francisco); Growth Marketing, Outbound (San Francisco); Outbound Sales Development Representative (San Francisco)",Sales Development Representative (San Francisco)
+7AI,21,22,1,45,45,2,1,"AI Sales Engineer - Mountain Region (Remote); AI Sales Engineer - New York (Remote); Business Development Lead (Boston, MA); Channel Sales Engineer - West Coast (Remote); Director, DFIR Alliances (Remote); Enterprise Account Executive (Financial Services - NYC) (Remote); Enterprise Account Executive (Financial Services - Southeast) (Remote); Enterprise Account Executive (Financial Services - Toronto) (Remote); Enterprise Account Executive - Georgia (Remote)","Channel Sales Engineer (Remote); DFIR Alliances Director (Remote); Enterprise Account Executive - NYC (Remote); Enterprise Account Executive - North Carolina (Remote); Enterprise Account Executive - Toronto (Remote); Sales Enablement Manager (Boston, MA); Sales Engineer - Chicago (Remote); Sr. Director, EMEA Alliances (Remote)"
+Cogent Security,21,22,1,54,55,3,2,"Solutions Architect (Remote, US); Solutions Engineer, Atlanta (Remote, US)","Solutions Architect (US West) (Remote, US)"
+Doppel,15,16,1,23,22,4,3,"Channel Account Manager - DACH (Remote); Channel Account Manager - Middle East (Remote); Channel Account Manager - NYC (Northeast); Channel Account Manager - SoCal / Rockies (Remote); Mid-Enterprise Account Executive - Carolinas (Remote - North Carolina); Mid-Enterprise Account Executive - Upper NY/NJ/PA (New York, New Jersey, or Pennsylvania)",Enterprise Account Executive - Texas (Remote - Texas); Mid-Enterprise Sales Engineer (Remote); Sales Engineer - DACH (Remote); Senior Sales Engineer - NYC (Remote); Strategic Business Development (New York City or San Francisco)
+Dropzone AI,5,6,1,10,10,13,12,Senior Sales Development Representative - Southeast (Remote - US),
+Halcyon,4,5,1,10,7,18,14,"Senior Director, Strategic Alliances (Remote, US); VP Sales,  Europe (Remote, Europe)","VP Sales, UK & Europe (Remote)"
+HiddenLayer,14,14,0,19,20,5,5,Enterprise Account Director- UK (Remote- UK),Enterprise Account Director- Bay Area (Remote- Bay Area)
+Adaptive Security,5,5,0,12,11,15,15,Solutions Engineer (NYC),Sales Engineer (NYC)
+Nudge Security,4,4,0,5,5,14,16,"Revenue Operations Manager (United States); Sales Development Representative (Denver, Colorado)",Channel Account Manager - West (Northern California); Senior Revenue Operations Manager (United States)
+Prophet Security,4,4,0,10,8,19,17,,
+Empirical Security,2,2,0,3,4,21,22,,
+Keycard,0,0,0,7,5,24,23,,
+Method Security,0,0,0,11,16,25,24,,
+Reach Security,0,0,0,6,6,27,25,,
+XBOW,0,0,0,3,5,28,26,,
+AegisAI,11,10,-1,24,24,8,8,,Customer Engineer/Solutions Engineer (United States)
+Fable Security,4,3,-1,8,6,17,20,,Account Executive (TOLA) (Remote - Dallas)
+Daylight Security,21,18,-3,34,34,1,4,"Regional Channel Manager - Northeast (United States - Remote); Regional Channel Manager - South (United States - Remote); Sales Development Representative (US - Remote); Senior Account Executive - DACH (Germany, Austria, Switzerland)",Mid-Market Account Executive - NorCal (United States - Remote); Mid-Market Account Executive - Southeast (United States - Remote); Regional Channel Manager - East (United States - Remote); Senior Account Executive - PNW (United States - Remote); Senior Account Executive - Texas (United States - Remote); Senior Account Executive - UK (United Kingdom - Remote); Senior Sales Enablement Manager (United States - Remote)
+Endor Labs,16,13,-3,43,29,6,6,"Solutions Architect - DACH (Germany); Solutions Architect - UK/I (London, England)","Enterprise Account Executive - LATAM (Miami, FL); Enterprise Account Executive - NY Tristate (New York, NY); Enterprise Account Executive - Southeast (Atlanta, GA); Head of Channels, Americas (United States); Solutions Architect - EMEA (Germany)"
+Zafran,15,11,-4,36,26,7,7,"Director of Alliances, CSP/ISV (USA); Regional Sales Manager, Enterprise (New England) (USA)","Channel Account Manager (EMEA) (EMEA Remote); Cyber Security Analyst, Sales Engineering (USA); Regional Sales Manager (PNW) (USA); Regional Sales Manager (United Kingdom) (EMEA Remote); Regional Sales Manager, Enterprise (DC, Maryland & Virginia) (USA); Regional Sales Manager, Enterprise (NYC) (USA)"
+Neo,9,,,19,,9,,board couldn't be read,
+Xage Security,3,,,10,,20,,board couldn't be read,
+</script>
+
+<script type="text/plain" id="saved-ranked-2026-11-09">
+company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
+Doppel,26,18,0.692,38.08,0,True
+7AI,45,20,0.444,36.11,0,True
+Cogent Security,52,21,0.404,29.48,2,False
+HiddenLayer,20,15,0.75,26.25,0,False
+Zafran,31,15,0.484,22.26,0,False
+Endor Labs,36,13,0.361,17.69,0,False
+AegisAI,28,11,0.393,15.32,0,False
+Armadin,26,8,0.308,13.08,1,True
+Socket,26,8,0.308,13.08,1,True
+Neo,20,9,0.45,13.05,0,False
+Obsidian Security,15,5,0.333,8.33,0,True
+Fable Security,8,4,0.5,7.5,0,True
+Nudge Security,5,4,0.8,7.2,0,False
+Daylight Security,15,5,0.333,6.67,0,False
+depthfirst,21,5,0.238,6.19,1,False
+Xage Security,10,3,0.3,4.88,0,True
+Halcyon,6,3,0.5,4.5,0,False
+Empirical Security,3,2,0.667,4.17,0,True
+Prophet Security,8,3,0.375,4.12,0,False
+Adaptive Security,9,3,0.333,4.0,0,False
+Dropzone AI,9,3,0.333,4.0,1,False
+VulnCheck,12,2,0.167,2.33,0,False
+Keycard,6,1,0.167,1.17,0,False
+WitnessAI,7,1,0.143,1.14,0,False
+Overwatch Data,1,0,0.0,0.0,0,True
+Reach Security,6,0,0.0,0.0,0,False
+XBOW,3,0,0.0,0.0,0,True
+Method Security,8,0,0.0,0.0,1,False
+</script>
+<script type="text/plain" id="saved-ranked-2026-11-23">
+company,total_roles,sales_roles,sales_share,score,fde_count,raised_recently
+Daylight Security,34,21,0.618,33.97,0,False
+7AI,45,21,0.467,30.8,0,True
+Cogent Security,54,21,0.389,29.17,2,False
+Doppel,23,15,0.652,24.78,0,False
+HiddenLayer,19,14,0.737,24.32,0,False
+Endor Labs,43,16,0.372,21.95,0,False
+Zafran,36,15,0.417,21.25,0,False
+AegisAI,24,11,0.458,16.04,0,False
+Neo,19,9,0.474,13.26,0,False
+Socket,23,7,0.304,9.13,1,True
+Armadin,24,7,0.292,9.04,1,True
+Obsidian Security,15,6,0.4,8.4,0,True
+Dropzone AI,10,5,0.5,7.5,0,False
+Nudge Security,5,4,0.8,7.2,0,False
+Adaptive Security,12,5,0.417,7.08,0,False
+depthfirst,24,5,0.208,6.04,1,False
+Fable Security,8,4,0.5,6.0,0,True
+Halcyon,10,4,0.4,5.6,0,False
+Prophet Security,10,4,0.4,5.6,0,False
+Xage Security,10,3,0.3,3.9,0,True
+Empirical Security,3,2,0.667,3.33,0,True
+WitnessAI,8,1,0.125,1.12,0,False
+VulnCheck,10,1,0.1,1.1,0,False
+Keycard,7,0,0.0,0.0,0,False
+Method Security,11,0,0.0,0.0,1,False
+Overwatch Data,2,0,0.0,0.0,0,True
+Reach Security,6,0,0.0,0.0,0,False
+XBOW,3,0,0.0,0.0,0,True
 </script>
 
 <script>
 // This page draws the ranking from the same CSV files the Python tool writes.
 // After rerunning the tool, change this date and push. The saved copy of the
 // data above is only used when the CSV files can't be read.
-const SNAPSHOT_DATE = "2026-11-23";
+const SNAPSHOT_DATE = "2026-12-26";
 // The pull before this one. compare.py writes changes.csv, which says how
 // each company's sales roles changed between the two.
-const PREVIOUS_DATE = "2026-11-09";
+const PREVIOUS_DATE = "2026-11-23";
+// Every earlier pull, oldest first. Each one needs its ranked.csv saved in
+// snapshots/<date>/, which compare.py does. The chart of pulls reads them.
+const PAST_PULLS = ["2026-11-09", "2026-11-23"];
 
 // Form D filings that are real but more than 12 months old, so they no
-// longer earn the bonus and form_d.csv no longer lists them. Kept by hand so
+// longer count as recent and form_d.csv no longer lists them. Kept by hand so
 // the page can say that instead of "None found". Amount is the amount sold.
 const OLD_FILINGS = {
   "Doppel": { amount: 61220305, date: "2025-11-21" },
@@ -1242,18 +1511,18 @@ const COMPANY_NOTES = {
   "Doppel": {
     short: "Social engineering defense",
     what: "Protects companies from phishing, impersonation and other social engineering attacks.",
-    round: "$70M Series C, Nov 2025",
-    more: "Led by Bessemer Venture Partners. Valued above $600M.",
-    recent: false,
-    source: "SecurityWeek",
-    url: "https://www.securityweek.com/doppel-raises-70-million-at-600-million-valuation/",
+    round: "$150M, Dec 2026",
+    more: "Valued at $1.25B. Its round before this was a $70M Series C in Nov 2025.",
+    recent: true,
+    source: "SiliconANGLE",
+    url: "https://siliconangle.com/2026/12/15/doppel-raises-150m-at-1-25b-valuation-to-protect-people-and-ai-agents-from-phishing/",
   },
   "7AI": {
     short: "AI agents for security operations",
     what: "Builds AI agents that investigate security alerts for a company's security team. Founded in 2024.",
     round: "$130M Series A, Dec 2025",
     more: "Led by Index Ventures.",
-    recent: true,
+    recent: false,
     source: "SecurityWeek",
     url: "https://www.securityweek.com/agentic-security-firm-7ai-raises-130-million/",
   },
@@ -1288,8 +1557,8 @@ const COMPANY_NOTES = {
     short: "Vulnerability and exposure management",
     what: "Finds which vulnerabilities attackers could really use against a company and helps fix them.",
     round: "$60M Series C, Dec 2025",
-    more: "Led by Menlo Ventures.",
-    recent: true,
+    more: "Led by Menlo Ventures. Cisco Investments added an undisclosed amount in Jul 2026.",
+    recent: false,
     source: "SecurityWeek",
     url: "https://www.securityweek.com/zafran-security-raises-60-million-in-series-c-funding/",
   },
@@ -1319,6 +1588,15 @@ const COMPANY_NOTES = {
     recent: true,
     source: "SecurityWeek",
     url: "https://securityweek.com/kevin-mandias-armadin-raises-255-million-at-2-5-billion-valuation",
+  },
+  "Obsidian Security": {
+    short: "Security for business apps and AI agents",
+    what: "Protects the cloud apps a company uses and controls what AI agents can do inside them.",
+    round: "$85M Series D, Aug 2026",
+    more: "Led by Crescent Cove Advisors. Valued at $1.1B.",
+    recent: true,
+    source: "SecurityWeek",
+    url: "https://www.securityweek.com/obsidian-security-raises-85-million-at-1-1-billion-valuation/",
   },
   "Socket": {
     short: "Open source supply chain security",
@@ -1380,15 +1658,17 @@ const panelsEl = document.getElementById("panels");
 const tabButtons = Array.from(tabsEl.querySelectorAll('[role="tab"]'));
 
 function showTab(id) {
+  const changed = document.getElementById(id).hidden;
   for (const button of tabButtons) {
     const on = button.getAttribute("aria-controls") === id;
     button.setAttribute("aria-selected", String(on));
     button.tabIndex = on ? 0 : -1;
     document.getElementById(button.getAttribute("aria-controls")).hidden = !on;
   }
-  // If the page is scrolled down inside a long tab, start the new one at its top.
-  const top = panelsEl.getBoundingClientRect().top + window.scrollY - tabsEl.offsetHeight;
-  if (window.scrollY > top) window.scrollTo(0, top);
+  // Start the new tab at its top. The charts are drawn to fit their boxes,
+  // which have no width while their tab is hidden, so draw them again.
+  if (changed) window.scrollTo(0, 0);
+  if (id === "ranking" && window.chartsReady) drawPulls();
 }
 
 // Go to any spot on the page by its id, opening the tab it sits in first.
@@ -1573,7 +1853,7 @@ function filingText(c) {
 
 // How a company's score was worked out, written as the sum itself.
 function scoreSum(c) {
-  return c.sales + " × (1 + " + c.sales + "/" + c.total + ")" + (c.raised ? " × 1.25" : "");
+  return c.sales + " × (1 + " + c.sales + "/" + c.total + ")";
 }
 
 function typeCount(c, type) { return c.types[type] ? c.types[type].length : 0; }
@@ -1628,7 +1908,7 @@ function renderRows() {
   for (const c of list) {
     const isOpen = c.name === selected;
     const detailId = "detail-" + c.rank;
-    const tr = el("tr", "row" + (isOpen ? " is-open" : ""));
+    const tr = el("tr", "row-co" + (isOpen ? " is-open" : ""));
     tr.dataset.name = c.name;
     tr.addEventListener("click", () => toggle(c.name));
 
@@ -1668,7 +1948,7 @@ function renderRows() {
     tr.append(el("td", "c-score", c.score.toFixed(2)));
 
     const openCell = el("td", "c-open");
-    const button = el("button", "btn ghost small", isOpen ? "Hide roles" : "See roles");
+    const button = el("button", "btn", isOpen ? "Hide roles" : "See roles");
     button.type = "button";
     button.setAttribute("aria-expanded", String(isOpen));
     button.setAttribute("aria-controls", detailId);
@@ -1715,7 +1995,7 @@ function detailRow(c, id) {
   addFact("Form D filing", c.raised && c.filing
     ? money(c.filing.amount) + " sold, filed " + monthYear(c.filing.date)
     : c.oldFiling
-      ? money(c.oldFiling.amount) + " sold, filed " + monthYear(c.oldFiling.date) + ". Over 12 months old, so no 25% bonus."
+      ? money(c.oldFiling.amount) + " sold, filed " + monthYear(c.oldFiling.date) + ". Over 12 months old."
       : filingText(c));
   if (c.note) {
     const link = el("a", "", c.note.source);
@@ -1725,10 +2005,10 @@ function detailRow(c, id) {
   about.append(facts);
 
   if (c.note && c.note.recent && !c.raised) {
-    about.append(el("p", "flag", "The Form D search found nothing for this round, so the score has no 25% bonus."));
+    about.append(el("p", "flag", "The Form D search found nothing for this round."));
   }
   if (c.website) {
-    const link = el("a", "btn ghost small", "Visit " + c.website);
+    const link = el("a", "btn", "Visit " + c.website);
     link.href = "https://" + c.website;
     about.append(link);
   }
@@ -1806,7 +2086,7 @@ function renderTopTen() {
 }
 
 function buttonFor(name) {
-  for (const tr of rowsEl.querySelectorAll("tr.row")) {
+  for (const tr of rowsEl.querySelectorAll("tr.row-co")) {
     if (tr.dataset.name === name) return tr.querySelector("button");
   }
   return null;
@@ -1867,6 +2147,264 @@ roleSelect.addEventListener("change", () => { roleFilter = roleSelect.value; ren
 
 pickBtn.addEventListener("click", () => openCompany(pickBtn.dataset.company));
 
+// ---------- Charts ----------
+// Everything below draws from the same companies list the table uses.
+
+let topMetric = "score";  // what the top 10 chart is ranked by
+let picked = null;        // the company pinned in the panel next to the chart
+let defaultPick = null;
+let pulls = [];           // one entry per data pull, oldest first
+let pullMetric = "sales"; // "sales" or "rank"
+let pullPick = null;      // the company drawn in orange on the chart of pulls
+
+const TOP_TEXT = {
+  score: ["Top 10 by score", "Open sales roles × (1 + sales share)"],
+  sales: ["Top 10 by open sales roles", "The grey part of each bar is every other open role"],
+  share: ["Top 10 by sales share", "The part of a company's open roles that are in sales"],
+};
+
+function topList() {
+  const list = companies.slice();
+  if (topMetric === "sales") list.sort((a, b) => b.sales - a.sales || a.rank - b.rank);
+  else if (topMetric === "share") list.sort((a, b) => b.share - a.share || a.rank - b.rank);
+  return list.slice(0, 10);
+}
+
+// The top 10 as bars. Hovering a bar shows that company in the panel, and
+// clicking pins it there.
+function renderTop() {
+  const host = document.getElementById("topchart");
+  const list = topList();
+  document.getElementById("top-title").textContent = TOP_TEXT[topMetric][0];
+  document.getElementById("top-sub").textContent = TOP_TEXT[topMetric][1];
+  const mostScore = Math.max(...list.map(c => c.score));
+  const mostRoles = Math.max(...list.map(c => c.total));
+  host.replaceChildren();
+  list.forEach((c, i) => {
+    const row = el("button", "hrow" + (c.name === picked ? " is-picked" : ""));
+    row.type = "button";
+    row.dataset.name = c.name;
+    row.setAttribute("aria-pressed", String(c.name === picked));
+    row.append(el("span", "hr-rank", String(i + 1)), el("span", "hr-name", c.name));
+    const track = el("span", "hr-track");
+    const bar = el("span", "hr-bar");
+    const fill = el("i");
+    let value;
+    if (topMetric === "score") {
+      bar.style.width = (c.score / mostScore * 100) + "%";
+      fill.style.width = "100%";
+      value = c.score.toFixed(2);
+    } else if (topMetric === "sales") {
+      bar.style.width = (c.total / mostRoles * 100) + "%";
+      fill.style.width = (c.share * 100) + "%";
+      value = c.sales + " of " + c.total;
+    } else {
+      bar.style.width = "100%";
+      fill.style.width = (c.share * 100) + "%";
+      value = percent(c.share);
+    }
+    bar.append(fill);
+    track.append(bar);
+    row.append(track, el("span", "hr-val", value));
+    row.addEventListener("mouseenter", () => showCompany(c.name));
+    row.addEventListener("focus", () => showCompany(c.name));
+    row.addEventListener("click", () => { picked = c.name; renderTop(); });
+    host.append(row);
+  });
+  host.onmouseleave = () => showCompany(picked);
+  showCompany(picked);
+}
+
+// Fill the panel next to the top 10 chart with one company.
+function showCompany(name) {
+  const c = companies.find(company => company.name === name);
+  if (!c) return;
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  set("sel-rank", "Rank " + c.rank + " of " + companies.length);
+  set("sel-name", c.name);
+  set("sel-what", c.note ? c.note.short + ". Last round " + c.note.round + "." : "");
+  set("sel-score", c.score.toFixed(2));
+  set("sel-sales", String(c.sales));
+  set("sel-total", String(c.total));
+  set("sel-share", percent(c.share));
+  set("sel-fund", filingText(c));
+  set("sel-change-label", "Since " + shortDate(PREVIOUS_DATE));
+  set("sel-change", !c.change ? "No earlier pull" : c.change.diff === 0 ? "No change"
+    : (c.change.diff > 0 ? "Up " : "Down ") + Math.abs(c.change.diff) + (Math.abs(c.change.diff) === 1 ? " sales role" : " sales roles"));
+  document.getElementById("sel-open").dataset.company = c.name;
+  document.getElementById("reset").hidden = picked === defaultPick;
+  for (const row of document.querySelectorAll("#topchart .hrow")) row.classList.toggle("is-shown", row.dataset.name === name);
+}
+
+for (const button of document.querySelectorAll("#top-seg button")) {
+  button.addEventListener("click", () => {
+    topMetric = button.dataset.metric;
+    for (const other of document.querySelectorAll("#top-seg button")) other.setAttribute("aria-pressed", String(other === button));
+    renderTop();
+  });
+}
+document.getElementById("reset").addEventListener("click", () => { picked = defaultPick; renderTop(); });
+document.getElementById("sel-open").addEventListener("click", event => openCompany(event.currentTarget.dataset.company));
+
+// How each company's open sales roles changed since the last pull.
+function renderChanges() {
+  const figure = document.getElementById("changes-fig");
+  const list = companies.filter(c => c.change && c.change.diff !== 0)
+    .sort((a, b) => b.change.diff - a.change.diff || a.rank - b.rank);
+  figure.hidden = list.length === 0;
+  if (!list.length) return;
+  document.getElementById("changes-title").textContent =
+    "Change in open sales roles, " + shortDate(PREVIOUS_DATE) + " to " + shortDate(SNAPSHOT_DATE);
+  const most = Math.max(...list.map(c => Math.abs(c.change.diff)));
+  const host = document.getElementById("changes");
+  host.replaceChildren();
+  for (const c of list) {
+    const row = el("button", "drow");
+    row.type = "button";
+    row.setAttribute("aria-label", "See " + c.name + " sales roles");
+    const neg = el("span", "d-neg"), pos = el("span", "d-pos"), fill = el("i");
+    fill.style.width = (Math.abs(c.change.diff) / most * 100) + "%";
+    (c.change.diff > 0 ? pos : neg).append(fill);
+    row.append(el("span", "d-name", c.name), neg, pos,
+      el("span", "d-val", (c.change.diff > 0 ? "+" : "−") + Math.abs(c.change.diff) + ", " + c.change.before + " to " + c.sales));
+    row.addEventListener("click", () => { openCompany(c.name); history.pushState(null, "", "#ranking"); });
+    host.append(row);
+  }
+}
+
+// Read ranked.csv from each earlier pull, then add the current one. Every
+// pull is ranked again with today's score, so the ranks can be compared.
+async function loadPulls(current) {
+  const out = [];
+  for (const date of PAST_PULLS) {
+    let rows = null;
+    try {
+      if (usedSavedCopy) throw new Error("using the saved copy");
+      rows = await loadCsv("snapshots/" + date + "/ranked.csv");
+    } catch (error) {
+      const block = document.getElementById("saved-ranked-" + date);
+      if (block) rows = parseCsv(block.textContent.trim() + "\n");
+    }
+    if (rows) out.push({ date, rows });
+  }
+  out.push({ date: SNAPSHOT_DATE, rows: current });
+  return out.map(pull => {
+    const list = pull.rows.map(r => {
+      const sales = Number(r.sales_roles), total = Number(r.total_roles);
+      return { name: r.company, sales, score: total ? Math.round(sales * (1 + sales / total) * 100) / 100 : 0 };
+    });
+    // Same tie-break as rank.py: more sales roles first, then by name.
+    list.sort((a, b) => b.score - a.score || b.sales - a.sales || a.name.localeCompare(b.name));
+    const byName = {};
+    list.forEach((c, i) => { byName[c.name] = { sales: c.sales, rank: i + 1 }; });
+    return { date: pull.date, byName };
+  });
+}
+
+function renderChips() {
+  const host = document.getElementById("pull-chips");
+  host.replaceChildren();
+  for (const c of companies.slice(0, 10)) {
+    const chip = el("button", "", c.name);
+    chip.type = "button";
+    chip.setAttribute("aria-pressed", String(c.name === pullPick));
+    chip.addEventListener("click", () => { pullPick = c.name; renderChips(); drawPulls(); });
+    host.append(chip);
+  }
+}
+
+// One line per top 10 company across every pull. The picked company is orange.
+function drawPulls(hover) {
+  const host = document.getElementById("pulls");
+  const w = host.clientWidth, h = host.clientHeight;
+  if (w < 80 || !pulls.length) return;
+  const names = companies.slice(0, 10).map(c => c.name);
+  const shown = hover || pullPick;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+  svg.setAttribute("role", "img");
+  const add = (tag, attrs, text) => {
+    const node = document.createElementNS(NS, tag);
+    for (const key in attrs) node.setAttribute(key, attrs[key]);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+  };
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const left = 34, right = w - 26, top = 26, bottom = h - 30;
+  const x = i => pulls.length === 1 ? (left + right) / 2 : left + 30 + i * (right - left - 60) / (pulls.length - 1);
+  const values = name => pulls.map(p => p.byName[name] ? p.byName[name][pullMetric] : null);
+  const all = names.flatMap(values).filter(v => v !== null);
+  let ticks, y;
+  if (pullMetric === "rank") {
+    const worst = Math.max(10, Math.ceil(Math.max(...all) / 5) * 5);
+    ticks = [1]; for (let t = 5; t <= worst; t += 5) ticks.push(t);
+    y = v => top + (v - 1) / (worst - 1) * (bottom - top);
+  } else {
+    const most = Math.max(5, Math.ceil(Math.max(...all) / 5) * 5);
+    ticks = []; for (let t = 0; t <= most; t += 5) ticks.push(t);
+    y = v => bottom - v / most * (bottom - top);
+  }
+  for (const t of ticks) {
+    add("line", { x1: left, x2: right, y1: y(t), y2: y(t), stroke: css("--rule"), "stroke-dasharray": t === 0 ? "none" : "3 3" });
+    add("text", { x: left - 9, y: y(t) + 4, "text-anchor": "end" }, String(t));
+  }
+  pulls.forEach((p, i) => add("text", { x: x(i), y: h - 6, "text-anchor": "middle" }, shortDate(p.date)));
+  const draw = (name, on) => {
+    const pts = values(name).map((v, i) => v === null ? null : [x(i), y(v), v]).filter(Boolean);
+    if (!pts.length) return;
+    const color = on ? css("--hot") : "#5f7190";
+    add("polyline", { points: pts.map(p => p[0] + "," + p[1]).join(" "), fill: "none", stroke: color,
+      "stroke-width": on ? 2.8 : 1.6, "stroke-linejoin": "round", "stroke-linecap": "round" });
+    for (const p of pts) {
+      add("circle", { cx: p[0], cy: p[1], r: on ? 4.5 : 2.6, fill: color });
+      if (on) add("text", { x: p[0], y: p[1] - 11, "text-anchor": "middle", class: "on" }, String(p[2]));
+    }
+  };
+  names.filter(name => name !== shown).forEach(name => draw(name, false));
+  draw(shown, true);
+  svg.setAttribute("aria-label", shown + ", " + pulls.map((p, i) => shortDate(p.date) + " "
+    + (values(shown)[i] === null ? "not ranked" : values(shown)[i])).join(", "));
+  host.replaceChildren(svg);
+  document.getElementById("pulls-title").textContent =
+    (pullMetric === "rank" ? "Rank in each pull, " : "Open sales roles in each pull, ") + shown;
+
+  // Hovering highlights the nearest line. Clicking picks it.
+  const nearest = event => {
+    const box = host.getBoundingClientRect();
+    const px = event.clientX - box.left, py = event.clientY - box.top;
+    let best = null, bestGap = Infinity;
+    for (const name of names) {
+      const vals = values(name);
+      for (let i = 0; i < vals.length - 1; i++) {
+        if (vals[i] === null || vals[i + 1] === null) continue;
+        const x1 = x(i), x2 = x(i + 1);
+        const t = Math.max(0, Math.min(1, (px - x1) / (x2 - x1)));
+        const gap = Math.hypot(px - (x1 + t * (x2 - x1)), py - (y(vals[i]) + t * (y(vals[i + 1]) - y(vals[i]))));
+        if (gap < bestGap) { bestGap = gap; best = name; }
+      }
+    }
+    return bestGap < 28 ? best : null;
+  };
+  host.onpointermove = event => {
+    if (event.pointerType === "touch") return;
+    const name = nearest(event) || pullPick;
+    if (name !== shown) drawPulls(name === pullPick ? undefined : name);
+  };
+  host.onpointerleave = () => { if (shown !== pullPick) drawPulls(); };
+  host.onclick = event => { const name = nearest(event); if (name) { pullPick = name; renderChips(); drawPulls(); } };
+}
+
+for (const button of document.querySelectorAll("#pull-seg button")) {
+  button.addEventListener("click", () => {
+    pullMetric = button.dataset.metric;
+    for (const other of document.querySelectorAll("#pull-seg button")) other.setAttribute("aria-pressed", String(other === button));
+    drawPulls();
+  });
+}
+window.addEventListener("resize", () => drawPulls());
+
 async function start() {
   document.getElementById("m-date").textContent = SNAPSHOT_DATE;
   document.getElementById("note-date").textContent = SNAPSHOT_DATE;
@@ -1914,7 +2452,7 @@ async function start() {
 
     document.getElementById("m-total").textContent = String(jobs.length);
     document.getElementById("m-sales").textContent = String(jobs.filter(j => j.category === "Sales").length);
-    document.getElementById("m-companies").textContent = companies.length + " of " + list.length;
+    document.getElementById("m-companies").textContent = companies.length;
 
     // The button at the top only makes sense if that company is in the data.
     pickBtn.hidden = !companies.some(c => c.name === pickBtn.dataset.company);
@@ -1940,6 +2478,17 @@ async function start() {
 
     renderRows();
     renderTopTen();
+
+    // The charts: the top 10, the change since the last pull, and every pull.
+    picked = companies.some(c => c.name === pickBtn.dataset.company) ? pickBtn.dataset.company : companies[0].name;
+    defaultPick = picked;
+    renderTop();
+    renderChanges();
+    pulls = await loadPulls(ranked);
+    pullPick = picked;
+    renderChips();
+    window.chartsReady = true;
+    drawPulls();
 
     // The page is taller now that the table is drawn, so line up again with
     // whatever spot the link asked for.
